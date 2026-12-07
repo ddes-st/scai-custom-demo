@@ -1263,7 +1263,11 @@ const ComunicareSupport = ({
               <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
                 <img
                   src={feature.cardImage?.jsonValue?.value?.src || SUPPORT_CONSULT_IMAGE}
-                  alt={feature.cardImage?.jsonValue?.value?.alt || 'Consulta auditiva'}
+                  alt={
+                    typeof feature.cardImage?.jsonValue?.value?.alt === 'string'
+                      ? feature.cardImage.jsonValue.value.alt
+                      : 'Consulta auditiva'
+                  }
                   className="h-auto w-full rounded-lg object-cover"
                 />
                 <div>

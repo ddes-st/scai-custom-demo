@@ -11,6 +11,7 @@ import * as TabNavigationSection from 'src/components/uiim/navigation/TabNavigat
 import * as SodexoLocationOverlay from 'src/components/uiim/navigation/SodexoLocationOverlay';
 import * as NavigationHeader from 'src/components/uiim/navigation/NavigationHeader';
 import * as GroupSiteNavigatorBanner from 'src/components/uiim/navigation/GroupSiteNavigatorBanner';
+import * as ModernRecipeViews from 'src/components/uiim/modern-recipe/ModernRecipeViews';
 import * as SmartMedia from 'src/components/uiim/media/SmartMedia';
 import * as LandingFAQ from 'src/components/uiim/landing/LandingFAQ';
 import * as NewsletterSignup from 'src/components/uiim/forms/NewsletterSignup';
@@ -64,6 +65,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SodexoLocationOverlay', { ...SodexoLocationOverlay }],
   ['NavigationHeader', { ...NavigationHeader }],
   ['GroupSiteNavigatorBanner', { ...GroupSiteNavigatorBanner }],
+  ['ModernRecipeViews', { ...ModernRecipeViews }],
   ['SmartMedia', { ...SmartMedia }],
   ['LandingFAQ', { ...LandingFAQ }],
   ['NewsletterSignup', { ...NewsletterSignup }],

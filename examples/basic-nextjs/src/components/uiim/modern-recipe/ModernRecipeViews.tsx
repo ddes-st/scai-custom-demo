@@ -19,7 +19,8 @@ const shell = (children: React.ReactNode, id?: string): JSX.Element => (
   </div>
 );
 
-const hasLink = (field?: LinkField) => Boolean(field?.value?.href || field?.value?.text);
+const hasLink = (field?: LinkField): field is LinkField =>
+  Boolean(field?.value?.href || field?.value?.text);
 
 const TextLink = ({ field, light }: { field?: LinkField; light?: boolean }) => {
   if (!hasLink(field)) return null;

@@ -109,7 +109,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['NavigationHeader', { ...NavigationHeader, componentType: 'client' }],
   ['GroupSiteNavigatorBanner', { ...GroupSiteNavigatorBanner, componentType: 'client' }],
   ['AnnouncementBar', { ...AnnouncementBar }],
-  ['ModernRecipeViews', { ...ModernRecipeViews }],
+  ['ModernRecipeViews', { ...ModernRecipeViews, componentType: 'client' }],
   ['SmartMedia', { ...SmartMedia, componentType: 'client' }],
   ['ImageGallery', { ...ImageGallery }],
   ['LandingStats', { ...LandingStats }],

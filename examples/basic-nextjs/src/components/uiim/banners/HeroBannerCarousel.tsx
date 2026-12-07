@@ -577,7 +577,11 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
                   {isSupportHero ? (
                     <img
                       src={SUPPORT_HERO_IMAGE}
-                      alt={slide.slideImage?.jsonValue?.value?.alt || 'Aparelho auditivo Signia'}
+                      alt={
+                        typeof slide.slideImage?.jsonValue?.value?.alt === 'string'
+                          ? slide.slideImage.jsonValue.value.alt
+                          : 'Aparelho auditivo Signia'
+                      }
                       className="h-full w-full object-cover"
                     />
                   ) : (
