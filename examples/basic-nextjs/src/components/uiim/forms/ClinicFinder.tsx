@@ -152,9 +152,17 @@ export const Default = ({ fields, params, page }: ClinicFinderProps): JSX.Elemen
   );
 };
 
-export const Band = ({ fields, params, page }: ClinicFinderProps): JSX.Element => {
+export const Band = (props: ClinicFinderProps): JSX.Element => {
+  const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
+  const route = (
+    page as { layout?: { sitecore?: { route?: { templateName?: string; templateId?: string } } } }
+  )?.layout?.sitecore?.route;
+  const templateId = String(route?.templateId || '').replace(/[{}-]/g, '').toLowerCase();
+  if (route?.templateName === 'Blog Article' || templateId === 'e46dceb2324047e489da1d21569e7d23') {
+    return WithMap(props);
+  }
 
   if (!fields) return <ClinicFinderDefaultComponent />;
 

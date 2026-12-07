@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "4c5c1fa5-c077-491d-9686-40d0f68ef03e"
 Parent: "2616307d-811d-4c01-9f2a-7e1613b7b582"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -33,7 +33,7 @@ SharedFields:
   Value: "{F159AA7F-9083-4F44-90C7-97F13AC725CC}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='HeroBannerCarousel Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='HeroBannerCarousel Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='HeroBannerCarousel Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='HeroBannerCarousel Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "6851afa0-6362-4c12-b5ff-3f9248716d76"

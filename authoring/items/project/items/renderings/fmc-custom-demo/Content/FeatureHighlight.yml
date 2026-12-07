@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "85cc2a41-ac6f-4c10-9c2f-44308b48c453"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{6EA32325-4741-42DF-B476-C9426314C5AA}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='FeatureHighlight Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureHighlight Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='FeatureHighlight Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='FeatureHighlight Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "250e0a7c-285b-46a8-ad10-30c92ca6a9fd"

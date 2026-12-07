@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "f6a1fa05-15fc-46c9-b921-98e79eff5f4e"
 Parent: "2616307d-811d-4c01-9f2a-7e1613b7b582"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{1C5F5CAE-E35F-4DEA-9A14-E1AB0DD0376A}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='CTABanner Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='CTABanner Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='CTABanner Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='CTABanner Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "28142e20-2d79-499b-918c-5a72aec8592d"

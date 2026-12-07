@@ -49,9 +49,6 @@ const HeroBannerCarouselDefaultComponent = (): JSX.Element => (
   </div>
 );
 
-const SUPPORT_HERO_IMAGE =
-  'https://we-cdn-retail.wsasitecore.net/-/media/images/global-bloomat-comunicare/product-brands/signia/hearing-aids/man-fingers-signia-hearing-aid-16x9.jpg';
-
 const PrimaryButton = ({
   field,
   isEditing,
@@ -417,6 +414,80 @@ export const SodexoArticles = ({ fields, params, page }: HeroBannerCarouselProps
   );
 };
 
+function isComunicareBlogCategory(
+  page: HeroBannerCarouselProps['page'],
+  datasource: HeroBannerCarouselDatasource
+): boolean {
+  const route = (
+    page as {
+      layout?: { sitecore?: { route?: { templateName?: string; templateId?: string } } };
+    }
+  )?.layout?.sitecore?.route;
+  const templateId = String(route?.templateId || '').replace(/[{}-]/g, '').toLowerCase();
+  return (
+    route?.templateName === 'Blog Category' ||
+    templateId === '83badb83bc664541a768b02271c23f73' ||
+    datasource.title?.jsonValue?.value === 'Blog'
+  );
+}
+
+/* Blog listing hero — full-bleed photo with a white panel on the right. */
+const ComunicareBlogHero = ({
+  styles,
+  renderingIdentifier,
+  isEditing,
+  datasource,
+}: {
+  styles?: string;
+  renderingIdentifier?: string;
+  isEditing?: boolean;
+  datasource: HeroBannerCarouselDatasource;
+}): JSX.Element => {
+  const slide = datasource.children.results[0];
+
+  return (
+    <div className={cn('component hero-banner-carousel', styles)} id={renderingIdentifier}>
+      <section className="relative min-h-[36rem] w-full md:min-h-[720px]" aria-label="Notícias e artigos">
+        <div className="absolute inset-0">
+          {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+            <SmartMedia
+              field={slide.slideImage?.jsonValue}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
+        </div>
+        <div className="relative z-10 flex min-h-[36rem] items-center justify-end px-6 py-16 md:min-h-[720px] md:px-10">
+          <div className="w-full max-w-[500px] bg-white p-8 md:min-h-[500px]">
+            {(slide.slideTitle?.jsonValue?.value || isEditing) && (
+              <Text
+                field={slide.slideTitle?.jsonValue}
+                tag="h1"
+                className="text-[32px] font-black uppercase leading-[1.15] md:text-[56px] md:leading-[64px]"
+                style={{
+                  color: 'var(--brand-heading, #595959)',
+                  fontFamily: 'var(--brand-heading-font, inherit)',
+                }}
+              />
+            )}
+            {(slide.slideSubtitle?.jsonValue?.value || isEditing) && (
+              <ContentSdkRichText
+                field={slide.slideSubtitle?.jsonValue}
+                className="mt-6 text-base leading-6 [&_p]:mb-0"
+                style={{
+                  color: 'var(--brand-fg, #212529)',
+                  fontFamily: 'var(--brand-body-font, inherit)',
+                }}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 function isComunicareBlogArticle(
   page: HeroBannerCarouselProps['page'],
   datasource: HeroBannerCarouselDatasource
@@ -556,6 +627,17 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
     );
   }
 
+  if (isComunicareBlogCategory(page, datasource)) {
+    return (
+      <ComunicareBlogHero
+        styles={styles}
+        renderingIdentifier={RenderingIdentifier}
+        isEditing={isEditing}
+        datasource={datasource}
+      />
+    );
+  }
+
   const isSupportHero = datasource.title?.jsonValue?.value === 'Suporte';
 
   return (
@@ -572,26 +654,14 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
         >
           {slides.map((slide) => (
             <div key={slide.id} className={cn('relative w-full flex-shrink-0', isSupportHero ? 'min-h-[36rem] md:min-h-[720px]' : 'min-h-[32rem]')}>
-              {(slide.slideImage?.jsonValue?.value?.src || isEditing || isSupportHero) && (
+              {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
                 <div className="absolute inset-0">
-                  {isSupportHero ? (
-                    <img
-                      src={SUPPORT_HERO_IMAGE}
-                      alt={
-                        typeof slide.slideImage?.jsonValue?.value?.alt === 'string'
-                          ? slide.slideImage.jsonValue.value.alt
-                          : 'Aparelho auditivo Signia'
-                      }
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <SmartMedia
-                      field={slide.slideImage?.jsonValue}
-                      fill
-                      sizes="100vw"
-                      className="object-cover"
-                    />
-                  )}
+                  <SmartMedia
+                    field={slide.slideImage?.jsonValue}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
                 </div>
               )}
               <div className={cn('relative z-10 flex items-center justify-end px-6 py-16 md:px-16', isSupportHero ? 'min-h-[36rem] md:min-h-[720px]' : 'min-h-[32rem]')}>

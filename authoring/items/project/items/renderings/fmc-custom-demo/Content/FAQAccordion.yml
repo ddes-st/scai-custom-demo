@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "0f7c27e2-b960-47e9-ab85-f8a9c45d0f9c"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -19,7 +19,7 @@ SharedFields:
   Value: "{76972C36-B419-4693-8D06-441D9837D77B}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='FAQAccordion Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FAQAccordion Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='FAQAccordion Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='FAQAccordion Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "22950185-d5ec-4186-bec2-328786eeb9a5"

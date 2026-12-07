@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "f44f91b0-859a-4fc5-88d8-1920deebb5e5"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{D1B911B5-CF67-4162-BB12-A7E9F26017CE}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='Quote Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='Quote Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='Quote Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='Quote Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "6141a240-b6aa-44f1-89a4-fd36dc9399c5"

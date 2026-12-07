@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "03964382-c9f2-40f8-b0b9-cd7fe11809c2"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -6,7 +6,7 @@ Path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/RelatedConten
 SharedFields:
 - ID: "003a72cd-4cd6-4392-9862-41d4159929cd"
   Hint: Data source
-  Value: "query:$site/Data/RichTextBlocks|query:$sharedSites/Data/RichTextBlocks"
+  Value: "query:$site/Data/RichTextBlocks|query:$sharedSites/*[@@name='Data']//*[@@templatename='RichTextBlock Folder']"
 - ID: "037fe404-dd19-4bf7-8e30-4dadf68b27b0"
   Hint: componentName
   Value: RelatedContent

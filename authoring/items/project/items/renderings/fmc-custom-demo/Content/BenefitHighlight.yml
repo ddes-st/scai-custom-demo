@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "d5d611e0-e088-4ef5-b545-c1de8cc66990"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -6,7 +6,7 @@ Path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/BenefitHighli
 SharedFields:
 - ID: "003a72cd-4cd6-4392-9862-41d4159929cd"
   Hint: Data source
-  Value: "query:$site/Data/FeatureHighlights|query:$sharedSites/Data/FeatureHighlights"
+  Value: "query:$site/Data/FeatureHighlights|query:$sharedSites/*[@@name='Data']//*[@@templatename='FeatureHighlight Folder']"
 - ID: "037fe404-dd19-4bf7-8e30-4dadf68b27b0"
   Hint: componentName
   Value: BenefitHighlight

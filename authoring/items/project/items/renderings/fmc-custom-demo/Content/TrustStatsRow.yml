@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "e6d0c7c1-acff-4e85-8600-196649feffb9"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -19,7 +19,7 @@ SharedFields:
   Value: "{16C3AA57-3944-427A-B2B8-15CD03355885}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='TrustStatsRow Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='TrustStatsRow Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='TrustStatsRow Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='TrustStatsRow Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "9651da24-a83e-4754-ba95-8569115cf0ec"

@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "eaa7cc9b-4657-410e-9a25-cd33c700261b"
 Parent: "a7d72959-f0b0-4557-aad0-2a93d55d936d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -19,7 +19,7 @@ SharedFields:
   Value: "{09A830E9-9170-482D-94A9-B024957C7962}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='ProductPricingCards Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ProductPricingCards Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='ProductPricingCards Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='ProductPricingCards Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "4a4919ff-3449-4550-8635-79aaee43bf08"

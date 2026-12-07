@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "c739db42-43e5-4dac-b5fc-404eddc9e37c"
 Parent: "0a7aa74e-9652-4890-b218-eac82f157663"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{CD463E67-290F-4365-B96D-DE763DC43CC2}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='NewsletterSignup Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='NewsletterSignup Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='NewsletterSignup Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='NewsletterSignup Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "e1ad4fe1-3b76-4b53-8be3-7745a45ac4d9"

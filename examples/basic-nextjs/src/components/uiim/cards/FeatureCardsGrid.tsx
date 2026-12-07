@@ -1077,9 +1077,6 @@ export const SodexoBrandsCtas = ({ fields, params, page }: FeatureCardsGridProps
 };
 
 /* Comunicare variant — three photo cards, circular arrow, no shadow */
-const SUPPORT_CONSULT_IMAGE =
-  'https://we-cdn-retail.wsasitecore.net/-/media/images/global-widex-bloomjp-bloomanz/life-style/16x9/in-store/audiologist-shirt/choosing-hearing-aid-hearing-appointment-shirt-16x9.jpg';
-
 function supportCardRank(title: string): number {
   if (/acessórios/i.test(title)) return 2;
   if (/primeira vez/i.test(title)) return 3;
@@ -1261,15 +1258,17 @@ const ComunicareSupport = ({
             </div>
             {feature && (
               <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
-                <img
-                  src={feature.cardImage?.jsonValue?.value?.src || SUPPORT_CONSULT_IMAGE}
-                  alt={
-                    typeof feature.cardImage?.jsonValue?.value?.alt === 'string'
-                      ? feature.cardImage.jsonValue.value.alt
-                      : 'Consulta auditiva'
-                  }
-                  className="h-auto w-full rounded-lg object-cover"
-                />
+                {feature.cardImage?.jsonValue?.value?.src ? (
+                  <img
+                    src={feature.cardImage.jsonValue.value.src}
+                    alt={
+                      typeof feature.cardImage.jsonValue.value.alt === 'string'
+                        ? feature.cardImage.jsonValue.value.alt
+                        : 'Consulta auditiva'
+                    }
+                    className="h-auto w-full rounded-lg object-cover"
+                  />
+                ) : null}
                 <div>
                   {(feature.cardTitle?.jsonValue?.value || isEditing) && (
                     <Text
@@ -1320,6 +1319,110 @@ const ComunicareSupport = ({
   );
 };
 
+function blogCardRank(card: FeatureCardItemFields): number {
+  const html = card.cardDescription?.jsonValue?.value || '';
+  const date = html.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  const minutes = Number((html.match(/(\d+)\s*Minutos/i) || [])[1] || 0);
+  if (!date) return minutes;
+  return Date.UTC(Number(date[3]), Number(date[2]) - 1, Number(date[1])) + minutes;
+}
+
+function cardImageAlt(card: FeatureCardItemFields, fallback: string): string {
+  const alt = card.cardImage?.jsonValue?.value?.alt;
+  return typeof alt === 'string' && alt ? alt : fallback;
+}
+
+/* Blog index and related articles — photo card, date, tags, Ler artigo. */
+const ComunicareBlogCards = ({
+  styles,
+  renderingIdentifier,
+  isEditing,
+  datasource,
+  cards,
+}: {
+  styles?: string;
+  renderingIdentifier?: string;
+  isEditing?: boolean;
+  datasource: FeatureCardsGridDatasource;
+  cards: FeatureCardItemFields[];
+}): JSX.Element => {
+  const ordered = [...cards].sort((a, b) => blogCardRank(b) - blogCardRank(a));
+
+  return (
+    <div className={cn('component feature-cards-grid', styles)} id={renderingIdentifier}>
+      <section className="w-full bg-white px-6 py-16">
+        <div className="mx-auto max-w-[72rem]">
+          {isEditing && (datasource.title?.jsonValue?.value || isEditing) && (
+            <Text field={datasource.title?.jsonValue} tag="h2" className="mb-8 text-2xl font-bold" />
+          )}
+          <div className="grid gap-6 md:grid-cols-3">
+            {ordered.map((card) => {
+              const src = card.cardImage?.jsonValue?.value?.src || '';
+              const externalImage = /wsasitecore\.net/i.test(src);
+              return (
+                <ContentSdkLink
+                  key={card.id}
+                  field={card.cardLink?.jsonValue}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl bg-white no-underline shadow-[0_8px_16px_rgba(207,207,198,0.4)]"
+                >
+                  {src ? (
+                    externalImage ? (
+                      <img
+                        src={src}
+                        alt={cardImageAlt(card, card.cardTitle?.jsonValue?.value || 'Artigo')}
+                        className="aspect-video w-full rounded-t-2xl object-cover"
+                      />
+                    ) : (
+                      <ContentSdkImage
+                        field={card.cardImage?.jsonValue}
+                        className="aspect-video w-full rounded-t-2xl object-cover"
+                      />
+                    )
+                  ) : (
+                    <div className="aspect-video w-full rounded-t-2xl bg-[#c4c4c4]" aria-hidden="true" />
+                  )}
+                  <div className="flex flex-1 flex-col px-6 pb-8 pt-6">
+                    {(card.cardDescription?.jsonValue?.value || isEditing) && (
+                      <ContentSdkRichText
+                        field={card.cardDescription?.jsonValue}
+                        className={cn(
+                          'text-base leading-6 [&_p]:m-0',
+                          '[&_.blog-tags]:mt-4 [&_.blog-tags]:flex [&_.blog-tags]:flex-wrap [&_.blog-tags]:gap-2',
+                          '[&_.blog-tags_span]:rounded-full [&_.blog-tags_span]:px-3 [&_.blog-tags_span]:py-1.5 [&_.blog-tags_span]:text-sm',
+                          '[&_.blog-tags_span]:[background:var(--brand-accent,#d2f4f6)] [&_.blog-tags_span]:[color:var(--brand-fg,#1d1d1b)]'
+                        )}
+                        style={{ color: 'var(--brand-fg, #212529)', fontFamily: 'var(--brand-body-font, inherit)' }}
+                      />
+                    )}
+                    {(card.cardTitle?.jsonValue?.value || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className="mt-3 text-[20px] font-extrabold leading-6"
+                        style={{ color: 'var(--brand-fg, #1d1d1b)', fontFamily: 'var(--brand-heading-font, inherit)' }}
+                      />
+                    )}
+                    <span
+                      className="mt-auto inline-flex items-center gap-2 pt-6 text-base"
+                      style={{ color: 'var(--brand-primary, #413c3c)' }}
+                    >
+                      {card.cardLink?.jsonValue?.value?.text || 'Ler artigo'}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </span>
+                  </div>
+                </ContentSdkLink>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 export const Comunicare = (props: FeatureCardsGridProps): JSX.Element => {
   const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
@@ -1327,7 +1430,19 @@ export const Comunicare = (props: FeatureCardsGridProps): JSX.Element => {
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
   const cards = datasource.children?.results || [];
-  const supportKind = supportSectionKind(datasource.title?.jsonValue?.value || '');
+  const title = datasource.title?.jsonValue?.value || '';
+  if (title === 'Artigos' || title === 'Relacionados') {
+    return (
+      <ComunicareBlogCards
+        styles={styles}
+        renderingIdentifier={RenderingIdentifier}
+        isEditing={isEditing}
+        datasource={datasource}
+        cards={cards}
+      />
+    );
+  }
+  const supportKind = supportSectionKind(title);
   if (supportKind) {
     return (
       <ComunicareSupport

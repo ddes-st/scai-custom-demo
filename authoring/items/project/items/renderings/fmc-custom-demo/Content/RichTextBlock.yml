@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "d008d5fe-b27e-419f-889c-115b3d48a114"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{F4E4FB5D-1AA3-4851-B349-14765BD8D390}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='RichTextBlock Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='RichTextBlock Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='RichTextBlock Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='RichTextBlock Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "61345f29-6197-48c8-b190-35f7b289310d"

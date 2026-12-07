@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "e194b962-0617-4a10-b4db-2a4d19248c13"
 Parent: "a7d72959-f0b0-4557-aad0-2a93d55d936d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -19,7 +19,7 @@ SharedFields:
   Value: "{F337398E-5A93-4D46-B893-6AA2DCCB6E80}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='FeatureCardsGrid Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "3d69bf01-6295-4478-bb0b-b7239e917ba8"

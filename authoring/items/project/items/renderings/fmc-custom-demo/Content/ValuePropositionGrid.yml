@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "4281e3cd-2309-4427-9a3e-d69fdd32fcda"
 Parent: "2a701448-0ceb-4b4f-9162-2b9d46434e3d"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -19,7 +19,7 @@ SharedFields:
   Value: "{C2D23D84-A2C4-46E3-BA20-B33C5BA1E21D}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='ValuePropositionGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ValuePropositionGrid Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='ValuePropositionGrid Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='ValuePropositionGrid Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "d1202d13-8b91-46c2-93db-9094cf410860"

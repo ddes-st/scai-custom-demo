@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "01fab68f-adae-4ad1-bfc6-1ae6125e71e7"
 Parent: "e1647ce1-4c12-4f5d-86a6-60848d035b4b"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -15,7 +15,7 @@ SharedFields:
   Value: "{1CEDC37D-38EB-46AB-A4D4-FBFC708DEA96}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='SearchExperience Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='SearchExperience Folder']"
+  Value: "query:$site/*[@@name='Data']/*[@@templatename='SearchExperience Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='SearchExperience Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "737d7fd7-282b-4d44-9b7b-bf85f5a9102b"
