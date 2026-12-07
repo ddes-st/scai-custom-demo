@@ -413,3 +413,137 @@ export const SodexoArticles = ({ fields, params, page }: HeroBannerCarouselProps
     </div>
   );
 };
+
+/* Comunicare variant — photo, pale card on the right, pill controls */
+export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = fields?.data?.datasource;
+  const slides = datasource?.children?.results || [];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (slides.length === 0) return;
+      setActiveIndex(((index % slides.length) + slides.length) % slides.length);
+    },
+    [slides.length]
+  );
+
+  useEffect(() => {
+    if (isPaused || isEditing || slides.length <= 1) return;
+    const timer = setInterval(() => goTo(activeIndex + 1), 6000);
+    return () => clearInterval(timer);
+  }, [activeIndex, isPaused, isEditing, slides.length, goTo]);
+
+  if (!datasource || slides.length === 0) return <HeroBannerCarouselDefaultComponent />;
+
+  return (
+    <div className={cn('component hero-banner-carousel', styles)} id={RenderingIdentifier}>
+      <section
+        className="relative w-full overflow-hidden"
+        aria-label={datasource.title?.jsonValue?.value || 'Destaques'}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div
+          className="flex transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {slides.map((slide) => (
+            <div key={slide.id} className="relative min-h-[32rem] w-full flex-shrink-0">
+              {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+                <div className="absolute inset-0">
+                  <SmartMedia
+                    field={slide.slideImage?.jsonValue}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className="relative z-10 flex min-h-[32rem] items-center justify-end px-6 py-16 md:px-16">
+                <div
+                  className="w-full max-w-md p-8 md:p-10"
+                  style={{
+                    backgroundColor: 'var(--brand-accent, #d2f4f6)',
+                    borderRadius: 'var(--brand-card-radius, 26px)',
+                  }}
+                >
+                  {(slide.slideTitle?.jsonValue?.value || isEditing) && (
+                    <Text
+                      field={slide.slideTitle?.jsonValue}
+                      tag="h2"
+                      className="text-3xl font-black uppercase leading-tight tracking-tight md:text-5xl"
+                      style={{
+                        color: 'var(--brand-heading, #595959)',
+                        fontFamily: 'var(--brand-heading-font, inherit)',
+                      }}
+                    />
+                  )}
+                  {(slide.slideSubtitle?.jsonValue?.value || isEditing) && (
+                    <ContentSdkRichText
+                      field={slide.slideSubtitle?.jsonValue}
+                      className="mt-4 text-base leading-relaxed [&_p]:m-0"
+                      style={{
+                        color: 'var(--brand-fg, #212529)',
+                        fontFamily: 'var(--brand-body-font, inherit)',
+                      }}
+                    />
+                  )}
+                  <div className="mt-8">
+                    <PrimaryButton field={slide.primaryLink?.jsonValue} isEditing={isEditing} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {slides.length > 1 && (
+          <div
+            className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full px-3 py-2"
+            style={{ backgroundColor: 'var(--brand-primary, #413c3c)' }}
+          >
+            {!isEditing && (
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex - 1)}
+                className="flex h-8 w-8 items-center justify-center text-white"
+                aria-label="Previous slide"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+            )}
+            <div className="flex items-center gap-1.5">
+              {slides.map((slide, i) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  className={cn('h-2.5 w-2.5 rounded-full', i === activeIndex ? 'bg-white' : 'bg-white/45')}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+            {!isEditing && (
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex + 1)}
+                className="flex h-8 w-8 items-center justify-center text-white"
+                aria-label="Next slide"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="9 6 15 12 9 18" />
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

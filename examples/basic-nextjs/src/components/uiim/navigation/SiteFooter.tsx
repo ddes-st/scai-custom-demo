@@ -550,3 +550,141 @@ export const Sodexo = (props: SiteFooterProps): JSX.Element => {
   );
 };
 
+type FooterLink = { text: string; href: string };
+
+const COMUNICARE_COLUMNS: { title: string; titleEn: string; links: FooterLink[]; linksEn: FooterLink[] }[] = [
+  {
+    title: 'Quem somos',
+    titleEn: 'About us',
+    links: [
+      { text: 'Sobre nós', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/' },
+      { text: 'Carreiras', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/carreira/' },
+      { text: 'Seja uma parceira Comunicare', href: 'https://www.comunicareaparelhosauditivos.com/seja-nosso-parceiro/' },
+      { text: 'Porquê escolher Comunicare', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/por-que-comunicare/' },
+    ],
+    linksEn: [
+      { text: 'About us', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/' },
+      { text: 'Careers', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/carreira/' },
+      { text: 'Become a Comunicare partner', href: 'https://www.comunicareaparelhosauditivos.com/seja-nosso-parceiro/' },
+      { text: 'Why choose Comunicare', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/por-que-comunicare/' },
+    ],
+  },
+  {
+    title: 'Nossos serviços',
+    titleEn: 'Our services',
+    links: [
+      { text: 'Depoimentos', href: 'https://www.comunicareaparelhosauditivos.com/aparelhos-auditivos/o-que-dizem-os-nossos-clientes/' },
+      { text: 'Agendar teste', href: 'https://www.comunicareaparelhosauditivos.com/marcar-consulta/' },
+      { text: 'Compre Online', href: 'https://loja.comunicareaparelhosauditivos.com/' },
+      { text: 'Encontre uma unidade mais próxima a você', href: 'https://www.comunicareaparelhosauditivos.com/centros-auditivos/' },
+    ],
+    linksEn: [
+      { text: 'Testimonials', href: 'https://www.comunicareaparelhosauditivos.com/aparelhos-auditivos/o-que-dizem-os-nossos-clientes/' },
+      { text: 'Book a test', href: 'https://www.comunicareaparelhosauditivos.com/marcar-consulta/' },
+      { text: 'Buy online', href: 'https://loja.comunicareaparelhosauditivos.com/' },
+      { text: 'Find a location near you', href: 'https://www.comunicareaparelhosauditivos.com/centros-auditivos/' },
+    ],
+  },
+  {
+    title: 'Como podemos ajudar',
+    titleEn: 'How we can help',
+    links: [
+      { text: 'Fale conosco', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/fale-conosco/' },
+      { text: 'Blog', href: 'https://www.comunicareaparelhosauditivos.com/blog/' },
+      { text: 'Inscreva-se e receba novidades!', href: 'https://www.comunicareaparelhosauditivos.com/inscricao-no-boletim-informativo/' },
+    ],
+    linksEn: [
+      { text: 'Contact us', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/fale-conosco/' },
+      { text: 'Blog', href: 'https://www.comunicareaparelhosauditivos.com/blog/' },
+      { text: 'Subscribe for news', href: 'https://www.comunicareaparelhosauditivos.com/inscricao-no-boletim-informativo/' },
+    ],
+  },
+];
+
+const COMUNICARE_LEGAL: FooterLink[] = [
+  { text: 'Política de privacidade', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/politica-de-privacidade/' },
+  { text: 'Termos e Condições', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/termos-condicoes/' },
+  { text: 'Política de Cookies', href: 'https://www.wsa.com/services/cookie-policy/' },
+];
+
+const COMUNICARE_LEGAL_EN: FooterLink[] = [
+  { text: 'Privacy policy', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/politica-de-privacidade/' },
+  { text: 'Terms and conditions', href: 'https://www.comunicareaparelhosauditivos.com/quem-somos/termos-condicoes/' },
+  { text: 'Cookie policy', href: 'https://www.wsa.com/services/cookie-policy/' },
+];
+
+function footerLanguage(page: SiteFooterProps['page']): string {
+  const context = page?.layout?.sitecore?.context as { language?: string } | undefined;
+  return context?.language || 'pt-BR';
+}
+
+/* Comunicare variant — charcoal columns from the live footer.
+   SiteFooterData only has BrandLogo, so these links are not authorable fields. */
+export const Comunicare = (props: SiteFooterProps): JSX.Element => {
+  const { params, page } = props;
+  const { styles, RenderingIdentifier } = params;
+  const brandLogo = getBrandLogo(props);
+  const english = footerLanguage(page).toLowerCase().startsWith('en');
+  const legal = english ? COMUNICARE_LEGAL_EN : COMUNICARE_LEGAL;
+
+  if (!params) return <SiteFooterDefaultComponent />;
+
+  return (
+    <div className={cn('component site-footer', styles)} id={RenderingIdentifier}>
+      <footer
+        className="w-full"
+        style={{
+          backgroundColor: 'var(--brand-footer-bg, #413c3c)',
+          color: 'var(--brand-footer-fg, #ffffff)',
+        }}
+      >
+        <div className="mx-auto grid max-w-[72rem] gap-10 px-6 py-14 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+          <Logo brandLogo={brandLogo} />
+          {COMUNICARE_COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h2
+                className="mb-4 text-xs font-semibold uppercase tracking-wider"
+                style={{ fontFamily: 'var(--brand-heading-font, inherit)' }}
+              >
+                {english ? column.titleEn : column.title}
+              </h2>
+              <ul className="space-y-2">
+                {(english ? column.linksEn : column.links).map((link) => (
+                  <li key={link.href + link.text}>
+                    <a
+                      href={link.href}
+                      className="text-sm opacity-80 transition-opacity hover:opacity-100"
+                      style={{ fontFamily: 'var(--brand-body-font, inherit)' }}
+                    >
+                      {link.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="border-t" style={{ borderColor: 'rgba(255,255,255,0.15)' }}>
+          <div className="mx-auto flex max-w-[72rem] flex-col gap-3 px-6 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <p className="opacity-70" style={{ fontFamily: 'var(--brand-body-font, inherit)' }}>
+              &copy; {new Date().getFullYear()} Comunicare Aparelhos Auditivos
+            </p>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2">
+              {legal.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="opacity-70 transition-opacity hover:opacity-100"
+                  style={{ fontFamily: 'var(--brand-body-font, inherit)' }}
+                >
+                  {link.text}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+

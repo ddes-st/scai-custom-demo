@@ -16,6 +16,7 @@ import * as LandingFAQ from 'src/components/uiim/landing/LandingFAQ';
 import * as NewsletterSignup from 'src/components/uiim/forms/NewsletterSignup';
 import * as IdentityEventDevForm from 'src/components/uiim/forms/IdentityEventDevForm';
 import * as IdentityCaptureForm from 'src/components/uiim/forms/IdentityCaptureForm';
+import * as ClinicFinder from 'src/components/uiim/forms/ClinicFinder';
 import * as RelatedContent from 'src/components/uiim/content/RelatedContent';
 import * as FeatureHighlight from 'src/components/uiim/content/FeatureHighlight';
 import * as BlogListing from 'src/components/uiim/content/BlogListing';
@@ -68,6 +69,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['NewsletterSignup', { ...NewsletterSignup }],
   ['IdentityEventDevForm', { ...IdentityEventDevForm }],
   ['IdentityCaptureForm', { ...IdentityCaptureForm }],
+  ['ClinicFinder', { ...ClinicFinder }],
   ['RelatedContent', { ...RelatedContent }],
   ['FeatureHighlight', { ...FeatureHighlight }],
   ['BlogListing', { ...BlogListing }],

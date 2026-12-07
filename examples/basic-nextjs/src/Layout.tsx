@@ -11,6 +11,7 @@ import Scripts from "src/Scripts";
 import SitecoreStyles from "components/content-sdk/SitecoreStyles";
 import { AppPlaceholder } from "@sitecore-content-sdk/nextjs";
 import componentMap from ".sitecore/component-map";
+import { comunicareBrandVars, isComunicareSite } from "@/lib/comunicare-brand-style";
 import { isSodexoBrandDetailPage } from "@/lib/sodexo-page";
 import { brandStyleVars, getPageBrandStyle, resolveBrandStyle } from "@/lib/sodexo-brand-style";
 
@@ -166,12 +167,15 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const bgHex = routeFields?.BackgroundColor?.value?.toString?.()?.trim();
   const isValidHex =
     bgHex && /^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/.test(bgHex);
-  const brandVars = isSodexoBrandDetailPage(page)
-    ? brandStyleVars(resolveBrandStyle(getPageBrandStyle(page)))
-    : undefined;
+  const isComunicare = isComunicareSite(page);
+  const brandVars = isComunicare
+    ? comunicareBrandVars()
+    : isSodexoBrandDetailPage(page)
+      ? brandStyleVars(resolveBrandStyle(getPageBrandStyle(page)))
+      : undefined;
   const rootStyle = {
-    ...(isValidHex ? { backgroundColor: bgHex, minHeight: "100vh" } : undefined),
     ...brandVars,
+    ...(isValidHex ? { backgroundColor: bgHex, minHeight: "100vh" } : undefined),
   };
 
   return (
@@ -179,7 +183,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       <Scripts />
       <SitecoreStyles layoutData={layout} />
       {/* root placeholder for the app, which we add components to using route data */}
-      <div className={mainClassPageEditing} style={rootStyle}>
+      <div className={isComunicare ? `${mainClassPageEditing} comunicare-site` : mainClassPageEditing} style={rootStyle}>
         {mode.isDesignLibrary ? (
           route && (
             <DesignLibraryApp

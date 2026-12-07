@@ -306,3 +306,55 @@ export const Sodexo = ({ fields, params, page }: NewsletterSignupProps): JSX.Ele
   );
 };
 
+/* Comunicare variant — teal band, uppercase heading, pill email field */
+export const Comunicare = ({ fields, params, page }: NewsletterSignupProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const [submitted, setSubmitted] = useState(false);
+  if (!fields) return <NewsletterSignupDefaultComponent />;
+
+  return (
+    <div className={cn('component newsletter-signup', styles)} id={RenderingIdentifier}>
+      <section className="w-full px-6 py-16" style={{ backgroundColor: 'var(--brand-secondary, #78dfe5)' }}>
+        <div className="mx-auto max-w-[72rem]">
+          {(fields.Title?.value || isEditing) && (
+            <Text
+              field={fields.Title}
+              tag="h2"
+              className="max-w-xl text-3xl font-black uppercase leading-tight md:text-5xl"
+              style={{
+                color: 'var(--brand-heading, #595959)',
+                fontFamily: 'var(--brand-heading-font, inherit)',
+              }}
+            />
+          )}
+          {(fields.Description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={fields.Description}
+              className="mt-4 max-w-xl text-base leading-7 [&_p]:m-0"
+              style={{
+                color: 'var(--brand-fg, #212529)',
+                fontFamily: 'var(--brand-body-font, inherit)',
+              }}
+            />
+          )}
+          <div className="mt-8">
+            <FormRow
+              fields={fields}
+              isEditing={isEditing}
+              submitted={submitted}
+              onSubmit={() => setSubmitted(true)}
+              inputClassName="h-12 border-0 bg-white px-5 shadow-none"
+              buttonClassName="h-12 px-8"
+              buttonStyle={{
+                backgroundColor: 'var(--brand-primary, #413c3c)',
+                color: 'var(--brand-primary-foreground, #ffffff)',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+

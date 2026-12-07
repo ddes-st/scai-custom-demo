@@ -10,6 +10,7 @@ import {
   Text,
 } from '@sitecore-content-sdk/nextjs';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
@@ -894,6 +895,81 @@ export const Minimal = ({ fields, params }: NavigationHeaderProps): JSX.Element 
         <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-4 sm:px-6">
           <Logo brandLogo={brandLogo} />
         </div>
+      </header>
+    </div>
+  );
+};
+
+function linkPath(href?: string): string {
+  if (!href) return '';
+  try {
+    return (href.startsWith('http') ? new URL(href).pathname : href).replace(/\/$/, '') || '/';
+  } catch {
+    return href;
+  }
+}
+
+/* Comunicare variant — white bar, underlined active item, charcoal pill */
+export const Comunicare = ({ fields, params, page }: NavigationHeaderProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname() || '/';
+  const datasource = fields?.data?.datasource;
+
+  if (!datasource) return <NavigationHeaderDefaultComponent />;
+
+  const links = datasource.children?.results || [];
+  const brandLogo = datasource.brandLogo?.jsonValue;
+  const activeIndex = (() => {
+    const match = links.findIndex((item) => {
+      const path = linkPath(item.linkUrl?.jsonValue?.value?.href);
+      return path !== '/' && path.length > 1 && pathname.includes(path);
+    });
+    return match >= 0 ? match : 0;
+  })();
+
+  return (
+    <div className={cn('component navigation-header', styles)} id={RenderingIdentifier}>
+      <header
+        className="w-full border-b"
+        style={{
+          backgroundColor: 'var(--brand-header-bg, #ffffff)',
+          borderColor: 'var(--brand-border, #e6e6e6)',
+        }}
+      >
+        <div className="mx-auto flex max-w-[72rem] items-center justify-between gap-6 px-6 py-4">
+          <Logo brandLogo={brandLogo} className="shrink-0" />
+          <nav className="hidden items-center gap-8 lg:flex">
+            {links.map((item, index) => (
+              <ContentSdkLink
+                key={item.id}
+                field={item.linkUrl?.jsonValue}
+                className={cn(
+                  'pb-1 text-sm font-medium transition-opacity hover:opacity-70',
+                  index === activeIndex && 'border-b-2'
+                )}
+                style={{
+                  color: 'var(--brand-header-fg, #212529)',
+                  fontFamily: 'var(--brand-body-font, inherit)',
+                  borderColor: 'var(--brand-fg, #212529)',
+                }}
+              >
+                {item.linkText?.jsonValue?.value && <Text field={item.linkText.jsonValue} />}
+              </ContentSdkLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <CtaButton
+              className="rounded-full px-5 py-2.5"
+              label={datasource.ctaLabel?.jsonValue}
+              link={datasource.ctaLink?.jsonValue}
+              isEditing={isEditing}
+            />
+            <MenuButton open={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
+          </div>
+        </div>
+        <MobileMenu items={links} open={menuOpen} onClose={() => setMenuOpen(false)} />
       </header>
     </div>
   );

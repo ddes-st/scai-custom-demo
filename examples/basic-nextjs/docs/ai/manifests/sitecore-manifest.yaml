@@ -1,6 +1,6 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-09-29T13:25:00Z"
-lastUpdatedBy: "claude-agent"
+lastUpdatedAt: "2026-12-07T19:45:00+01:00"
+lastUpdatedBy: "cursor-agent"
 
 project:
   siteCollection: "main"
@@ -20,6 +20,64 @@ availableRenderings:
   renderingCount: 40
   note: "Merge of sodexo and main: kept Quote {F44F91B0-859A-4FC5-88D8-1920DEEBB5E5} plus search renderings SearchResults {D33F0079-E54F-48C3-A33A-6A3A83146DA8}, SearchCollection {158772E0-46FD-4626-9144-527C24854F97}, and SearchTypeahead {59FFD4F9-1D2B-4C56-94D8-C15235AC3E0F}."
 
+comunicareDemoVariants:
+  root: "/sitecore/content/WSA/comunicare/Presentation/Headless Variants"
+  rootId: "{BA84FF35-8744-4EDD-AFEF-F85E298733C9}"
+  updatedAt: "2026-12-07T19:45:00+01:00"
+  note: "Variant definitions for the Comunicare demo only. Shared library folders and Sodexo variant items were not changed. SiteFooter columns are not fields on SiteFooterData."
+  components:
+    - name: "AnnouncementBar"
+      containerId: "{C984BFFB-2218-461D-A7BD-694D89D9A607}"
+      variants:
+        - { name: "Default", itemId: "{45307158-D167-4213-B831-A47D94CC3197}" }
+        - { name: "ComunicareUtility", itemId: "{0280391F-72BA-4C25-8ED0-1098DEA87DA0}" }
+    - name: "NavigationHeader"
+      containerId: "{B432B6B6-1F24-4546-A350-5AFCCDF9A832}"
+      variants:
+        - { name: "Default", itemId: "{441EEFBF-7620-4742-9F42-DE6BAF5FACE4}" }
+        - { name: "Comunicare", itemId: "{BD6451E1-6494-49B2-AEB9-E0CBD4AF89A6}" }
+    - name: "HeroBannerCarousel"
+      containerId: "{24AF4760-1455-4B9F-9884-0E6044DACE00}"
+      variants:
+        - { name: "Default", itemId: "{6E375E98-84DE-41DC-B858-06CA8E770F01}" }
+        - { name: "Comunicare", itemId: "{551E47E5-7E9D-49D1-B29D-14D1E009E94C}" }
+    - name: "FeatureCardsGrid"
+      containerId: "{78F332B5-AF73-414A-9009-0D773E5D4621}"
+      variants:
+        - { name: "Default", itemId: "{5FCF2505-79D3-4BD6-9444-3D6A0CDA57BD}" }
+        - { name: "Comunicare", itemId: "{35D4A0E9-6D87-4A53-9746-9F82CA351D54}" }
+    - name: "TestimonialBlock"
+      containerId: "{3C6636FF-6C64-4B79-B6E8-9C23D0883140}"
+      variants:
+        - { name: "Default", itemId: "{0D01C369-850C-4D90-B0D4-EF3A98D06FF4}" }
+        - { name: "Comunicare", itemId: "{A0499A9D-35AD-42B6-A47E-EBD73A3AAEA0}" }
+    - name: "FeatureHighlight"
+      containerId: "{11060694-6AE7-458F-988E-E1419179AF6D}"
+      variants:
+        - { name: "Default", itemId: "{CFAC7BC6-F441-4313-9138-25364D0861EE}" }
+        - { name: "Comunicare", itemId: "{6BC3FF70-C22C-458F-98A4-48D67616A002}" }
+    - name: "NewsletterSignup"
+      containerId: "{9599D16D-88E0-4C09-93E2-DA2063DAB468}"
+      variants:
+        - { name: "Default", itemId: "{52762E7F-DB1A-4C63-917B-C27D5B570E7D}" }
+        - { name: "Comunicare", itemId: "{FE5FE802-8CE7-4F30-AFFA-37CB2EEBB8E7}" }
+    - name: "CTABanner"
+      containerId: "{A4C5C448-6ECE-428A-B8B2-A2CA2C2598EE}"
+      variants:
+        - { name: "Default", itemId: "{F30CEF2E-FA37-48B6-B014-583817B03D8E}" }
+        - { name: "ComunicareSplit", itemId: "{84DAF769-0D88-45AB-9188-C2C9DB9F3654}" }
+    - name: "SiteFooter"
+      containerId: "{189562F5-FCAB-40AC-AFA0-9DB08119F841}"
+      variants:
+        - { name: "Default", itemId: "{F1B906D7-4CA7-455C-BC91-D46A8438689F}" }
+        - { name: "Comunicare", itemId: "{B218C6FF-C678-4F0C-A6E4-31C149E41388}" }
+    - name: "ClinicFinder"
+      containerId: "{53467025-08D9-40DD-84DB-6B45256ED187}"
+      variants:
+        - { name: "Default", itemId: "{FBF97A6A-6463-49BE-8AED-950C2CCB8F62}" }
+        - { name: "Band", itemId: "{0AE711A9-B98C-49C1-A355-C36327153D32}" }
+        - { name: "WithMap", itemId: "{3AD13833-DC98-47A1-AABE-54FCA46D0261}" }
+
 components:
   - name: "AnnouncementBar"
     kind: "simple"
@@ -34,6 +92,7 @@ components:
       variants:
         - "Default"
         - "Highlight"
+        - "ComunicareUtility"
 
     templates:
       datasource:
@@ -140,6 +199,7 @@ components:
         - "Default"
         - "Transparent"
         - "Minimal"
+        - "Comunicare"
 
     templates:
       parent:
@@ -957,6 +1017,7 @@ components:
         - "Carousel"
         - "Grid"
         - "WithPhoto"
+        - "Comunicare"
 
     templates:
       datasource:
@@ -1076,6 +1137,7 @@ components:
         - "WithImage"
         - "Split"
         - "Minimal"
+        - "ComunicareSplit"
 
     templates:
       datasource:
@@ -1176,6 +1238,7 @@ components:
         - "TwoColumn"
         - "WithImages"
         - "Carousel"
+        - "Comunicare"
 
     templates:
       datasource:
@@ -1505,6 +1568,7 @@ components:
         - "Default"
         - "Minimal"
         - "MegaFooter"
+        - "Comunicare"
 
     templates:
       datasource:
@@ -1593,6 +1657,7 @@ components:
         - "Default"
         - "Banner"
         - "Compact"
+        - "Comunicare"
 
     templates:
       datasource:
@@ -1675,6 +1740,106 @@ components:
         - "Silent-write fields (Datasource Template, Location, __Masters, __Standard values)"
 
     notes: []
+
+  - name: "ClinicFinder"
+    kind: "simple"
+    category: "Forms"
+    status: "complete"
+    createdAt: "2026-12-07T19:20:00Z"
+    updatedAt: "2026-12-07T19:20:00Z"
+
+    react:
+      filePath: "src/components/uiim/forms/ClinicFinder.tsx"
+      componentMapKey: "ClinicFinder"
+      variants:
+        - "Default"
+        - "Band"
+        - "WithMap"
+
+    templates:
+      datasource:
+        name: "ClinicFinder"
+        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/ClinicFinder"
+        itemId: "{48B29018-6C43-4953-A332-DA092C4CF220}"
+        sectionName: "Data"
+        fields:
+          - { name: "Title", type: "Single-Line Text", itemId: "{FFEB8209-455D-4327-815E-980B6B9C1BF8}" }
+          - { name: "Placeholder", type: "Single-Line Text", itemId: "{CBC66BBB-F22D-404A-A9C8-463816284848}" }
+          - { name: "SubmitLabel", type: "Single-Line Text", itemId: "{5380BFFB-16FE-4FA7-932C-60508C586578}" }
+          - { name: "LocationLabel", type: "Single-Line Text", itemId: "{98EC4086-9F67-4A05-8666-E74508616D6E}" }
+          - { name: "MapImage", type: "Image", itemId: "{E9C2A1AF-7E72-4D20-A6B6-5953EE8919A5}" }
+        baseTemplatesSet: true
+        standardValues:
+          itemId: "{7162D815-8544-49FD-82A6-0F74F923EAC0}"
+          linked: true
+
+      folder:
+        name: "ClinicFinder Folder"
+        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/ClinicFinder Folder"
+        itemId: "{28C35A84-7C9D-446A-AFC6-D4676EF36070}"
+        standardValues:
+          itemId: "{AD37E5B1-D176-42CF-87E0-90CEB142ED9A}"
+          linked: true
+          masters: ["ClinicFinder"]
+
+      renderingParams:
+        name: "ClinicFinder"
+        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms/ClinicFinder"
+        itemId: "{B731DF49-D71C-46AF-8AEE-65844813175F}"
+        baseTemplatesSet: true
+
+    datasourceFolder:
+      name: "ClinicFinders"
+      path: "/sitecore/content/WSA/comunicare/Data/ClinicFinders"
+      itemId: "{09C933F6-5354-437B-98FA-90EDE7799F47}"
+      insertOptionsSet: true
+      exampleItem:
+        name: "Comunicare - Clinic Finder"
+        itemId: "{87FF24FF-A594-4404-A3E6-1B6CB0E21B54}"
+      additionalItems:
+        - { name: "Comunicare - Clinic Finder Map", itemId: "{8AF8CE57-F6CD-4CAD-9C54-01DC2AA8996A}" }
+
+    rendering:
+      name: "ClinicFinder"
+      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms/ClinicFinder"
+      itemId: "{7E16668E-78C9-4968-A91A-85530ACD464D}"
+      componentName: "ClinicFinder"
+      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/ClinicFinder"
+      datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='ClinicFinder Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ClinicFinder Folder']"
+      parametersTemplateId: "{B731DF49-D71C-46AF-8AEE-65844813175F}"
+      componentQuery: ""
+      addFieldEditorButton: "1"
+      registeredInAvailableRenderings: true
+      availableRenderingsItemId: "{0EB48743-AA46-4565-8919-FE88AE6DB3D1}"
+
+    headlessVariants:
+      containerPath: "/sitecore/content/WSA/comunicare/Presentation/Headless Variants/ClinicFinder"
+      containerId: "{53467025-08D9-40DD-84DB-6B45256ED187}"
+      variants:
+        - { name: "Default", itemId: "{FBF97A6A-6463-49BE-8AED-950C2CCB8F62}" }
+        - { name: "Band", itemId: "{0AE711A9-B98C-49C1-A355-C36327153D32}" }
+        - { name: "WithMap", itemId: "{3AD13833-DC98-47A1-AABE-54FCA46D0261}" }
+
+    verification:
+      checkedAt: "2026-12-07T19:20:00Z"
+      passed:
+        - "Datasource template with Standard Template and Grid Parameters"
+        - "Five fields with explicit Type"
+        - "Standard values created"
+        - "Folder template created under the shared library"
+        - "Datasource folder created under WSA/comunicare/Data"
+        - "JSON rendering with empty ComponentQuery"
+        - "Component Name is ClinicFinder"
+        - "Parameters Template is a GUID"
+        - "Appended to Comunicare Page Content available renderings"
+        - "Default, Band, and WithMap variant definitions under WSA/comunicare"
+        - "React file and component map registration"
+      failed: []
+      pendingManual:
+        - "__Standard values and __Masters are silent-write; the API did not echo them"
+
+    notes:
+      - "2026-12-07: New component for the Comunicare clinic search. Datasource content lives only under WSA/comunicare."
 
   - name: "IdentityCaptureForm"
     kind: "simple"
@@ -2055,6 +2220,7 @@ components:
         - "Centered"
         - "WithVideo"
         - "IconLeft"
+        - "Comunicare"
 
     templates:
       datasource:
@@ -2148,6 +2314,7 @@ components:
       variants:
         - "Default"
         - "WithThumbnails"
+        - "Comunicare"
 
     templates:
       parent:

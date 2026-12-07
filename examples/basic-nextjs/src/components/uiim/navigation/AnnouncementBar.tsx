@@ -113,3 +113,47 @@ export const Highlight = ({ fields, params, page }: AnnouncementBarProps): JSX.E
     </div>
   );
 };
+
+const utilityPillClass =
+  'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-80';
+
+const utilityPillStyle: React.CSSProperties = {
+  borderColor: 'var(--brand-fg, #212529)',
+  color: 'var(--brand-fg, #212529)',
+  fontFamily: 'var(--brand-body-font, inherit)',
+  backgroundColor: 'transparent',
+};
+
+/* Comunicare variant — pale utility strip, phone and units as outline pills */
+export const ComunicareUtility = ({ fields, params, page }: AnnouncementBarProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+
+  if (!fields) return <AnnouncementBarDefaultComponent />;
+
+  return (
+    <div className={cn('component announcement-bar', styles)} id={RenderingIdentifier}>
+      <div className="w-full" style={{ backgroundColor: 'var(--brand-accent, #d2f4f6)' }}>
+        <div className="mx-auto flex max-w-[72rem] items-center justify-end gap-3 px-6 py-2">
+          {(fields.Message?.value || isEditing) && (
+            <span className={utilityPillClass} style={utilityPillStyle}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z" />
+              </svg>
+              <Text field={fields.Message} tag="span" />
+            </span>
+          )}
+          {(fields.BarLink?.value?.href || isEditing) && (
+            <span className={utilityPillClass} style={utilityPillStyle}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <ContentSdkLink field={fields.BarLink} />
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

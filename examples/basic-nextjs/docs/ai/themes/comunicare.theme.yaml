@@ -1,0 +1,130 @@
+# Client Brand Theme — Comunicare
+# Extracted from: https://www.comunicareaparelhosauditivos.com/
+# Tokens come from computed styles. Tone comes from the homepage screenshots.
+
+client:
+  name: "Comunicare"
+  sourceUrl: "https://www.comunicareaparelhosauditivos.com/"
+  extractedAt: "2026-12-07T18:45:00+01:00"
+  extractedBy: "cursor"
+
+colors:
+  primary: "#413c3c"
+  primaryForeground: "#ffffff"
+  secondary: "#78dfe5"
+  secondaryForeground: "#212529"
+  accent: "#d2f4f6"
+  accentForeground: "#595959"
+  background: "#ffffff"
+  foreground: "#212529"
+  muted: "#d2f4f6"
+  mutedForeground: "#595959"
+  headerBackground: "#ffffff"
+  headerForeground: "#212529"
+  footerBackground: "#413c3c"
+  footerForeground: "#ffffff"
+  border: "#e6e6e6"
+  ring: "#78dfe5"
+  extra:
+    - { name: "teal", value: "#78dfe5" }
+    - { name: "paleCyan", value: "#d2f4f6" }
+    - { name: "charcoal", value: "#413c3c" }
+    - { name: "heading", value: "#595959" }
+    - { name: "ink", value: "#1d1d1b" }
+    - { name: "utilityBar", value: "#d2f4f6" }
+    - { name: "darkBand", value: "#595959" }
+
+typography:
+  headingFamily: "'Noto Sans', sans-serif"
+  headingWeight: "800"
+  bodyFamily: "'Noto Sans', sans-serif"
+  bodyWeight: "400"
+  monoFamily: "'Noto Sans', sans-serif"
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;800;900&display=swap"
+  scale:
+    hero: "3.5rem"
+    h1: "3.5rem"
+    h2: "3rem"
+    h3: "1.75rem"
+    body: "1rem"
+    small: "0.875rem"
+  headingTransform: "none"
+  letterSpacing: "0.01em"
+  lineHeight: "1.5"
+
+spacing:
+  density: "normal"
+  sectionGap: "4.5rem"
+  containerMaxWidth: "1152px"
+  containerPadding: "1.5rem"
+
+shape:
+  borderRadius: "26px"
+  buttonRadius: "100px"
+  cardRadius: "26px"
+  imageRadius: "26px"
+  shadowStyle: "none"
+  borderStyle: "subtle"
+
+tone:
+  overall: "modern"
+  colorMode: "light"
+  contrast: "medium"
+  imagery: "photography"
+  heroStyle: "full-bleed-image"
+  cardStyle: "image-top"
+  navStyle: "solid-bar"
+
+tailwind:
+  colors:
+    brand:
+      primary: "#413c3c"
+      secondary: "#78dfe5"
+      accent: "#d2f4f6"
+  fontFamily:
+    heading: ["Noto Sans", "sans-serif"]
+    body: ["Noto Sans", "sans-serif"]
+  borderRadius:
+    DEFAULT: "26px"
+    button: "100px"
+    card: "26px"
+
+cssVariables: |
+  :root {
+    --brand-primary: #413c3c;
+    --brand-primary-foreground: #ffffff;
+    --brand-secondary: #78dfe5;
+    --brand-secondary-foreground: #212529;
+    --brand-accent: #d2f4f6;
+    --brand-accent-foreground: #595959;
+    --brand-bg: #ffffff;
+    --brand-fg: #212529;
+    --brand-muted: #d2f4f6;
+    --brand-muted-fg: #595959;
+    --brand-header-bg: #ffffff;
+    --brand-header-fg: #212529;
+    --brand-footer-bg: #413c3c;
+    --brand-footer-fg: #ffffff;
+    --brand-border: #e6e6e6;
+    --brand-ring: #78dfe5;
+    --brand-heading-font: 'Noto Sans', sans-serif;
+    --brand-body-font: 'Noto Sans', sans-serif;
+    --brand-radius: 26px;
+    --brand-button-radius: 100px;
+    --brand-card-radius: 26px;
+  }
+
+extraction:
+  confidence: "high"
+  method: "playwright-full"
+  notes:
+    - "Live font is aktivGrotesk (proprietary). The site already falls back to Noto Sans, so the demo uses Noto Sans at 400, 500, 800, and 900."
+    - "Hero headlines are uppercase, weight 900, color #595959. Section titles such as the h2 are sentence case, weight 800, same gray."
+    - "Primary buttons are charcoal pills (#413c3c, 100px radius, white label). The brand teal (#78dfe5) is the search band, quote panel, and newsletter band, not the button fill."
+    - "Pale cyan (#d2f4f6) is the utility bar, the hero text card (26px radius), and the clinic-finder wash."
+    - "Main navigation is a white solid bar under that pale utility strip. Active item uses a dark underline."
+    - "Cards are white, 26px radius, no shadow, image on top, circular arrow link."
+    - "Hero is a full-bleed photo carousel with a right-aligned pale card over the image."
+    - "A dark split band (#595959 / #413c3c) sits above the footer. Footer chrome is charcoal."
+    - "These tokens will be applied on the comunicare site only. They will not be written as a global override that restyles Sodexo, group, or brand-hub."
+    - "Scraper container max-width of 31px was discarded. A real content row measured 1152px."

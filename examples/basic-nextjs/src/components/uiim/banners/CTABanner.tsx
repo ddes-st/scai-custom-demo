@@ -393,3 +393,63 @@ export const SodexoBrandsMarket = ({ fields, params, page }: CTABannerProps): JS
   );
 };
 
+const splitButtonClass =
+  'mt-8 inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-opacity hover:opacity-90';
+
+/* Comunicare variant — two dark columns, one action each */
+export const ComunicareSplit = (props: CTABannerProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <CTABannerDefaultComponent />;
+
+  const buttonStyle: React.CSSProperties = {
+    backgroundColor: 'var(--brand-primary-foreground, #ffffff)',
+    color: 'var(--brand-primary, #413c3c)',
+    borderRadius: 'var(--brand-button-radius, 100px)',
+    fontFamily: 'var(--brand-body-font, inherit)',
+  };
+
+  return (
+    <div className={cn('component cta-banner', styles)} id={RenderingIdentifier}>
+      <section className="grid w-full md:grid-cols-2">
+        <div className="px-8 py-16 md:px-14" style={{ backgroundColor: 'var(--brand-dark, #595959)' }}>
+          {(fields.Title?.value || isEditing) && (
+            <Text
+              field={fields.Title}
+              tag="h2"
+              className="max-w-md text-3xl font-extrabold leading-tight"
+              style={{
+                color: 'var(--brand-primary-foreground, #ffffff)',
+                fontFamily: 'var(--brand-heading-font, inherit)',
+              }}
+            />
+          )}
+          {(fields.PrimaryLink?.value?.href || isEditing) && (
+            <div>
+              <ContentSdkLink field={fields.PrimaryLink} className={splitButtonClass} style={buttonStyle} />
+            </div>
+          )}
+        </div>
+        <div className="px-8 py-16 md:px-14" style={{ backgroundColor: 'var(--brand-primary, #413c3c)' }}>
+          {(fields.Description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={fields.Description}
+              className="max-w-md text-3xl font-extrabold leading-tight [&_p]:m-0"
+              style={{
+                color: 'var(--brand-primary-foreground, #ffffff)',
+                fontFamily: 'var(--brand-heading-font, inherit)',
+              }}
+            />
+          )}
+          {(fields.SecondaryLink?.value?.href || isEditing) && (
+            <div>
+              <ContentSdkLink field={fields.SecondaryLink} className={splitButtonClass} style={buttonStyle} />
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
+

@@ -1071,3 +1071,88 @@ export const SodexoBrandsCtas = ({ fields, params, page }: FeatureCardsGridProps
     </div>
   );
 };
+
+/* Comunicare variant — three photo cards, circular arrow, no shadow */
+export const Comunicare = (props: FeatureCardsGridProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <FeatureCardsGridDefaultComponent />;
+  const cards = datasource.children?.results || [];
+
+  return (
+    <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>
+      <section className="w-full px-6 py-16" style={{ backgroundColor: 'var(--brand-bg, #ffffff)' }}>
+        <div className="mx-auto max-w-[72rem]">
+          {(datasource.title?.jsonValue?.value || isEditing) && (
+            <Text
+              field={datasource.title?.jsonValue}
+              tag="h2"
+              className="mb-10 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl"
+              style={{
+                color: 'var(--brand-heading, #595959)',
+                fontFamily: 'var(--brand-heading-font, inherit)',
+              }}
+            />
+          )}
+          <div className="grid gap-8 md:grid-cols-3">
+            {cards.map((card) => (
+              <article
+                key={card.id}
+                className="flex flex-col overflow-hidden bg-white"
+                style={{ borderRadius: 'var(--brand-card-radius, 26px)' }}
+              >
+                {(card.cardImage?.jsonValue?.value?.src || isEditing) && (
+                  <ContentSdkImage
+                    field={card.cardImage?.jsonValue}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                )}
+                <div className="flex flex-1 flex-col p-6">
+                  {(card.cardTitle?.jsonValue?.value || isEditing) && (
+                    <Text
+                      field={card.cardTitle?.jsonValue}
+                      tag="h3"
+                      className="text-xl font-extrabold leading-snug"
+                      style={{
+                        color: 'var(--brand-heading, #595959)',
+                        fontFamily: 'var(--brand-heading-font, inherit)',
+                      }}
+                    />
+                  )}
+                  {(card.cardDescription?.jsonValue?.value || isEditing) && (
+                    <ContentSdkRichText
+                      field={card.cardDescription?.jsonValue}
+                      className="mt-3 flex-1 text-sm leading-6 [&_p]:m-0"
+                      style={{
+                        color: 'var(--brand-fg, #212529)',
+                        fontFamily: 'var(--brand-body-font, inherit)',
+                      }}
+                    />
+                  )}
+                  {(card.cardLink?.jsonValue?.value?.href || isEditing) && (
+                    <ContentSdkLink
+                      field={card.cardLink?.jsonValue}
+                      aria-label={card.cardLink?.jsonValue?.value?.text || card.cardTitle?.jsonValue?.value || 'Open'}
+                      className="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-opacity hover:opacity-70"
+                      style={{
+                        borderColor: 'var(--brand-fg, #212529)',
+                        color: 'var(--brand-fg, #212529)',
+                      }}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </ContentSdkLink>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

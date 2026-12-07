@@ -111,6 +111,11 @@
   --brand-card-radius: 0px;
 }
 
+/* CLIENT THEME — Comunicare
+   Site-scoped on the layout root when the site name is comunicare
+   (src/lib/comunicare-brand-style.ts). These tokens are not in :root,
+   so Sodexo, group, and brand-hub keep the theme above. */
+
 @layer base {
   :root {
     --background: 0 0% 100%;

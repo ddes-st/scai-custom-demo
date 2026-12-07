@@ -28,6 +28,7 @@ import * as LandingFAQ from 'src/components/uiim/landing/LandingFAQ';
 import * as NewsletterSignup from 'src/components/uiim/forms/NewsletterSignup';
 import * as IdentityEventDevForm from 'src/components/uiim/forms/IdentityEventDevForm';
 import * as IdentityCaptureForm from 'src/components/uiim/forms/IdentityCaptureForm';
+import * as ClinicFinder from 'src/components/uiim/forms/ClinicFinder';
 import * as ValuePropositionGrid from 'src/components/uiim/content/ValuePropositionGrid';
 import * as TrustStatsRow from 'src/components/uiim/content/TrustStatsRow';
 import * as RichTextBlock from 'src/components/uiim/content/RichTextBlock';
@@ -120,6 +121,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['NewsletterSignup', { ...NewsletterSignup, componentType: 'client' }],
   ['IdentityEventDevForm', { ...IdentityEventDevForm, componentType: 'client' }],
   ['IdentityCaptureForm', { ...IdentityCaptureForm, componentType: 'client' }],
+  ['ClinicFinder', { ...ClinicFinder, componentType: 'client' }],
   ['ValuePropositionGrid', { ...ValuePropositionGrid }],
   ['TrustStatsRow', { ...TrustStatsRow }],
   ['RichTextBlock', { ...RichTextBlock }],

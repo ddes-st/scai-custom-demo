@@ -852,3 +852,61 @@ export const SodexoBrandsFormat = ({ fields, params, page }: FeatureHighlightPro
   );
 };
 
+/* Comunicare variant — photo left, pale copy right, no card chrome */
+export const Comunicare = (props: FeatureHighlightProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <FeatureHighlightDefaultComponent />;
+
+  const eyebrow = fields.EyebrowText?.value?.trim();
+  const descriptionText = fields.Description?.value?.replace(/<[^>]+>/g, '').trim();
+  const showEyebrow = Boolean(eyebrow) && eyebrow !== descriptionText;
+
+  return (
+    <div className={cn('component feature-highlight', styles)} id={RenderingIdentifier}>
+      <section className="w-full" style={{ backgroundColor: 'var(--brand-bg, #ffffff)' }}>
+        <div className="grid md:grid-cols-2">
+          <div className="relative min-h-[22rem] md:min-h-[32rem]">
+            {(fields.FeatureImage?.value?.src || isEditing) && (
+              <SmartMedia
+                field={fields.FeatureImage}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            )}
+          </div>
+          <div
+            className="flex flex-col justify-center px-8 py-12 md:px-14"
+            style={{ backgroundColor: 'var(--brand-accent, #d2f4f6)' }}
+          >
+            {showEyebrow && <Eyebrow field={fields.EyebrowText} isEditing={isEditing} />}
+            {(fields.Title?.value || isEditing) && (
+              <Text
+                field={fields.Title}
+                tag="h2"
+                className="text-3xl font-extrabold leading-tight md:text-5xl"
+                style={{
+                  color: 'var(--brand-heading, #595959)',
+                  fontFamily: 'var(--brand-heading-font, inherit)',
+                }}
+              />
+            )}
+            {(fields.Description?.value || isEditing) && (
+              <ContentSdkRichText
+                field={fields.Description}
+                className="mt-4 max-w-xl text-base leading-7 [&_p]:m-0"
+                style={{
+                  color: 'var(--brand-fg, #212529)',
+                  fontFamily: 'var(--brand-body-font, inherit)',
+                }}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+

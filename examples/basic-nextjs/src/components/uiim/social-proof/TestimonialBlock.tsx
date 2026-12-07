@@ -334,3 +334,79 @@ export const WithPhoto = ({ fields, params, page }: TestimonialBlockProps): JSX.
     </div>
   );
 };
+
+/* Comunicare variant — teal quote panel beside a portrait with a play mark */
+export const Comunicare = ({ fields, params, page }: TestimonialBlockProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  const datasource = fields?.data?.datasource;
+  if (!datasource) return <TestimonialBlockDefaultComponent />;
+  const item = datasource.children?.results?.[0];
+
+  return (
+    <div className={cn('component testimonial-block', styles)} id={RenderingIdentifier}>
+      <section className="w-full px-6 py-16" style={{ backgroundColor: 'var(--brand-bg, #ffffff)' }}>
+        <div className="mx-auto grid max-w-[72rem] items-stretch gap-6 md:grid-cols-2">
+          <div
+            className="flex flex-col justify-center p-8 md:p-12"
+            style={{
+              backgroundColor: 'var(--brand-secondary, #78dfe5)',
+              borderRadius: 'var(--brand-card-radius, 26px)',
+            }}
+          >
+            <span
+              className="text-7xl leading-none font-black"
+              style={{ color: 'var(--brand-heading, #595959)' }}
+              aria-hidden="true"
+            >
+              &ldquo;
+            </span>
+            {item && (item.quoteText?.jsonValue?.value || isEditing) && (
+              <ContentSdkRichText
+                field={item.quoteText?.jsonValue}
+                className="mt-2 text-2xl font-medium leading-snug md:text-3xl [&_p]:m-0"
+                style={{
+                  color: 'var(--brand-fg, #212529)',
+                  fontFamily: 'var(--brand-heading-font, inherit)',
+                }}
+              />
+            )}
+            {item && (
+              <div className="mt-8 text-sm" style={{ color: 'var(--brand-fg, #212529)', fontFamily: 'var(--brand-body-font, inherit)' }}>
+                {(item.authorName?.jsonValue?.value || isEditing) && (
+                  <Text field={item.authorName.jsonValue} tag="p" className="font-semibold" />
+                )}
+                {(item.authorRole?.jsonValue?.value || isEditing) && (
+                  <Text field={item.authorRole.jsonValue} tag="p" />
+                )}
+                {(item.companyName?.jsonValue?.value || isEditing) && (
+                  <Text field={item.companyName.jsonValue} tag="p" />
+                )}
+              </div>
+            )}
+          </div>
+          {item && (item.authorImage?.jsonValue?.value?.src || isEditing) && (
+            <div
+              className="relative min-h-[22rem] overflow-hidden"
+              style={{ borderRadius: 'var(--brand-card-radius, 26px)' }}
+            >
+              <ContentSdkImage
+                field={item.authorImage.jsonValue}
+                className="h-full w-full object-cover"
+              />
+              <span
+                className="pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
+                style={{ backgroundColor: 'var(--brand-primary, #413c3c)' }}
+                aria-hidden="true"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--brand-primary-foreground, #ffffff)">
+                  <polygon points="8,5 19,12 8,19" />
+                </svg>
+              </span>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
