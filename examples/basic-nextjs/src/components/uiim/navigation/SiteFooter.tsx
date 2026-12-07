@@ -380,13 +380,13 @@ const SODEXO_FOOTER_COLUMNS: { title: string; links: string[] }[] = [
   },
 ];
 
-const SODEXO_LEGAL_LINKS = [
-  'Terms & Conditions',
-  'Cookie Policy',
-  'Cookie Settings',
-  'Online Privacy Policy',
-  'Data Protection Policy',
-  'Vulnerability Disclosure Policy',
+const SODEXO_LEGAL_LINKS: { text: string; href: string }[] = [
+  { text: 'Terms & Conditions', href: '/legal/legal-privacy' },
+  { text: 'Cookie Policy', href: '/legal/cookie-policy' },
+  { text: 'Cookie Settings', href: '/legal/cookie-policy#cookie-settings' },
+  { text: 'Online Privacy Policy', href: '#' },
+  { text: 'Data Protection Policy', href: '#' },
+  { text: 'Vulnerability Disclosure Policy', href: '#' },
 ];
 
 const SODEXO_SOCIAL_ICONS = [
@@ -534,12 +534,12 @@ export const Sodexo = (props: SiteFooterProps): JSX.Element => {
             <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
               {SODEXO_LEGAL_LINKS.map((link) => (
                 <a
-                  key={link}
-                  href="#"
+                  key={link.text}
+                  href={link.href}
                   className="text-xs text-white/60 transition-opacity hover:text-white"
                   style={{ fontFamily: 'var(--brand-body-font, "Open Sans", sans-serif)' }}
                 >
-                  {link}
+                  {link.text}
                 </a>
               ))}
             </nav>

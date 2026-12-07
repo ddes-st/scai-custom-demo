@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-08T00:05:00+01:00"
+lastUpdatedAt: "2026-12-08T01:05:00+01:00"
 lastUpdatedBy: "cursor-agent"
 
 project:
@@ -4441,3 +4441,32 @@ demoContent:
       - "Sodexo brand page 7bea92f0 instance 023bd8b4 in headless-main, after the FAQ. Modern Recipe home c6bf86d5 instance fe939584 in headless-main, after the Instagram grid."
       - "Both instances use datasource 7c9f0b07. Rendered HTML on both pages contains the same title, body, and Priya Nair attribution."
       - "Quote was added to Modern Recipe Available Renderings {70565D22-123D-47A9-A0E7-FCA65DF9793D} so the home page can place it. Existing rendering IDs were kept."
+
+  - name: "Shared cookie policy page"
+    kind: "pageContent"
+    path: "/sitecore/content/group/shared/Home/Legal/Cookie Policy"
+    itemId: "{0696AEA9-824A-4DEF-848A-BB7D07349770}"
+    createdAt: "2026-12-08"
+    updatedAt: "2026-12-08"
+    status: "complete"
+    notes:
+      - "Source page for a notice both Group sites can show. Parent Legal section {A7157EA9-912B-436F-856C-522468631527}. Blank Page, Page Design empty, so each site keeps its own header and footer."
+      - "Body is one RichTextBlock {3F1EB1F1-3955-4EF2-BDDF-05D543224BF0} under shared Data/Group/RichTextBlocks. Original demonstration copy. It is not the Sodexo S.A. cookie policy."
+      - "Sodexo page {7812BE29-00F1-4876-BC70-3FFBD2711D38} under Legal {320318B5-AF56-42DE-94E6-2A195A9E21F7}. Modern Recipe page {0FC0EA2F-F7E7-43D6-953C-FEBB9CD7541B} under Legal {B5C61BC4-AE49-4761-8AE9-ADCC813D59D8}. Both point at the same rich text item. Route /Legal/Cookie-Policy on each site."
+      - "Shared Home allows Blank Page. Shared Available Renderings {590DBEC6} now matches Sodexo: Page Content, Page Structure, Navigation, Media, Forms, and FEaaS. Modern Recipe's shorter Page Content list is included. The shared headless-main placeholder offers the same components as Sodexo."
+      - "Rendered HTML on both public pages shows the same notice. Sodexo uses its header and footer. Modern Recipe uses About us, Our solutions, Local flavors, Blogs, and Contact us."
+      - "The authoring API does not return the clone source field, so the confirmed link is the shared rich text item. A true Sitecore clone is still created in Content Editor."
+      - "2026-12-08: Body rewritten into the live cookie-policy section shape (numbered headings, groups, lists, cookie-settings anchor). Original demonstration copy."
+
+  - name: "Shared terms and conditions page"
+    kind: "pageContent"
+    path: "/sitecore/content/group/shared/Home/Legal/Legal Privacy"
+    itemId: "{FBADA6EF-6172-4C0F-9822-6E542DBD28F9}"
+    createdAt: "2026-12-08"
+    updatedAt: "2026-12-08"
+    status: "complete"
+    notes:
+      - "Matches the live path /legal/legal-privacy, which is Sodexo's terms of use page. Title is Terms and conditions of use."
+      - "Body is one RichTextBlock {1126C0CB-779D-41FD-AC43-08B5B361C89E}. Original demonstration copy. It is not the Sodexo S.A. terms."
+      - "Sodexo page {F7DF01B9-95B1-47C1-8541-006160069203}. Modern Recipe page {CA1278AF-9E6F-4B99-B70B-89721A23BF54}. Both point at the same rich text item."
+      - "SodexoLegal variant {820DFB28-E63D-4792-BF03-532D58EA73C8} and ModernRecipe variant {DC01A0E8-A19A-40FC-A070-5848EB617B0A} under the Sodexo Headless Variants folder. Legal routes select those treatments in RichTextBlock."

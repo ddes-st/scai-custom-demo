@@ -473,7 +473,7 @@ export function ModernRecipeHeaderView({
       style={{ borderColor: overlay ? 'transparent' : '#d7e6e2', color: overlay ? '#ffffff' : MR.ink }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
-        <a href="/" aria-label="Modern Recipe" className="inline-flex border px-3 py-2" style={{ borderColor: 'currentColor' }}>
+        <a href="/" aria-label="Modern Recipe" className="inline-flex">
           {logo?.value?.src ? (
             <ContentSdkImage field={logo} className={`h-7 w-auto ${overlay ? 'brightness-0 invert' : ''}`} />
           ) : (
@@ -537,8 +537,8 @@ export function ModernRecipeFooterView({ logo, id }: { logo?: ImageField; id?: s
       <div className="border-t border-white/20 px-6 py-4 text-xs text-white/80">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-2">
           <span>© 2024 Sodexo. All rights reserved</span>
-          <a href="https://www.modernrecipe.sodexo.com/legal/terms-and-conditions">Terms & conditions</a>
-          <a href="https://www.modernrecipe.sodexo.com/legal/cookie-policy">Cookie policy</a>
+          <a href="/legal/legal-privacy">Terms & conditions</a>
+          <a href="/legal/cookie-policy">Cookie policy</a>
           <a href="https://www.modernrecipe.sodexo.com/legal/copyright-policy">Copyright policy</a>
           <a href="https://www.modernrecipe.sodexo.com/legal/global-data-protection-policy">Global data protection policy</a>
           <a href="https://www.modernrecipe.sodexo.com/legal/privacy-policy">Privacy policy</a>

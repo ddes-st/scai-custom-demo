@@ -6,6 +6,9 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
+import { isModernRecipeSite, MR } from '@/lib/modern-recipe-page';
+import { isSodexoSite } from '@/lib/sodexo-page';
+import '../modern-recipe/modern-recipe.css';
 
 interface RichTextBlockFields {
   Title: Field<string>;
@@ -90,10 +93,155 @@ const ComunicareArticleBody = ({
   </div>
 );
 
+type SitecoreRoute = {
+  context?: { itemPath?: string };
+  route?: { itemPath?: string; name?: string };
+};
+
+function routeOf(page: RichTextBlockProps['page']): SitecoreRoute | undefined {
+  return (
+    page as { layout?: { sitecore?: SitecoreRoute } } | undefined
+  )?.layout?.sitecore;
+}
+
+function isGroupLegalPage(page: RichTextBlockProps['page']): boolean {
+  const sitecore = routeOf(page);
+  const path = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
+  return /\/legal(\/|$)/i.test(path);
+}
+
+const BreadcrumbChevron = (): JSX.Element => (
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="mx-1 shrink-0">
+    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
+
+const legalBodyClassName = cn(
+  'max-w-none',
+  '[&_h2]:my-[33px] [&_h2]:text-[32px] [&_h2]:font-normal [&_h2]:leading-[1.25] sm:[&_h2]:text-[40px] sm:[&_h2]:leading-[50px]',
+  '[&_h2]:[font-family:var(--brand-heading-font,"DM_Sans",sans-serif)]',
+  '[&_h3]:my-[30px] [&_h3]:text-[26px] [&_h3]:font-normal [&_h3]:leading-[34px] sm:[&_h3]:text-[30px] sm:[&_h3]:leading-[40px]',
+  '[&_h3]:[font-family:var(--brand-heading-font,"DM_Sans",sans-serif)]',
+  '[&_p]:mb-6 [&_p]:text-base [&_p]:font-normal [&_p]:leading-7',
+  '[&_ul]:list-disc [&_ul]:py-4 [&_ul]:pl-8 [&_ol]:list-decimal [&_ol]:py-4 [&_ol]:pl-8',
+  '[&_li]:pb-3 [&_li]:text-base [&_li]:leading-7',
+  '[&_a]:font-semibold [&_a]:underline',
+  '[&_strong]:font-bold [&_em]:italic'
+);
+
+/* Sodexo.com legal column: 1440 shell, 100px inset, title band, then an 8/12 grid. */
+export const SodexoLegal = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <RichTextBlockDefaultComponent />;
+
+  const ink = '#2a295c';
+
+  return (
+    <div className={cn('component rich-text-block', styles)} id={RenderingIdentifier} style={{ backgroundColor: '#ffffff', color: ink }}>
+      <div className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-12 md:px-[100px] md:pb-20 md:pt-20">
+        <div className="md:px-[105px]">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex items-center text-base leading-7" style={{ fontFamily: 'var(--brand-body-font, "Open Sans", sans-serif)' }}>
+              <li className="flex items-center">
+                <a href="/" className="hover:underline">Home</a>
+                <BreadcrumbChevron />
+              </li>
+              <li>
+                <a href="/legal" className="hover:underline">Legal</a>
+              </li>
+            </ol>
+          </nav>
+          {(fields.Title?.value || isEditing) && (
+            <Text
+              field={fields.Title}
+              tag="h1"
+              className="mb-6 text-[32px] font-normal leading-[42px] md:text-[42px] md:leading-[55px]"
+              style={{ color: ink, fontFamily: 'var(--brand-heading-font, "DM Sans", sans-serif)' }}
+            />
+          )}
+        </div>
+      </div>
+      {(fields.Body?.value || isEditing) && (
+        <section className="mx-auto w-full max-w-[1440px] px-4 pb-16 md:px-[100px] md:pb-20">
+          <div className="md:grid md:grid-cols-12 md:gap-6">
+            <div className="md:col-span-8 md:col-start-3">
+              <ContentSdkRichText
+                field={fields.Body}
+                className={legalBodyClassName}
+                style={{ color: ink, fontFamily: 'var(--brand-body-font, "Open Sans", sans-serif)' }}
+              />
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+};
+
+/* Modern Recipe legal reading column: serif title, teal ink, same shared body. */
+export const ModernRecipe = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+  const { styles, RenderingIdentifier } = params;
+  const isEditing = page?.mode?.isEditing;
+  if (!fields) return <RichTextBlockDefaultComponent />;
+
+  return (
+    <div className={cn('component rich-text-block', styles)} id={RenderingIdentifier} style={{ backgroundColor: MR.paper, color: MR.ink, fontFamily: MR.body }}>
+      <section className="mx-auto w-full max-w-6xl px-6 py-14 md:px-10 md:py-20">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm" style={{ color: MR.muted }}>
+          <ol className="flex items-center">
+            <li className="flex items-center">
+              <a href="/" className="hover:underline">Home</a>
+              <BreadcrumbChevron />
+            </li>
+            <li>
+              <a href="/legal" className="hover:underline">Legal</a>
+            </li>
+          </ol>
+        </nav>
+        {(fields.Title?.value || isEditing) && (
+          <Text
+            field={fields.Title}
+            tag="h1"
+            className="mb-8 max-w-[18ch] text-4xl font-normal leading-[1.15] md:text-5xl"
+            style={{ color: MR.ink, fontFamily: MR.heading }}
+          />
+        )}
+        {(fields.Body?.value || isEditing) && (
+          <ContentSdkRichText
+            field={fields.Body}
+            className={cn(
+              'max-w-[40rem]',
+              '[&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-[32px] [&_h2]:font-normal [&_h2]:leading-tight',
+              '[&_h2]:[font-family:var(--mr-heading,"Berlingske_Serif_Display",Georgia,serif)]',
+              '[&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:font-normal [&_h3]:leading-snug',
+              '[&_p]:mb-5 [&_p]:text-base [&_p]:leading-7',
+              '[&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5',
+              '[&_a]:underline',
+              '[&_strong]:font-medium'
+            )}
+            style={{ color: MR.ink, fontFamily: MR.body, ['--mr-heading' as string]: MR.heading }}
+          />
+        )}
+      </section>
+    </div>
+  );
+};
+
+function legalChrome(props: RichTextBlockProps): JSX.Element | null {
+  if (!isGroupLegalPage(props.page)) return null;
+  if (isSodexoSite(props.page)) return SodexoLegal(props);
+  if (isModernRecipeSite(props.page)) return ModernRecipe(props);
+  return null;
+}
+
 /* ────────────────────────────────────────────
    Default — left-aligned, full container width
    ──────────────────────────────────────────── */
-export const Default = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+export const Default = (props: RichTextBlockProps): JSX.Element => {
+  const legal = legalChrome(props);
+  if (legal) return legal;
+  const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   if (!fields) return <RichTextBlockDefaultComponent />;
@@ -140,7 +288,10 @@ export const Default = ({ fields, params, page }: RichTextBlockProps): JSX.Eleme
 /* ────────────────────────────────────────────
    Centered — centered text
    ──────────────────────────────────────────── */
-export const Centered = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+export const Centered = (props: RichTextBlockProps): JSX.Element => {
+  const legal = legalChrome(props);
+  if (legal) return legal;
+  const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   if (!fields) return <RichTextBlockDefaultComponent />;
@@ -176,7 +327,10 @@ export const Centered = ({ fields, params, page }: RichTextBlockProps): JSX.Elem
 /* ────────────────────────────────────────────
    Narrow — constrained width for long-form readability
    ──────────────────────────────────────────── */
-export const Narrow = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+export const Narrow = (props: RichTextBlockProps): JSX.Element => {
+  const legal = legalChrome(props);
+  if (legal) return legal;
+  const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   if (!fields) return <RichTextBlockDefaultComponent />;
@@ -212,7 +366,10 @@ export const Narrow = ({ fields, params, page }: RichTextBlockProps): JSX.Elemen
 /* ────────────────────────────────────────────
    Sodexo — article body: heading type, split image+text
    ──────────────────────────────────────────── */
-export const Sodexo = ({ fields, params, page }: RichTextBlockProps): JSX.Element => {
+export const Sodexo = (props: RichTextBlockProps): JSX.Element => {
+  const legal = legalChrome(props);
+  if (legal) return legal;
+  const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   if (!fields) return <RichTextBlockDefaultComponent />;
