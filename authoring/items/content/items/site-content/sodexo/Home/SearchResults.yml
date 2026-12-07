@@ -4,6 +4,11 @@ Parent: "e2124310-f817-4644-8671-bff8e72b66d7"
 Template: "cebd0936-6b37-42b5-b169-369bb1c3c06a"
 Path: /sitecore/content/group/sodexo/Home/SearchResults
 SharedFields:
+- ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
+  Hint: __Masters
+  Value: |
+    {CEBD0936-6B37-42B5-B169-369BB1C3C06A}
+    {C14B6289-8AC2-439C-9E5B-40DE9F820C3F}
 - ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
   Hint: __Thumbnail
   Value: |

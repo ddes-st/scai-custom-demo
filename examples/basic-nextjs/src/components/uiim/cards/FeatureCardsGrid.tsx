@@ -13,7 +13,7 @@ import {
 import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
 import { isSodexoAboutPage, isSodexoArticlesPage, isSodexoBrandsPage } from '@/lib/sodexo-page';
-import { isModernRecipeSite } from '@/lib/modern-recipe-page';
+import { isModernRecipeSite, modernRecipeLayout } from '@/lib/modern-recipe-page';
 import { ModernRecipeCardsView } from '@/components/uiim/modern-recipe/ModernRecipeViews';
 import { isUsableAboutImageSrc, sodexoAboutCardImage } from '@/lib/sodexo-about-media';
 import { isUsableBrandsImageSrc, sodexoBrandsCardImage } from '@/lib/sodexo-brands-media';
@@ -96,10 +96,14 @@ export const ModernRecipe = (props: FeatureCardsGridProps): JSX.Element => {
   const datasource = props.fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
   const cards = datasource.children?.results || [];
+  const title = datasource.title?.jsonValue?.value;
+  const layout = modernRecipeLayout(props.rendering?.dataSource, title);
   return (
     <ModernRecipeCardsView
       id={props.params?.RenderingIdentifier}
-      title={datasource.title?.jsonValue?.value}
+      title={title}
+      titleField={datasource.title?.jsonValue}
+      layout={layout === 'instagram' || layout === 'tabs' || layout === 'articles' || layout === 'start' ? layout : 'magazine'}
       cards={cards.map((card) => ({
         title: card.cardTitle?.jsonValue,
         description: card.cardDescription?.jsonValue,
@@ -1073,6 +1077,245 @@ export const SodexoBrandsCtas = ({ fields, params, page }: FeatureCardsGridProps
 };
 
 /* Comunicare variant — three photo cards, circular arrow, no shadow */
+const SUPPORT_CONSULT_IMAGE =
+  'https://we-cdn-retail.wsasitecore.net/-/media/images/global-widex-bloomjp-bloomanz/life-style/16x9/in-store/audiologist-shirt/choosing-hearing-aid-hearing-appointment-shirt-16x9.jpg';
+
+function supportCardRank(title: string): number {
+  if (/acessórios/i.test(title)) return 2;
+  if (/primeira vez/i.test(title)) return 3;
+  if (/^Manuseio de aparelhos/i.test(title)) return 1;
+  if (/Widex/i.test(title)) return 1;
+  if (/Signia/i.test(title)) return 2;
+  if (/considerando/i.test(title)) return 1;
+  if (/comprar/i.test(title)) return 2;
+  if (/consulta/i.test(title)) return 3;
+  if (/^Nossos serviços/i.test(title)) return 1;
+  if (/Triagem/i.test(title)) return 2;
+  if (/Tudo sobre/i.test(title)) return 3;
+  return 10;
+}
+
+function supportSectionKind(title: string): 'paths' | 'brands' | 'guides' | 'services' | null {
+  if (title.startsWith('Com o que você precisa')) return 'paths';
+  if (title.startsWith('Suporte para nossas marcas')) return 'brands';
+  if (title.startsWith('Guias e Serviços')) return 'guides';
+  if (title.startsWith('Saiba mais sobre nossos serviços')) return 'services';
+  return null;
+}
+
+const SupportArrow = (): JSX.Element => (
+  <span
+    className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white"
+    style={{ backgroundColor: 'var(--brand-primary, #413c3c)' }}
+    aria-hidden="true"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </svg>
+  </span>
+);
+
+const ComunicareSupport = ({
+  styles,
+  renderingIdentifier,
+  isEditing,
+  datasource,
+  cards,
+  kind,
+}: {
+  styles?: string;
+  renderingIdentifier?: string;
+  isEditing?: boolean;
+  datasource: FeatureCardsGridDatasource;
+  cards: FeatureCardItemFields[];
+  kind: 'paths' | 'brands' | 'guides' | 'services';
+}): JSX.Element => {
+  const accent = kind !== 'paths';
+  const ordered = [...cards].sort((a, b) => supportCardRank(a.cardTitle?.jsonValue?.value || '') - supportCardRank(b.cardTitle?.jsonValue?.value || ''));
+  cards = ordered;
+  const heading = (
+    <Text
+      field={datasource.title?.jsonValue}
+      tag="h2"
+      className={cn(
+        'font-extrabold leading-[1.15]',
+        kind === 'services' ? 'mb-10 text-center text-[40px] md:text-[48px]' : 'text-[40px] md:text-[52px]'
+      )}
+      style={{
+        color: 'var(--brand-heading, #595959)',
+        fontFamily: 'var(--brand-heading-font, inherit)',
+      }}
+    />
+  );
+
+  const pathCard = (card: FeatureCardItemFields) => (
+    <ContentSdkLink
+      key={card.id}
+      field={card.cardLink?.jsonValue}
+      className="block rounded-2xl bg-white px-6 py-7 no-underline"
+      style={{ boxShadow: 'inset 0 0 0 1px #cdcdcd' }}
+    >
+      <div className="flex items-start gap-4">
+        {(card.cardImage?.jsonValue?.value?.src || isEditing) && (
+          <ContentSdkImage
+            field={card.cardImage?.jsonValue}
+            className="h-16 w-16 shrink-0 object-contain"
+            width={96}
+            height={96}
+          />
+        )}
+        <div>
+          {(card.cardTitle?.jsonValue?.value || isEditing) && (
+            <Text
+              field={card.cardTitle?.jsonValue}
+              tag="h3"
+              className="text-lg font-bold leading-snug"
+              style={{ color: 'var(--brand-heading, #595959)', fontFamily: 'var(--brand-heading-font, inherit)' }}
+            />
+          )}
+          {(card.cardDescription?.jsonValue?.value || isEditing) && (
+            <ContentSdkRichText
+              field={card.cardDescription?.jsonValue}
+              className="mt-2 text-sm leading-6 [&_p]:m-0"
+              style={{ color: 'var(--brand-fg, #1d1d1b)', fontFamily: 'var(--brand-body-font, inherit)' }}
+            />
+          )}
+        </div>
+      </div>
+      <div className="mt-4 flex justify-end">
+        <SupportArrow />
+      </div>
+    </ContentSdkLink>
+  );
+
+  if (kind === 'services') {
+    return (
+      <div className={cn('component feature-cards-grid', styles)} id={renderingIdentifier}>
+        <section className="w-full px-6 py-16" style={{ backgroundColor: 'var(--brand-accent, #d2f4f6)' }}>
+          <div className="mx-auto max-w-[72rem]">
+            {(datasource.title?.jsonValue?.value || isEditing) && heading}
+            <div className="grid gap-6 md:grid-cols-3">
+              {cards.map((card) => (
+                <ContentSdkLink
+                  key={card.id}
+                  field={card.cardLink?.jsonValue}
+                  className="block rounded-2xl px-6 py-8 no-underline"
+                  style={{ backgroundColor: 'var(--brand-primary, #413c3c)', color: '#ffffff' }}
+                >
+                  {(card.cardTitle?.jsonValue?.value || isEditing) && (
+                    <Text field={card.cardTitle?.jsonValue} tag="h3" className="text-lg font-bold leading-snug" />
+                  )}
+                  {(card.cardDescription?.jsonValue?.value || isEditing) && (
+                    <ContentSdkRichText
+                      field={card.cardDescription?.jsonValue}
+                      className="mt-3 text-sm leading-6 text-white/90 [&_p]:m-0"
+                    />
+                  )}
+                </ContentSdkLink>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (kind === 'guides') {
+    const tiles = cards.filter((card) => !/primeira consulta/i.test(card.cardTitle?.jsonValue?.value || ''));
+    const feature = cards.find((card) => /primeira consulta/i.test(card.cardTitle?.jsonValue?.value || ''));
+    return (
+      <div className={cn('component feature-cards-grid', styles)} id={renderingIdentifier}>
+        <section className="w-full px-6 py-16" style={{ backgroundColor: 'var(--brand-accent, #d2f4f6)' }}>
+          <div className="mx-auto max-w-[72rem]">
+            <div className="grid items-start gap-8 md:grid-cols-[0.7fr_1.3fr]">
+              {(datasource.title?.jsonValue?.value || isEditing) && heading}
+              <div className="grid gap-6 sm:grid-cols-2">
+                {tiles.map((card) => (
+                  <div
+                    key={card.id}
+                    className="flex min-h-[180px] flex-col justify-between rounded-[20px] p-6"
+                    style={{ backgroundColor: 'var(--brand-secondary, #78dfe5)' }}
+                  >
+                    {(card.cardTitle?.jsonValue?.value || isEditing) && (
+                      <Text
+                        field={card.cardTitle?.jsonValue}
+                        tag="h3"
+                        className="text-[28px] font-extrabold leading-tight"
+                        style={{ color: 'var(--brand-heading, #595959)', fontFamily: 'var(--brand-heading-font, inherit)' }}
+                      />
+                    )}
+                    {(card.cardLink?.jsonValue?.value?.href || isEditing) && (
+                      <ContentSdkLink
+                        field={card.cardLink?.jsonValue}
+                        className="mt-6 inline-flex items-center gap-3 text-sm font-semibold no-underline"
+                        style={{ color: 'var(--brand-heading, #595959)' }}
+                      >
+                        <SupportArrow />
+                        <span>{card.cardLink?.jsonValue?.value?.text || 'Obtenha ajuda agora'}</span>
+                      </ContentSdkLink>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {feature && (
+              <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
+                <img
+                  src={feature.cardImage?.jsonValue?.value?.src || SUPPORT_CONSULT_IMAGE}
+                  alt={feature.cardImage?.jsonValue?.value?.alt || 'Consulta auditiva'}
+                  className="h-auto w-full rounded-lg object-cover"
+                />
+                <div>
+                  {(feature.cardTitle?.jsonValue?.value || isEditing) && (
+                    <Text
+                      field={feature.cardTitle?.jsonValue}
+                      tag="h3"
+                      className="text-[32px] font-extrabold leading-tight"
+                      style={{ color: 'var(--brand-heading, #595959)', fontFamily: 'var(--brand-heading-font, inherit)' }}
+                    />
+                  )}
+                  {(feature.cardDescription?.jsonValue?.value || isEditing) && (
+                    <ContentSdkRichText
+                      field={feature.cardDescription?.jsonValue}
+                      className="mt-4 text-base leading-7 [&_p]:m-0"
+                      style={{ color: 'var(--brand-fg, #1d1d1b)' }}
+                    />
+                  )}
+                  {(feature.cardLink?.jsonValue?.value?.href || isEditing) && (
+                    <ContentSdkLink
+                      field={feature.cardLink?.jsonValue}
+                      className="mt-6 inline-flex items-center gap-3 text-sm font-semibold no-underline"
+                      style={{ color: 'var(--brand-heading, #595959)' }}
+                    >
+                      <SupportArrow />
+                      <span>{feature.cardLink?.jsonValue?.value?.text || 'Saiba mais'}</span>
+                    </ContentSdkLink>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn('component feature-cards-grid', styles)} id={renderingIdentifier}>
+      <section
+        className="w-full px-6 py-16"
+        style={{ backgroundColor: accent ? 'var(--brand-accent, #d2f4f6)' : 'var(--brand-bg, #ffffff)' }}
+      >
+        <div className="mx-auto grid max-w-[72rem] items-start gap-10 md:grid-cols-[0.75fr_1.25fr]">
+          {(datasource.title?.jsonValue?.value || isEditing) && heading}
+          <div className="flex flex-col gap-6">{cards.map(pathCard)}</div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 export const Comunicare = (props: FeatureCardsGridProps): JSX.Element => {
   const { fields, params, page } = props;
   const { styles, RenderingIdentifier } = params;
@@ -1080,6 +1323,19 @@ export const Comunicare = (props: FeatureCardsGridProps): JSX.Element => {
   const datasource = fields?.data?.datasource;
   if (!datasource) return <FeatureCardsGridDefaultComponent />;
   const cards = datasource.children?.results || [];
+  const supportKind = supportSectionKind(datasource.title?.jsonValue?.value || '');
+  if (supportKind) {
+    return (
+      <ComunicareSupport
+        styles={styles}
+        renderingIdentifier={RenderingIdentifier}
+        isEditing={isEditing}
+        datasource={datasource}
+        cards={cards}
+        kind={supportKind}
+      />
+    );
+  }
 
   return (
     <div className={cn('component feature-cards-grid', styles)} id={RenderingIdentifier}>

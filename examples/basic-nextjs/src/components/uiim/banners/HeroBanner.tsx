@@ -13,7 +13,7 @@ import { ComponentProps } from 'lib/component-props';
 import { cn } from '@/lib/utils';
 import { SmartMedia } from '@/components/uiim/media/SmartMedia';
 import { isSodexoAboutPage, isSodexoArticlesPage, isSodexoBrandsPage, isSodexoHelpPage } from '@/lib/sodexo-page';
-import { isModernRecipeSite } from '@/lib/modern-recipe-page';
+import { isModernRecipeSite, modernRecipeLayout } from '@/lib/modern-recipe-page';
 import { ModernRecipeHeroView } from '@/components/uiim/modern-recipe/ModernRecipeViews';
 import { isUsableAboutImageSrc, SODEXO_ABOUT_HERO_IMAGE } from '@/lib/sodexo-about-media';
 import { isUsableBrandsImageSrc, SODEXO_BRANDS_HERO_IMAGE } from '@/lib/sodexo-brands-media';
@@ -78,16 +78,17 @@ const SecondaryButton = ({
    Default — centered text on colored background
    ──────────────────────────────────────────── */
 export const ModernRecipe = (props: HeroBannerProps): JSX.Element => {
-  const { fields, params } = props;
+  const { fields, params, page, rendering } = props;
   if (!fields) return <HeroBannerDefaultComponent />;
-  const band = /workplace/i.test(fields.Title?.value || '');
+  const mode = modernRecipeLayout(rendering?.dataSource, fields.Title?.value) === 'band' ? 'band' : 'video';
   return (
     <ModernRecipeHeroView
       id={params?.RenderingIdentifier}
       title={fields.Title}
       subtitle={fields.Subtitle}
       image={fields.HeroImage}
-      band={band}
+      mode={mode}
+      isEditing={page?.mode?.isEditing}
     />
   );
 };

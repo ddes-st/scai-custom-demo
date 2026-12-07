@@ -624,8 +624,8 @@ export const Comunicare = (props: SiteFooterProps): JSX.Element => {
   const { params, page } = props;
   const { styles, RenderingIdentifier } = params;
   const brandLogo = getBrandLogo(props);
-  const english = footerLanguage(page).toLowerCase().startsWith('en');
-  const legal = english ? COMUNICARE_LEGAL_EN : COMUNICARE_LEGAL;
+  const portuguese = footerLanguage(page).toLowerCase().startsWith('pt');
+  const legal = portuguese ? COMUNICARE_LEGAL : COMUNICARE_LEGAL_EN;
 
   if (!params) return <SiteFooterDefaultComponent />;
 
@@ -646,10 +646,10 @@ export const Comunicare = (props: SiteFooterProps): JSX.Element => {
                 className="mb-4 text-xs font-semibold uppercase tracking-wider"
                 style={{ fontFamily: 'var(--brand-heading-font, inherit)' }}
               >
-                {english ? column.titleEn : column.title}
+                {portuguese ? column.title : column.titleEn}
               </h2>
               <ul className="space-y-2">
-                {(english ? column.linksEn : column.links).map((link) => (
+                {(portuguese ? column.links : column.linksEn).map((link) => (
                   <li key={link.href + link.text}>
                     <a
                       href={link.href}

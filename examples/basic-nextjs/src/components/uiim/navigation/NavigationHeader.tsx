@@ -28,7 +28,7 @@ import {
   SODEXO_FR_LOCALE,
 } from '@/lib/sodexo-locale';
 import { isSodexoSite } from '@/lib/sodexo-page';
-import { isModernRecipeSite } from '@/lib/modern-recipe-page';
+import { isModernRecipeHome, isModernRecipeSite } from '@/lib/modern-recipe-page';
 import { ModernRecipeHeaderView } from '@/components/uiim/modern-recipe/ModernRecipeViews';
 
 interface NavigationLinkFields {
@@ -267,6 +267,7 @@ export const ModernRecipe = (props: NavigationHeaderProps): JSX.Element => {
       logo={datasource.brandLogo?.jsonValue}
       ctaLabel={datasource.ctaLabel?.jsonValue}
       ctaLink={datasource.ctaLink?.jsonValue}
+      overlay={isModernRecipeHome(props.page)}
       links={links.map((item) => ({
         text: item.linkText?.jsonValue,
         link: item.linkUrl?.jsonValue,

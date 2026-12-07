@@ -1,0 +1,23 @@
+@font-face {
+  font-family: "Berlingske Serif Display";
+  src: url("https://www.modernrecipe.sodexo.com/fonts/BerlingskeSerifDisplay-Medium.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Apercu;
+  src: url("https://www.modernrecipe.sodexo.com/fonts/apercu-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Apercu;
+  src: url("https://www.modernrecipe.sodexo.com/fonts/apercu-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

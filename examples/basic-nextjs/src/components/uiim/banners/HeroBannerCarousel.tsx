@@ -49,6 +49,9 @@ const HeroBannerCarouselDefaultComponent = (): JSX.Element => (
   </div>
 );
 
+const SUPPORT_HERO_IMAGE =
+  'https://we-cdn-retail.wsasitecore.net/-/media/images/global-bloomat-comunicare/product-brands/signia/hearing-aids/man-fingers-signia-hearing-aid-16x9.jpg';
+
 const PrimaryButton = ({
   field,
   isEditing,
@@ -414,6 +417,107 @@ export const SodexoArticles = ({ fields, params, page }: HeroBannerCarouselProps
   );
 };
 
+function isComunicareBlogArticle(
+  page: HeroBannerCarouselProps['page'],
+  datasource: HeroBannerCarouselDatasource
+): boolean {
+  const route = (
+    page as {
+      layout?: {
+        sitecore?: { route?: { templateName?: string; templateId?: string; name?: string } };
+      };
+    }
+  )?.layout?.sitecore?.route;
+  const templateId = String(route?.templateId || '').replace(/[{}-]/g, '').toLowerCase();
+  return (
+    route?.templateName === 'Blog Article' ||
+    templateId === 'e46dceb2324047e489da1d21569e7d23' ||
+    datasource.title?.jsonValue?.value === 'Artigo'
+  );
+}
+
+/* Article header — centered title, meta, then the photo. Used on Blog Article pages. */
+const ComunicareArticleHero = ({
+  styles,
+  renderingIdentifier,
+  isEditing,
+  datasource,
+  page,
+}: {
+  styles?: string;
+  renderingIdentifier?: string;
+  isEditing?: boolean;
+  datasource: HeroBannerCarouselDatasource;
+  page: HeroBannerCarouselProps['page'];
+}): JSX.Element => {
+  const slide = datasource.children.results[0];
+  const route = (
+    page as { layout?: { sitecore?: { route?: { name?: string; displayName?: string } } } }
+  )?.layout?.sitecore?.route;
+  const crumb = route?.displayName || route?.name || '';
+
+  return (
+    <div className={cn('component hero-banner-carousel', styles)} id={renderingIdentifier}>
+      <header className="bg-white px-6 pb-4 pt-12 md:pt-16">
+        <div className="mx-auto max-w-[720px]">
+          {(slide.slideTitle?.jsonValue?.value || isEditing) && (
+            <Text
+              field={slide.slideTitle?.jsonValue}
+              tag="h1"
+              className="text-[32px] font-black uppercase leading-[1.1] tracking-[0.01em] md:text-[44px] md:leading-[48px]"
+              style={{
+                color: 'var(--brand-heading, #595959)',
+                fontFamily: 'var(--brand-heading-font, inherit)',
+              }}
+            />
+          )}
+          {(slide.slideSubtitle?.jsonValue?.value || isEditing) && (
+            <ContentSdkRichText
+              field={slide.slideSubtitle?.jsonValue}
+              className={cn(
+                'mt-6 text-[18px] leading-[28px] md:text-[20px] md:leading-[30px]',
+                '[&_p]:mb-4 [&_p]:last:mb-0',
+                '[&_.article-meta]:mt-8 [&_.article-meta]:grid [&_.article-meta]:gap-4 [&_.article-meta]:border-y [&_.article-meta]:border-black/10 [&_.article-meta]:py-4 [&_.article-meta]:text-sm md:[&_.article-meta]:grid-cols-3',
+                '[&_.article-meta_span]:block [&_.article-meta_strong]:font-normal',
+                '[&_.article-tags]:mt-4 [&_.article-tags]:flex [&_.article-tags]:flex-wrap [&_.article-tags]:items-center [&_.article-tags]:gap-3',
+                '[&_.article-tags_span]:rounded-full [&_.article-tags_span]:border [&_.article-tags_span]:border-black/15 [&_.article-tags_span]:px-3 [&_.article-tags_span]:py-1 [&_.article-tags_span]:text-sm',
+                '[&_.article-share]:ml-auto [&_.article-share]:border-0 [&_.article-share]:px-0 [&_.article-share]:text-sm'
+              )}
+              style={{
+                color: 'var(--brand-fg, #1d1d1b)',
+                fontFamily: 'var(--brand-body-font, inherit)',
+              }}
+            />
+          )}
+        </div>
+        {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+          <div className="mx-auto mt-8 max-w-[72rem] overflow-hidden rounded-[26px]">
+            <SmartMedia
+              field={slide.slideImage?.jsonValue}
+              className="h-auto w-full object-cover"
+              sizes="(max-width: 1200px) 100vw, 1152px"
+            />
+          </div>
+        )}
+        <nav
+          className="mx-auto mt-6 flex max-w-[72rem] flex-wrap items-center gap-2 text-sm text-black/50"
+          aria-label="Breadcrumb"
+        >
+          <a href="/" className="hover:text-black/80">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/Blog" className="hover:text-black/80">Notícias e artigos</a>
+          {crumb && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span className="text-black/70">{crumb}</span>
+            </>
+          )}
+        </nav>
+      </header>
+    </div>
+  );
+};
+
 /* Comunicare variant — photo, pale card on the right, pill controls */
 export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
   const { fields, params, page } = props;
@@ -440,6 +544,20 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
 
   if (!datasource || slides.length === 0) return <HeroBannerCarouselDefaultComponent />;
 
+  if (isComunicareBlogArticle(page, datasource)) {
+    return (
+      <ComunicareArticleHero
+        styles={styles}
+        renderingIdentifier={RenderingIdentifier}
+        isEditing={isEditing}
+        datasource={datasource}
+        page={page}
+      />
+    );
+  }
+
+  const isSupportHero = datasource.title?.jsonValue?.value === 'Suporte';
+
   return (
     <div className={cn('component hero-banner-carousel', styles)} id={RenderingIdentifier}>
       <section
@@ -453,18 +571,26 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
           style={{ transform: `translateX(-${activeIndex * 100}%)` }}
         >
           {slides.map((slide) => (
-            <div key={slide.id} className="relative min-h-[32rem] w-full flex-shrink-0">
-              {(slide.slideImage?.jsonValue?.value?.src || isEditing) && (
+            <div key={slide.id} className={cn('relative w-full flex-shrink-0', isSupportHero ? 'min-h-[36rem] md:min-h-[720px]' : 'min-h-[32rem]')}>
+              {(slide.slideImage?.jsonValue?.value?.src || isEditing || isSupportHero) && (
                 <div className="absolute inset-0">
-                  <SmartMedia
-                    field={slide.slideImage?.jsonValue}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                  />
+                  {isSupportHero ? (
+                    <img
+                      src={SUPPORT_HERO_IMAGE}
+                      alt={slide.slideImage?.jsonValue?.value?.alt || 'Aparelho auditivo Signia'}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <SmartMedia
+                      field={slide.slideImage?.jsonValue}
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                  )}
                 </div>
               )}
-              <div className="relative z-10 flex min-h-[32rem] items-center justify-end px-6 py-16 md:px-16">
+              <div className={cn('relative z-10 flex items-center justify-end px-6 py-16 md:px-16', isSupportHero ? 'min-h-[36rem] md:min-h-[720px]' : 'min-h-[32rem]')}>
                 <div
                   className="w-full max-w-md p-8 md:p-10"
                   style={{
@@ -476,7 +602,10 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
                     <Text
                       field={slide.slideTitle?.jsonValue}
                       tag="h2"
-                      className="text-3xl font-black uppercase leading-tight tracking-tight md:text-5xl"
+                      className={cn(
+                        'font-black uppercase leading-[1.05] tracking-tight',
+                        isSupportHero ? 'text-[40px] md:text-[56px]' : 'text-3xl md:text-5xl'
+                      )}
                       style={{
                         color: 'var(--brand-heading, #595959)',
                         fontFamily: 'var(--brand-heading-font, inherit)',
@@ -544,6 +673,13 @@ export const Comunicare = (props: HeroBannerCarouselProps): JSX.Element => {
           </div>
         )}
       </section>
+      {isSupportHero && (
+        <nav className="mx-auto flex max-w-[72rem] items-center gap-2 px-6 py-6 text-sm text-black/50" aria-label="Breadcrumb">
+          <a href="/" className="hover:text-black/80">Home</a>
+          <span aria-hidden="true">&gt;</span>
+          <span className="text-black/70">Suporte</span>
+        </nav>
+      )}
     </div>
   );
 };

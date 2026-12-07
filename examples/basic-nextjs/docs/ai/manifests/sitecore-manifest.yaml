@@ -4346,3 +4346,33 @@ demoContent:
   # but item still resolves via get_content_item_by_id afterwards — delete did NOT
   # take effect. Status: pendingManual — DELETE MANUALLY in Content Editor before
   # publishing /Home/Articles.
+
+  - name: "Modern Recipe home and about"
+    kind: "pageContent"
+    path: "/sitecore/content/group/modern-recipe/Home"
+    itemId: "c6bf86d5-7000-451b-af53-8e4668a4bfae"
+    updatedAt: "2026-12-07"
+    status: "partial"
+    notes:
+      - "2026-12-07: Home and About rebuilt toward modernrecipe.sodexo.com using existing HeroBanner, FeatureHighlight, FeatureCardsGrid, ValuePropositionGrid, NavigationHeader, and SiteFooter. No new component type."
+      - "About page 0fcbf890-1ee0-46ac-95f7-a77c94f2189a. Hero video Content Hub asset 109820. Images linked from Content Hub public links."
+      - "Home extras Earth-friendly and Everyday delicious were removed from the page only. Datasources were kept. Sodexo, brand-hub, and comunicare were not edited."
+      - "Pending: editing host still serves the previously deployed app, so the new Modern Recipe layouts are in this repo until that app is run or deployed. Preview URL is behind Sitecore login."
+      - "2026-12-07: Default page design canvas was blank because duplicate NavigationHeader and SiteFooter renderings sat in sxa-header and sxa-footer and blocked the partial designs from composing. Removed those duplicates (7de8faba, aa39c01b). Header and footer now nest under the page design."
+
+  - name: "Comunicare header and footer placeholders"
+    kind: "siteSetup"
+    path: "/sitecore/content/WSA/comunicare/Presentation/Placeholder Settings"
+    itemId: "{739C0AA4-CFCD-4B40-A3F4-2670C0774681}"
+    createdAt: "2026-12-07"
+    updatedAt: "2026-12-07"
+    status: "complete"
+    notes:
+      - "Header and footer partials were already on the page designs, but the layout service left empty shells because the site had no sxa-header or sxa-footer placeholder settings."
+      - "Partial Design folder {E9E5BE7F-5F98-4D0D-9D18-DC4EAF530C56}. Header placeholder {5C4EE3A6-C0FD-4829-81E7-D803445CB395} key sxa-header. Footer placeholder {175E2EDF-C95D-4327-A238-DF0A8BEC335B} key sxa-footer."
+      - "Site settings {35EBC871-D3DF-404F-B199-801CCF23CC14} LayoutPath set to the JSS layout {96E5F4BA-A2CF-4A4C-A4E7-64DA88226362} and PlaceholdersPath set to this folder. WSA tenant PlaceholderSettingsFolder set to the same folder."
+      - "Page Designs TemplatesMapping separator corrected to & on en and pt-BR."
+      - "Verified in the editing render for Home, Suporte, and the blog article (pt-BR): announcement bar, navigation logo 109444, and site footer are present. Sodexo content was not edited."
+      - "2026-12-07: English showed two headers and two footers because the shared layout and the English final layout each contained a copy. Removed the extra English instances (announcement b0e37d91, navigation f7fbbd03, footer 13a6cce1). English and Portuguese now have one of each."
+      - "2026-12-07: German, Spanish, Italian, and French had no header/footer field values, so Pages showed BrandLogo / [No text in field]. Copied the English logo, links, announcement, and footer logo onto those language versions. de-DE, es-ES, and it-IT language fallback now points at English. fr-FR fallback was left unchanged."
+      - "2026-12-07: Site settings and the WSA tenant Templates field point at the WSA project folder only {E2B067F7-5CD2-4F2D-8C4F-2FFF49E9EED9}. Pointing them at the group project folder made the Data templates screen fail. AppTemplate is the Headless Site template. Homepage, Suporte, Blog Category, and Blog Article standard values are linked and have pt-BR versions with their page designs. The Data templates screen was not reopened in Pages."

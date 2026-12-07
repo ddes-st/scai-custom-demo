@@ -24,6 +24,65 @@ const RichTextBlockDefaultComponent = (): JSX.Element => (
   </div>
 );
 
+function isComunicareArticleBody(page: RichTextBlockProps['page'], body?: string): boolean {
+  const route = (
+    page as {
+      layout?: { sitecore?: { route?: { templateName?: string; templateId?: string } } };
+    }
+  )?.layout?.sitecore?.route;
+  const templateId = String(route?.templateId || '').replace(/[{}-]/g, '').toLowerCase();
+  if (route?.templateName === 'Blog Article' || templateId === 'e46dceb2324047e489da1d21569e7d23') {
+    return true;
+  }
+  return Boolean(body && body.includes('Como lidar com a perda auditiva do seu parceiro'));
+}
+
+const articleBodyClassName = cn(
+  'comunicare-article max-w-none',
+  '[&_h2]:mx-auto [&_h2]:mb-6 [&_h2]:mt-14 [&_h2]:max-w-[720px] [&_h2]:text-[32px] [&_h2]:font-extrabold [&_h2]:leading-[1.2] md:[&_h2]:text-[48px] md:[&_h2]:leading-[60px]',
+  '[&_h2:first-child]:mt-2',
+  '[&_h2]:[color:var(--brand-heading,#595959)] [&_h2]:[font-family:var(--brand-heading-font,inherit)]',
+  '[&_p]:mx-auto [&_p]:mb-5 [&_p]:max-w-[720px] [&_p]:text-[18px] [&_p]:leading-[28px] md:[&_p]:text-[20px] md:[&_p]:leading-[30px]',
+  '[&_p]:[color:var(--brand-fg,#1d1d1b)] [&_p]:[font-family:var(--brand-body-font,inherit)]',
+  '[&_.article-eyebrow]:mx-auto [&_.article-eyebrow]:mb-2 [&_.article-eyebrow]:mt-16 [&_.article-eyebrow]:max-w-[720px] [&_.article-eyebrow]:text-[18px] [&_.article-eyebrow]:font-normal',
+  '[&_.article-eyebrow]:[color:var(--brand-heading,#595959)]',
+  '[&_.article-card]:my-8 [&_.article-card]:max-w-none [&_.article-card]:rounded-md [&_.article-card]:px-8 [&_.article-card]:py-10 md:[&_.article-card]:px-12',
+  '[&_.article-card]:[background:var(--brand-accent,#d2f4f6)]',
+  '[&_.article-card_h3]:mb-4 [&_.article-card_h3]:max-w-none [&_.article-card_h3]:text-[22px] [&_.article-card_h3]:font-bold [&_.article-card_h3]:leading-snug',
+  '[&_.article-card_h3]:[color:var(--brand-heading,#1d1d1b)] [&_.article-card_p]:mb-4 [&_.article-card_p]:max-w-none [&_.article-card_p:last-child]:mb-0',
+  '[&_.article-split]:my-10 [&_.article-split]:grid [&_.article-split]:items-center [&_.article-split]:gap-8 md:[&_.article-split]:grid-cols-[1.1fr_0.9fr]',
+  '[&_.article-split_img]:h-auto [&_.article-split_img]:w-full [&_.article-split_img]:rounded-[26px] [&_.article-split_img]:object-cover',
+  '[&_.article-close]:my-10 [&_.article-close]:rounded-[26px] [&_.article-close]:px-8 [&_.article-close]:py-8',
+  '[&_.article-close]:[background:var(--brand-accent,#d2f4f6)]',
+  '[&_.article-cta]:mt-4 [&_.article-cta]:inline-flex [&_.article-cta]:rounded-full [&_.article-cta]:px-6 [&_.article-cta]:py-3 [&_.article-cta]:text-sm [&_.article-cta]:font-semibold [&_.article-cta]:no-underline',
+  '[&_.article-cta]:[background:var(--brand-primary,#413c3c)] [&_.article-cta]:[color:var(--brand-primary-foreground,#ffffff)]',
+  '[&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5 [&_ol]:text-[18px] [&_ol]:leading-7',
+  '[&_a]:underline'
+);
+
+/* Comunicare article — long-form body matching the live article column */
+const ComunicareArticleBody = ({
+  fields,
+  styles,
+  renderingIdentifier,
+  isEditing,
+}: {
+  fields: RichTextBlockFields;
+  styles?: string;
+  renderingIdentifier?: string;
+  isEditing?: boolean;
+}): JSX.Element => (
+  <div className={cn('component rich-text-block', styles)} id={renderingIdentifier}>
+    <section className="w-full bg-white px-6 pb-16">
+      <div className="mx-auto max-w-[56rem]">
+        {(fields.Body?.value || isEditing) && (
+          <ContentSdkRichText field={fields.Body} className={articleBodyClassName} />
+        )}
+      </div>
+    </section>
+  </div>
+);
+
 /* ────────────────────────────────────────────
    Default — left-aligned, full container width
    ──────────────────────────────────────────── */
@@ -31,6 +90,17 @@ export const Default = ({ fields, params, page }: RichTextBlockProps): JSX.Eleme
   const { styles, RenderingIdentifier } = params;
   const isEditing = page?.mode?.isEditing;
   if (!fields) return <RichTextBlockDefaultComponent />;
+
+  if (isComunicareArticleBody(page, fields.Body?.value)) {
+    return (
+      <ComunicareArticleBody
+        fields={fields}
+        styles={styles}
+        renderingIdentifier={RenderingIdentifier}
+        isEditing={isEditing}
+      />
+    );
+  }
 
   return (
     <div className={cn('component rich-text-block', styles)} id={RenderingIdentifier}>
