@@ -1,0 +1,14 @@
+{
+  "namespace": "Core.Shared",
+  "dependsOn": ["Core.Content"],
+  "items": {
+    "includes": [
+      {
+        "name": "shared-content",
+        "path": "/sitecore/content/group/shared",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

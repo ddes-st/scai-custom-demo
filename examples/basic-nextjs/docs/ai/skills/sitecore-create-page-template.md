@@ -92,7 +92,7 @@ Verify each item after creation.
    - This inherits all standard route fields, placeholder settings, etc.
 3. Create the template section (e.g., "Article Data")
 4. Create each template field with explicit `Type`
-   - For Droptree fields, set `Source` to the data folder path (e.g., `/sitecore/content/main/main-website/Data/People`)
+   - For Droptree fields, set `Source` to the data folder path (e.g., `/sitecore/content/group/sodexo/Data/People`)
 5. Create `__Standard Values`:
    - `name = "__Standard Values"`
    - `parentId = page template ID`

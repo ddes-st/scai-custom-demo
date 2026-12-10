@@ -1,0 +1,31 @@
+﻿---
+ID: "d5d91ea4-1733-43d8-8a51-2fca5c6dd250"
+Parent: "52651719-876d-41a6-ac1e-8956c810a280"
+Template: "2fef6352-04fc-434b-a550-a0eaf916f630"
+Path: /sitecore/content/group/shared/Data/Brands/The Good Eating Company/FeatureHighlights
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T224053Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "a29ae742-2c21-4059-8cb1-8781c663d3b7"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T224053Z

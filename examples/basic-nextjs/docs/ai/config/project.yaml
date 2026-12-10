@@ -4,15 +4,15 @@
 #
 # Required fields — agent will ask and create this file if it does not exist.
 
-# XM Cloud site identity
-siteCollection: "main"
-siteName: "main-website"
+# Default basic-nextjs site. Comunicare is WSA / comunicare. The portal is marketing / brand-hub.
+# A new client demo sets its own siteName on its own branch.
+siteCollection: "group"
+siteName: "sodexo"
 
 # Sitecore SDK used by this repo's React components
 sdk: "@sitecore-content-sdk/nextjs"
 
-# Sitecore item root paths
-# Override these only if your project uses a non-standard structure.
-# If omitted, the agent derives them from siteCollection and siteName using defaults.
-renderingsRoot: "/sitecore/layout/Renderings/Project/fmc-custom-demo"
-projectTemplatesRoot: "/sitecore/templates/Project/fmc-custom-demo"
+# Library roots. This repository uses Project/core for every site.
+# Keep both values set. Do not derive them from siteCollection.
+renderingsRoot: "/sitecore/layout/Renderings/Project/core"
+projectTemplatesRoot: "/sitecore/templates/Project/core"

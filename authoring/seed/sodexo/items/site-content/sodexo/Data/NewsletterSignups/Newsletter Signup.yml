@@ -1,0 +1,63 @@
+﻿---
+ID: "8d599dd4-86ec-4636-8afd-a1f3c878a3b7"
+Parent: "4046b0a4-5f07-4f4b-8d6f-e04ede1e1204"
+Template: "a16caf37-8ef7-4fb1-a6d4-a85638f4eb15"
+Path: /sitecore/content/group/sodexo/Data/NewsletterSignups/Newsletter Signup
+Languages:
+- Language: "de-DE"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20260325T140926Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\federico.mujica@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\federico.mujica@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "6f455fea-8285-45a6-bbd7-988d6c4568f5"
+    - ID: "9857f526-390f-48df-b6d1-1a97cc328e8f"
+      Hint: __Version Name
+      Value: AI translated
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261111T171028Z
+    - ID: "e2a5eaf9-edc2-464c-9cbb-2635fe5d6af0"
+      Hint: PlaceholderText
+      Value: "Geben Sie Ihre E-Mail-Adresse ein"
+    - ID: "e59c4d09-0b59-4053-bbae-a33e36163807"
+      Hint: ButtonText
+      Value: Abonnieren
+    - ID: "f6a33cbc-2271-4f11-89d1-fca832a641a4"
+      Hint: Title
+      Value: "Newsletter-Anmeldung"
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20260325T140926Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "00841caf-1346-4edd-a518-eb1110b01d0a"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\federico.mujica@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20260325T140926Z
+    - ID: "f6a33cbc-2271-4f11-89d1-fca832a641a4"
+      Hint: Title
+      Value: Newsletter Signup

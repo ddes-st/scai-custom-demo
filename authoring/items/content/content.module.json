@@ -1,6 +1,6 @@
 {
-  "namespace": "FmcCustomDemo.Content",
-  "dependsOn": ["Main.Templates"],
+  "namespace": "Core.Content",
+  "dependsOn": ["Core.Project"],
   "items": {
     "includes": [
       {
@@ -8,12 +8,6 @@
         "path": "/sitecore/content/group",
         "scope": "SingleItem",
         "allowedPushOperations": "CreateAndUpdate"
-      },
-      {
-        "name": "site-content",
-        "path": "/sitecore/content/group/sodexo",
-        "scope": "ItemAndDescendants",
-        "allowedPushOperations": "CreateUpdateAndDelete"
       }
     ]
   }

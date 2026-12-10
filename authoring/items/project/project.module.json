@@ -1,21 +1,15 @@
 {
-  "namespace": "FmcCustomDemo.Project",
-  "dependsOn": ["Main.Templates"],
+  "namespace": "Core.Project",
   "items": {
     "includes": [
       {
         "name": "templates",
-        "path": "/sitecore/templates/Project/fmc-custom-demo",
+        "path": "/sitecore/templates/Project/core",
         "scope": "ItemAndDescendants"
       },
       {
         "name": "renderings",
-        "path": "/sitecore/layout/Renderings/Project/fmc-custom-demo",
-        "scope": "ItemAndDescendants"
-      },
-      {
-        "name": "templates-group-page-types",
-        "path": "/sitecore/templates/Project/main/Page Types",
+        "path": "/sitecore/layout/Renderings/Project/core",
         "scope": "ItemAndDescendants"
       }
     ]

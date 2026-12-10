@@ -22,6 +22,15 @@ If either is missing from the file, fall back to the defaults:
 - `renderingsRoot` default: `/sitecore/layout/Renderings/Project/<siteCollection>`
 - `projectTemplatesRoot` default: `/sitecore/templates/Project/<siteCollection>`
 
+In this repository the library folder is `core`, not the site collection name. `project.yaml` must set both roots explicitly:
+
+- `renderingsRoot`: `/sitecore/layout/Renderings/Project/core`
+- `projectTemplatesRoot`: `/sitecore/templates/Project/core`
+
+Page types live at `projectTemplatesRoot/Page Types`. Do not derive those two roots from `siteCollection`.
+
+`siteCollection` and `siteName` are the default `basic-nextjs` site: `group` / `sodexo`. Content paths such as `dataRoot` derive from that pair. Comunicare is `WSA` / `comunicare`. The portal is `marketing` / `brand-hub`. A new client demo sets its own `siteName` on its own branch.
+
 The SDK is always `@sitecore-content-sdk/nextjs` — use this directly for all React component imports.
 
 ## If the file does not exist

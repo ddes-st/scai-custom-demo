@@ -1,0 +1,38 @@
+﻿---
+ID: "7c9f0b07-18c2-4954-a5b5-50aa4b4a2a95"
+Parent: "ba005168-883a-4c4e-9ada-edef74e3a028"
+Template: "6038cd05-3166-4a7c-b0fa-505deb204bd9"
+Path: /sitecore/content/group/shared/Data/Brands/Modern Recipe/Quotes/Lunch became the reason people came in
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T225035Z
+    - ID: "69b67b30-43d1-4158-95cd-e890ce738b58"
+      Hint: AuthorName
+      Value: Priya Nair
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "4b29e7e6-ffd9-46f6-bc5e-c427f69018f6"
+    - ID: "9481999d-7c67-4534-a795-dbbe93bbb295"
+      Hint: Description
+      Value: <p>We asked Modern Recipe to make the office worth the commute. The cooking is seasonal and made from scratch, and the room feels looked after from the first coffee to the last sitting. Our teams talk about Tuesday lunch now. That is the culture shift we were hoping for.</p>
+    - ID: "abfe31d8-39ae-4338-afbd-d3eaf84051b5"
+      Hint: AuthorRole
+      Value: Head of Workplace, Helios Analytics
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T102351Z
+    - ID: "ed3afb02-a5f5-47c3-aee5-950f207527be"
+      Hint: QuoteTitle
+      Value: Lunch became the reason people came in.

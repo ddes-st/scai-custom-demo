@@ -25,20 +25,20 @@ This skill embeds every reference the LLM needs. No `Read`, no `Grep`, no projec
 
 | Property | Value |
 |---|---|
-| Site collection | `main` |
-| Site name | `main-website` |
+| Site collection | `group` |
+| Site name | `sodexo` |
 | Site language | `en` |
-| Content root | `/sitecore/content/main/main-website` |
-| Landing Pages parent (`/Home/lp`) | path `/sitecore/content/main/main-website/Home/lp` |
+| Content root | `/sitecore/content/group/sodexo` |
+| Landing Pages parent (`/Home/lp`) | path `/sitecore/content/group/sodexo/Home/lp` |
 | Landing Pages parent item ID | `{AF65681C-5C75-40D2-89A3-3779D5A47A27}` |
-| Landing Page template path | `/sitecore/templates/Project/main/Page Types/Landing Page` |
+| Landing Page template path | `/sitecore/templates/Project/core/Page Types/Landing Page` |
 | Landing Page template item ID | `{50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE}` |
 
 **Safety check (Phase 0):** before creating, the executing LLM must call:
 
 ```
-mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/main/main-website/Home/lp")
-mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/templates/Project/main/Page Types/Landing Page")
+mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/group/sodexo/Home/lp")
+mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/templates/Project/core/Page Types/Landing Page")
 ```
 
 If either returns an item ID that **differs** from the inlined value above, use the live ID from the response (the inlined values may have drifted). If either path returns 404, **STOP** and report: *"Prerequisite missing — the Landing Page template or `/Home/lp` parent does not exist in this Sitecore instance."*
@@ -361,7 +361,7 @@ If any step fails, report what succeeded and what remains. Do not silently move 
 Created ABM landing page for <Organization>.
 
 Sitecore item
-  Path:    /sitecore/content/main/main-website/Home/lp/<slug>
+  Path:    /sitecore/content/group/sodexo/Home/lp/<slug>
   Item ID: {GUID}
   Page URL: /lp/<slug>
 

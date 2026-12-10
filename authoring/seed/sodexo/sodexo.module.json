@@ -1,0 +1,14 @@
+{
+  "namespace": "Core.Sodexo",
+  "dependsOn": ["Core.Shared"],
+  "items": {
+    "includes": [
+      {
+        "name": "site-content",
+        "path": "/sitecore/content/group/sodexo",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

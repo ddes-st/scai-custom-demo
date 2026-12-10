@@ -15,7 +15,7 @@ pageTemplates:
     fields:
       - { name: "ArticleContent", type: "Rich Text", purpose: "article body text" }
       - { name: "ArticleImage", type: "Image", purpose: "hero/featured image" }
-      - { name: "ArticleAuthor", type: "Droptree", purpose: "reference to Person item", source: "/sitecore/content/main/main-website/Data/People" }
+      - { name: "ArticleAuthor", type: "Droptree", purpose: "reference to Person item", source: "/sitecore/content/group/sodexo/Data/People" }
       - { name: "ArticlePublicationDate", type: "Date", purpose: "publication date" }
       - { name: "ArticleKeyTakeaways", type: "Rich Text", purpose: "highlights or bullet summary" }
       - { name: "ArticleReadTime", type: "Single-Line Text", purpose: "e.g. 5 min read" }
@@ -33,7 +33,7 @@ pageTemplates:
     sharedDataTemplates:
       - id: person
         name: "Person"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Data/Person"
+        path: "/sitecore/templates/Project/core/Data/Person"
         section: "Person Data"
         fields:
           - { name: "personFirstName", type: "Single-Line Text" }
@@ -44,7 +44,7 @@ pageTemplates:
           - { name: "personLinkedIn", type: "General Link" }
         dataFolder:
           name: "People"
-          path: "/sitecore/content/main/main-website/Data/People"
+          path: "/sitecore/content/group/sodexo/Data/People"
 
     contextComponents:
       - id: article-hero

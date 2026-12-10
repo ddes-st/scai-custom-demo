@@ -6,45 +6,59 @@ This is the basic Next.js (App Router) starter with minimal XM Cloud integration
 
 ## How to Run This Starter Locally
 
-Follow the [root README — How to Run a Next.js Starter Locally](../../README.md#how-to-run-a-nextjs-starter-locally), using this path: **`examples/basic-nextjs`**.
+Local setup, environment variables, and serialization are in [Deploy](#deploy) below. Optional: for stable absolute URLs when the request has no `Host` header, set `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_BASE_URL` (see [`.env.remote.example`](.env.remote.example)).
 
-Optional: for stable absolute URLs in server-rendered code when the request has no `Host` header, set `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_BASE_URL` (see [`.env.remote.example`](.env.remote.example)).
+## Deploy
 
-From the repo root:
+The full sequence for a fresh SitecoreAI environment is in the [root README](../../README.md#deploy-the-solution). This host is the enabled `basic-nextjs` rendering host. It serves the serialized `sodexo` site (`/sitecore/content/group/sodexo`).
+
+### Run locally
 
 ```bash
 cd examples/basic-nextjs
+cp .env.remote.example .env.local
+```
+
+Set these in `.env.local` from the environment's Developer settings (use the Preview context for editing):
+
+- `SITECORE_EDGE_CONTEXT_ID` and `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID`
+- `SITECORE_EDITING_SECRET`
+- `NEXT_PUBLIC_DEFAULT_SITE_NAME=sodexo`
+- `NEXT_PUBLIC_DEFAULT_LANGUAGE=en`
+
+Then:
+
+```bash
 npm install
 npm run dev
 ```
 
 Open **http://localhost:3000**.
 
-## Content Serialization
+### Serialization
 
-Dependencies:
+Run these from the **repository root** (the folder that contains `sitecore.json` and `authoring/`). Push the library before the site. On a fresh environment, do not create `/sitecore/content/group` or `/sitecore/templates/Project/core` in the UI first.
+
+Install the CLI once:
 
 ```bash
-cd ./
 dotnet new tool-manifest
 dotnet nuget add source -n Sitecore https://nuget.sitecore.com/resources/v3/index.json
 dotnet tool install Sitecore.CLI
 dotnet sitecore plugin init --overwrite
-dotnet sitecore plugin list
+dotnet sitecore plugin add Sitecore.DevEx.Extensibility.Serialization
+dotnet sitecore plugin add Sitecore.DevEx.Extensibility.Publishing
 dotnet sitecore plugin add Sitecore.DevEx.Extensibility.XMCloud
 ```
 
-Serialization:
+Connect, push, pull, and seed commands are listed in the [root README](../../README.md#commands). `-Environment sodexo` is the CLI connection name in `.sitecore/user.json`.
 
 ```bash
-cd ./
 dotnet sitecore cloud login
-dotnet sitecore cloud environment connect --environment-id 7H4qTnTJFjXa1kR8522o90 --allow-write
-dotnet sitecore ser validate --fix -i FmcCustomDemo.Project -n sodexo
-dotnet sitecore ser pull -i FmcCustomDemo.Project -n sodexo
-dotnet sitecore ser validate --fix -i FmcCustomDemo.Content -n sodexo
-dotnet sitecore ser pull -i FmcCustomDemo.Content -n sodexo
+dotnet sitecore cloud environment connect --environment-id <environment-id> --allow-write
 ```
+
+The YAML under `authoring/seed` is the Sodexo and shared seed. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
 
 ## Documentation
 

@@ -1,12 +1,22 @@
 # portal — the head app
 
-Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub portal. This repository's root README is the custom-demo builder (`examples/basic-nextjs`); it does not set up this head. The portal's setup narrative lives in the portal repository (`doc/sitecoreai-setup.md`, `doc/new-instance.md`). The step that is easy to miss when the items are copied into this project is below.
+Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub portal. Deploy this host together with `basic-nextjs` and the `core` library: [Deploy the solution](../../README.md#deploy-the-solution).
+
+## Deploy
+
+`xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. Portal sites are not in the serialization modules.
+
+After the host is running, open **Portal setup** in that app. With the defaults it creates the `marketing` collection and the `brand-hub` site, then publishes them. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Portal setup does not read `authoring/seed`. The seed script does not create `marketing` / `brand-hub`. Those commands are in the [root README](../../README.md#commands).
+
+### Run locally
 
 ```bash
 cp .env.remote.example .env.local   # SitecoreAI context id + Content Hub credentials
 npm install
 npm run dev                          # http://localhost:3000
 ```
+
+Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `portal`. For the brand hub created by Portal setup, set it to `brand-hub`.
 
 - `src/components/Portal/*` — the SitecoreAI renderings (server components; the component map is generated from this folder).
 - `src/components/ui/portal/*` — client islands and shared UI (not in the component map).
@@ -19,7 +29,7 @@ npm run dev                          # http://localhost:3000
 Copying the portal items does not connect them to the Content Hub extension app in this organization. The picks field and the banner, hero and logo **Content Hub image** fields are Marketplace Plugin fields. **Open app** shows only when each field's **Source** is the app id of an app installed here, with a custom-field extension point `/ch-picker`. A snapshot from another org still carries that org's app id, so the Page builder shows the JSON and the help text and no button. Deploying this rendering host does not change Source.
 
 1. In this org's App Studio, create or reuse the custom app, add the **Custom field** extension point `/ch-picker`, and install the app into this environment.
-2. Write that app id into Source. Open Portal setup from the app and choose **Content Hub picker → Use this app**, or from a shell against this authoring environment run `MARKETPLACE_APP_ID=<this org's app id> node tools/sitecoreai-setup.mjs` with `XMC_COLLECTION` and `XMC_SITE` set (for this project, `marketing` and `brand-hub`).
+2. Write that app id into Source. Open **Portal setup** in the deployed app and choose **Content Hub picker → Use this app**. For this project the collection is `marketing` and the site is `brand-hub`.
 3. Publish the Portal templates and reload the Page builder.
 
 The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
@@ -29,7 +39,7 @@ The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
 - `_Portal Texts/Portal/HeroImagePick`
 - `Portal Header/Header/LogoPick`
 
-Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/group/sodexo` or the templates, renderings and media under `group` and `fmc-custom-demo`.
+Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/group/sodexo` or the templates and renderings under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`.
 
 ## Brand scope
 

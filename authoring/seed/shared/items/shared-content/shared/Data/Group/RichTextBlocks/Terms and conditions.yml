@@ -1,0 +1,40 @@
+﻿---
+ID: "1126c0cb-779d-41fd-ac43-08b5b361c89e"
+Parent: "b85e4634-bacb-4c1a-977e-07e9b9625781"
+Template: "d74f19b9-2239-4f05-8b2f-727393777ed8"
+Path: /sitecore/content/group/shared/Data/Group/RichTextBlocks/Terms and conditions
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "1e23eeda-e14c-429f-8ca5-4f1d3de10949"
+      Hint: Body
+      Value: "<p>Please read this notice before using these sites. It is written once in the shared library and shown on Sodexo.com and Modern Recipe. It explains how you may use the sites. It is a demonstration notice, not a contract with Sodexo S.A.</p><h2>Purpose</h2><p>These terms cover two things:</p><ul><li>How the sites in this collection are made available to you, on a phone, a computer, or a tablet.</li><li>The conditions that apply when you browse them.</li></ul><p>In this notice, “we” means the Group collection that publishes these demonstration sites. “You” means the person visiting them.</p><p>The sites describe the work of the collection. Using a site means you have read this notice. The notice can be updated when the sites or the law change, so it is worth reading again on a later visit. Pages and features can also be added or removed.</p><h3>Publisher</h3><p>This demonstration is published for the Group collection. It is not the corporate filing of Sodexo S.A., and it does not replace that company’s registered details.</p><h3>Hosting</h3><p>The sites are hosted as part of this Sitecore demonstration environment.</p><h2>Intellectual property</h2><p>When you use the sites, you agree to respect the intellectual property that appears on them, including any extra notice shown on a page.</p><h3>Copyright</h3><p>Text, photographs, video, and layout on these sites belong to their owners. Copying or adapting them without permission is not allowed.</p><h3>Names and marks</h3><p>Names and logos on the sites, including Sodexo and Modern Recipe, belong to their owners. A mark that is not ours appears only with permission. Do not reuse those marks without that permission.</p><h3>Links</h3><p>You may link to these sites when all of the following are true:</p><ul><li>The link opens the site in a full window, not inside a frame on another site.</li><li>The link is text, and it is clear where it goes.</li><li>The page that links here does not use the names or marks in a way that misleads a visitor.</li></ul><h3>Privacy</h3><p>How these sites use cookies is described on the cookie policy. That page is the same shared item on both sites.</p><h2>Forward-looking statements</h2><p>Some pages mention plans or expected results. Those statements reflect a view at the time they were written. Actual results can differ.</p><h3>Limits</h3><p>The sites are provided as they are, for information. They can be unavailable during maintenance. We take care to keep the information current, and we do not promise that every page is complete or free of error.</p><h3>Which law applies</h3><p>A real customer notice would name the law and the court that apply to it. This demonstration does not choose a court. For the live Sodexo notice, use the page on sodexo.com.</p><p><em>Demonstration copy for the Group collection. This is not a legal notice of Sodexo S.A.</em></p>"
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T232556Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8a1bde30-c1a6-4eb1-b30a-c9202cd3980a"
+      Hint: Title
+      Value: Terms and conditions of use WEFWE
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "4695eb33-2f79-4585-ae43-759195b87985"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T102225Z

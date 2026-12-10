@@ -1,0 +1,45 @@
+﻿---
+ID: "52651719-876d-41a6-ac1e-8956c810a280"
+Parent: "85396098-ecd1-4293-8e26-ca62a1a392a0"
+Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
+Path: /sitecore/content/group/shared/Data/Brands/The Good Eating Company
+SharedFields:
+- ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
+  Hint: __Masters
+  Value: |
+    {A87A00B1-E6DB-45AB-8B54-636FEC3B5523}
+    {BCB19CD2-C0A8-421C-9566-CDE9491EE8AE}
+    {2FEF6352-04FC-434B-A550-A0EAF916F630}
+    {D78F8FC7-D951-4771-A3E7-F2709984D4ED}
+    {1C4155D9-9038-4372-8D50-DF5230CC3D5F}
+    {FC43C070-0F25-4C89-84B4-6B3BD4867D2D}
+    {C291EC18-A95F-4792-9778-C27D29C83062}
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "39313cc4-26ba-427c-b027-6bd3414bb0d1"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T224039Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "38d4a38c-8e56-4359-b873-6d44d2de3315"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T224212Z

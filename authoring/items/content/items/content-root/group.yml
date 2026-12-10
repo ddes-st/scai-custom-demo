@@ -22,6 +22,9 @@ SharedFields:
     {02CD7086-1F87-41EC-B40F-B92C1226895B}
     {1B0A98C0-1801-44A0-85F2-845694FEAFF3}
     {D315A501-6503-4545-A5D8-B9FECBA1097D}
+- ID: "7d29b525-8118-45c6-a89b-773a6a576ec7"
+  Hint: SharedSites
+  Value: "{ED7C0D5A-83E6-4FB0-835C-EA1CCAED7E5F}"
 - ID: "800dc4ed-0846-45ba-b112-19902af240f6"
   Hint: SharedMediaLibrary
   Value: "{287D57CF-4098-4FD7-9833-DA9BE9F31DA7}"
@@ -33,7 +36,7 @@ SharedFields:
   Value: Group
 - ID: "9c596379-f8d4-45d1-a064-cdf1ede2e7c7"
   Hint: Templates
-  Value: "{786317E3-1F0F-4CE6-8C6A-0683FE1C48A3}"
+  Value: "{9CAD33DE-63B0-46A0-9EF0-B5B0F1C81630}"
 - ID: "b6953f8b-56d3-4c90-a6db-885786711e4a"
   Hint: SettingsFolder
   Value: "{86074FF4-D073-417D-92EC-E4158B317A1C}"
@@ -42,7 +45,7 @@ SharedFields:
   Value: "{E7023065-A6A0-410A-84E3-06E122EF6471}"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
-  Value: "091ce094-8259-4db5-81e4-73852a16bec3"
+  Value: "0a60d728-5b03-4475-a29f-cdf1cff349b0"
 - ID: "e90a4413-c111-4951-9b6a-00c4ce7fb289"
   Hint: MediaLibrary
   Value: "{5C9A6371-C4A9-438A-B987-AFF87C3343AD}"
@@ -67,11 +70,11 @@ Languages:
         sitecore\federico.mujica@sitecore.com
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "4276fd1b-4b54-448d-862c-43bc2d682690"
+      Value: "27f9874c-9c4d-491a-b3ab-ca457ccfa62b"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
         sitecore\damien.despas@sitecore.com
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20260715T125816Z
+      Value: 20261207T231102Z

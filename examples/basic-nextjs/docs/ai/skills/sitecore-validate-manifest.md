@@ -132,7 +132,7 @@ Component map:       18/18 PASS
 Lookups updated:     3 entries refreshed
 
 Auto-fixed:
-  - Updated manifest project block (europe/sage-uk -> main/main-website)
+  - Updated manifest project block (europe/sage-uk -> group/sodexo)
   - Updated FAQAccordion variants: added "Compact"
   - Refreshed dataRoot lookup ID
 

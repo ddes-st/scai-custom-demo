@@ -1,8 +1,8 @@
 # Build a Custom Demo
 
-> # ⚠️ Use `examples/basic-nextjs`
-> **This demo builder runs on the `basic-nextjs` rendering host under `examples/`. The other
-> starters in `examples/` are NOT used — ignore them.**
+> # ⚠️ Two hosts
+> **The demo builder runs on `examples/basic-nextjs`. The portal runs on `examples/portal`.
+> The kit starters under `examples/` are not deployed.**
 
 Turn a client's homepage (screenshot + URL) into a themed, content-filled Sitecore XM Cloud demo
 on your own environment. Once setup is done, you build a demo by typing one sentence and attaching
@@ -14,6 +14,85 @@ Sitecore.
 > model, but you may need to make some adjustments along the way.
 
 ---
+
+## Deploy the solution
+
+Use a fresh SitecoreAI environment. Do not create `/sitecore/content/group` or `/sitecore/templates/Project/core` in the Content Editor before the first push. Serialization creates those items with the IDs stored in this repository. Creating the same paths first gives them different IDs, and the push collides.
+
+`xmcloud.build.json` is the deploy definition. These rendering hosts are enabled:
+
+| Host | App | Node |
+|---|---|---|
+| `basic-nextjs` | `examples/basic-nextjs` | 24.14.1 |
+| `portal` | `examples/portal` | 24.22.1 |
+
+`authoringPath` is `./authoring`, so a Deploy app build pushes the serialization modules registered in `sitecore.json`. Those modules are the library and the `group` collection item. The Sodexo and shared trees live in `authoring/seed` and are not part of that push. The other rendering hosts in that file are disabled.
+
+### What the deploy creates
+
+1. **Core.Project** — templates and renderings under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Page types (Article, Landing, Brand Page), Blank Page Template, and Headless Site are in this module. Brand Page inherits **Brand Page Base**.
+2. **Core.Content** — the `group` collection item only. A deploy creates or updates that item. It does not write, update, or delete `/sitecore/content/group/sodexo` or `/sitecore/content/group/shared`.
+
+The `sodexo` site uses the `basic-nextjs` editing host. Portal sites are not in these modules. After the portal host is running, **Portal setup** creates the `marketing` collection and the `brand-hub` site.
+
+The YAML files under `authoring/seed` are the content seed. `authoring/seed/seed-content.ps1` does not contain the pages or field values. It registers those files with the Sitecore CLI and pushes or pulls them. Keep the YAML. Deleting it removes the seed.
+
+A later `-Pull` rewrites that YAML from Sitecore for `/sitecore/content/group/shared` and `/sitecore/content/group/sodexo` only. New items under those two paths are added. Changed items are updated. Items removed in Sitecore are removed from the YAML. The next seed run on another environment creates any item that is in the YAML and missing there. Field edits to items that already exist are applied only with `-Reset`. Content outside those two paths, including Modern Recipe, Comunicare, and the portal, is not pulled and is not seeded by this script.
+
+### Commands
+
+Run these from the repository root. CLI install steps are in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy). `-Environment` is the Sitecore CLI connection name in `.sitecore/user.json`. In this repo that name is `sodexo`. It is not a switch for which site to create.
+
+**Library and the `group` item.** These modules are what a Deploy app build pushes.
+
+```bash
+dotnet sitecore cloud login
+dotnet sitecore cloud environment connect --environment-id <environment-id> --allow-write
+dotnet sitecore ser push -i Core.Project -n sodexo
+dotnet sitecore ser push -i Core.Content -n sodexo
+dotnet sitecore ser pull -i Core.Project -n sodexo
+dotnet sitecore ser pull -i Core.Content -n sodexo
+```
+
+| Command | Reads or writes | What it does |
+|---|---|---|
+| `ser push -i Core.Project` | Writes Sitecore | Creates or updates templates and renderings under `Project/core`. |
+| `ser push -i Core.Content` | Writes Sitecore | Creates or updates the `group` collection item. Does not write Sodexo or shared. |
+| `ser pull -i Core.Project` | Writes YAML | Refreshes `authoring/items/project` from Sitecore. |
+| `ser pull -i Core.Content` | Writes YAML | Refreshes the `group` item only. |
+
+Push `Core.Project` before `Core.Content`. Do not run either push against the environment this branch was pulled from. `Core.Content` would retarget that environment's template folder to `Project/core`.
+
+**Content seed.** Shared is applied before Sodexo so links from Sodexo to shared items resolve.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo
+powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Publish
+powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Reset
+powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Reset -Publish
+powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Pull
+```
+
+| Command | Reads or writes | What it does |
+|---|---|---|
+| `seed-content.ps1` | Writes Sitecore | Pushes `group`, then creates missing shared items, then creates missing Sodexo items. Items that already exist are not changed. |
+| `-Publish` | Writes Sitecore | Same push, then publishes the items the push touched. Has no effect together with `-Pull`. |
+| `-Reset` | Writes Sitecore | Writes the YAML field values onto shared and Sodexo items that already exist, and creates items that are missing. Does not delete items authors added. Cannot be combined with `-Pull`. |
+| `-Pull` | Writes YAML | Refreshes `authoring/seed/shared` and `authoring/seed/sodexo` from Sitecore. Does not pull the library or the `group` item. |
+
+Run the seed push against a fresh environment. `-Pull` is the command to run against the environment where authors changed content, when those changes should become the next seed.
+
+### 1. Deploy from SitecoreAI
+
+1. Create an empty environment and leave the content tree alone.
+2. Connect this repository in the SitecoreAI Deploy app and deploy.
+3. Confirm `/sitecore/templates/Project/core`, `/sitecore/layout/Renderings/Project/core`, and `/sitecore/content/group` exist.
+4. Apply the content seed with `-Publish`.
+5. Open the deployed portal and run **Portal setup** (defaults: collection `marketing`, site `brand-hub`). Portal setup does not read `authoring/seed`.
+
+Host setup for each app is in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy) and [examples/portal/README.md](examples/portal/README.md#deploy).
+
+`docs/ai/config/project.yaml` names the default `basic-nextjs` site `group` / `sodexo`. Comunicare is `WSA` / `comunicare`. The portal is `marketing` / `brand-hub`. A new client demo sets its own `siteName` on its own branch.
 
 ## Step 1 — Fork (or template) the repo and branch off `main`
 
@@ -45,13 +124,9 @@ node docs/ai/scripts/site-scraper.mjs --help
 
 ## Step 3 — Deploy the app
 
-- Deploy the front end to your XM Cloud rendering host.
-- The deployment automatically provisions a **`main` tenant** and, under it, a **`main-website`**
-  site. You do **not** need to create a new website or modify the one created during deployment —
-  the agent uses that default `main-website` as-is.
-- _(Optional)_ Connect a Content Hub (DAM) environment. If you provision a Content Hub instance and
-  have a login, client images are uploaded there automatically. This step is optional — without it,
-  images fall back to manual upload.
+Follow [Deploy the solution](#deploy-the-solution). That deploy creates the `core` library and the `group` / `sodexo` site, and builds the `basic-nextjs` and `portal` hosts. The default site for that host is `group` / `sodexo`.
+
+_(Optional)_ Connect a Content Hub (DAM) environment. If you provision a Content Hub instance and have a login, client images are uploaded there automatically. Without it, images fall back to manual upload.
 
 ## Step 4 — Connect the marketer MCP
 

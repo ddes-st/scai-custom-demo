@@ -3,15 +3,15 @@ lastUpdatedAt: "2026-12-08T01:05:00+01:00"
 lastUpdatedBy: "cursor-agent"
 
 project:
-  siteCollection: "main"
-  siteName: "main-website"
+  siteCollection: "group"
+  siteName: "sodexo"
   sdk: "@sitecore-content-sdk/nextjs"
-  renderingsRoot: "/sitecore/layout/Renderings/Project/fmc-custom-demo"
-  projectTemplatesRoot: "/sitecore/templates/Project/fmc-custom-demo"
-  dataRoot: "/sitecore/content/main/main-website/Data"
-  projectFoldersRoot: "/sitecore/templates/Project/fmc-custom-demo/Folders"
-  renderingParamsRoot: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters"
-  headlessVariantsRoot: "/sitecore/content/main/main-website/Presentation/Headless Variants"
+  renderingsRoot: "/sitecore/layout/Renderings/Project/core"
+  projectTemplatesRoot: "/sitecore/templates/Project/core"
+  dataRoot: "/sitecore/content/group/sodexo/Data"
+  projectFoldersRoot: "/sitecore/templates/Project/core/Folders"
+  renderingParamsRoot: "/sitecore/templates/Project/core/Rendering Parameters"
+  headlessVariantsRoot: "/sitecore/content/group/sodexo/Presentation/Headless Variants"
 
 availableRenderings:
   itemId: "{2BF7E311-E3A5-4290-A043-AB97EA1DFB15}"
@@ -97,7 +97,7 @@ components:
     templates:
       datasource:
         name: "AnnouncementBar"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/AnnouncementBar"
+        path: "/sitecore/templates/Project/core/Components/Navigation/AnnouncementBar"
         itemId: "{0903ACAD-5503-4CF9-9059-27BF4D93D80E}"
         sectionName: "Data"
         fields:
@@ -111,7 +111,7 @@ components:
 
       folder:
         name: "AnnouncementBar Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/AnnouncementBar Folder"
+        path: "/sitecore/templates/Project/core/Folders/AnnouncementBar Folder"
         itemId: "{505568E9-7842-4E74-AA8F-D31C529C7E47}"
         standardValues:
           itemId: "{BD98B8D4-E43A-4EA8-B462-0CDF7019C9DF}"
@@ -120,13 +120,13 @@ components:
 
       renderingParams:
         name: "AnnouncementBar"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Navigation/AnnouncementBar"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Navigation/AnnouncementBar"
         itemId: "{2B0A6906-521D-46B0-A53F-D839F40E51DD}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "AnnouncementBars"
-      path: "/sitecore/content/main/main-website/Data/AnnouncementBars"
+      path: "/sitecore/content/group/sodexo/Data/AnnouncementBars"
       itemId: "{93B0A4DC-4E8A-42DB-85A4-D54E7A64D737}"
       insertOptionsSet: true
       exampleItem:
@@ -135,10 +135,10 @@ components:
 
     rendering:
       name: "AnnouncementBar"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation/AnnouncementBar"
+      path: "/sitecore/layout/Renderings/Project/core/Navigation/AnnouncementBar"
       itemId: "{55790BFE-783E-4FF0-BD53-F81D3857DAD4}"
       componentName: "AnnouncementBar"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/AnnouncementBar"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Navigation/AnnouncementBar"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='AnnouncementBar Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='AnnouncementBar Folder']"
       parametersTemplateId: "{2B0A6906-521D-46B0-A53F-D839F40E51DD}"
       componentQuery: ""
@@ -146,7 +146,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/AnnouncementBar"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/AnnouncementBar"
       containerId: "{6F2C4B0A-5592-4E3C-A1D1-DDA54BD90CC0}"
       variants:
         - { name: "Default", itemId: "{C443BF0E-5B40-4F84-98A2-F0825E83E345}" }
@@ -204,7 +204,7 @@ components:
     templates:
       parent:
         name: "NavigationHeaderData"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/NavigationHeaderData"
+        path: "/sitecore/templates/Project/core/Components/Navigation/NavigationHeaderData"
         itemId: "{9B720C4E-E7E7-4C12-BCA1-E92270B476CC}"
         sectionName: "Data"
         fields:
@@ -220,7 +220,7 @@ components:
 
       child:
         name: "NavigationLink"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/NavigationLink"
+        path: "/sitecore/templates/Project/core/Components/Navigation/NavigationLink"
         itemId: "{626C308F-5897-48F3-BF83-AEFB503CB1E4}"
         sectionName: "Data"
         fields:
@@ -233,7 +233,7 @@ components:
 
       folder:
         name: "NavigationHeaderData Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/NavigationHeaderData Folder"
+        path: "/sitecore/templates/Project/core/Components/Navigation/NavigationHeaderData Folder"
         itemId: "{C26817C1-89F4-435A-B3CC-5CB20692886E}"
         standardValues:
           itemId: "{59F8657F-CEEB-4B18-BABB-3787A053E193}"
@@ -242,13 +242,13 @@ components:
 
       renderingParams:
         name: "NavigationHeader"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Navigation/NavigationHeader"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Navigation/NavigationHeader"
         itemId: "{2072AD97-A552-49A4-A417-2C8F40C52F9A}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "NavigationHeaders"
-      path: "/sitecore/content/main/main-website/Data/NavigationHeaders"
+      path: "/sitecore/content/group/sodexo/Data/NavigationHeaders"
       itemId: "{A1055559-2113-4BAF-B3C3-05C38404DED2}"
       insertOptionsSet: true
       exampleItem:
@@ -260,10 +260,10 @@ components:
 
     rendering:
       name: "NavigationHeader"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation/NavigationHeader"
+      path: "/sitecore/layout/Renderings/Project/core/Navigation/NavigationHeader"
       itemId: "{E97DCF2B-8011-41E0-A605-8A379F3DF1AA}"
       componentName: "NavigationHeader"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/NavigationHeaderData"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Navigation/NavigationHeaderData"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='NavigationHeaderData Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='NavigationHeaderData Folder']"
       parametersTemplateId: "{2072AD97-A552-49A4-A417-2C8F40C52F9A}"
       componentQuery: "query NavigationHeaderQuery($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { brandLogo: field(name: \"BrandLogo\") { jsonValue } ctaLabel: field(name: \"CtaLabel\") { jsonValue } ctaLink: field(name: \"CtaLink\") { jsonValue } children { results { id linkText: field(name: \"LinkText\") { jsonValue } linkUrl: field(name: \"LinkUrl\") { jsonValue } } } } }"
@@ -272,7 +272,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/NavigationHeader"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/NavigationHeader"
       containerId: "{C215D8ED-461E-4AE4-8D57-94CC5CDEC8DF}"
       variants:
         - { name: "Default", itemId: "{150B9AFE-2B9F-48AD-8F01-036666057814}" }
@@ -321,7 +321,7 @@ components:
     templates:
       datasource:
         name: "HeroBanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBanner"
+        path: "/sitecore/templates/Project/core/Components/Banners/HeroBanner"
         itemId: "{EBB89BFF-86FF-496D-B4F7-57FE722342B6}"
         sectionName: "Data"
         fields:
@@ -337,7 +337,7 @@ components:
 
       folder:
         name: "HeroBanner Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/HeroBanner Folder"
+        path: "/sitecore/templates/Project/core/Folders/HeroBanner Folder"
         itemId: "{BCB19CD2-C0A8-421C-9566-CDE9491EE8AE}"
         standardValues:
           itemId: "{11D28942-0C79-4041-8EB9-65E1EE1E62BD}"
@@ -346,13 +346,13 @@ components:
 
       renderingParams:
         name: "HeroBanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Banners/HeroBanner"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Banners/HeroBanner"
         itemId: "{394BC316-29C9-46DF-9BB7-348172E2DAE8}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "HeroBanners"
-      path: "/sitecore/content/main/main-website/Data/HeroBanners"
+      path: "/sitecore/content/group/sodexo/Data/HeroBanners"
       itemId: "{79A9DFE3-D529-4ED3-8105-DCA4C0A3B25C}"
       insertOptionsSet: true
       exampleItem:
@@ -361,10 +361,10 @@ components:
 
     rendering:
       name: "HeroBanner"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Banners/HeroBanner"
+      path: "/sitecore/layout/Renderings/Project/core/Banners/HeroBanner"
       itemId: "{A41A47A5-D305-4ADC-BFC8-CCB0F301DDCF}"
       componentName: "HeroBanner"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBanner"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Banners/HeroBanner"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='HeroBanner Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='HeroBanner Folder']"
       parametersTemplateId: "{394BC316-29C9-46DF-9BB7-348172E2DAE8}"
       componentQuery: ""
@@ -372,7 +372,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/HeroBanner"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/HeroBanner"
       containerId: "{D28D8B6E-3030-4D49-9558-44B7EED789B8}"
       variants:
         - { name: "Default", itemId: "{51E32CC6-C761-4E8D-A9EB-03A11D358DC4}" }
@@ -427,7 +427,7 @@ components:
     templates:
       datasource:
         name: "TabNavigationSection"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/TabNavigationSection"
+        path: "/sitecore/templates/Project/core/Components/Navigation/TabNavigationSection"
         itemId: "{B2B2EE2C-F290-4E92-BFC8-14CD367E3EA3}"
         sectionName: "Data"
         fields:
@@ -441,7 +441,7 @@ components:
 
       child:
         name: "TabItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/TabItem"
+        path: "/sitecore/templates/Project/core/Components/Navigation/TabItem"
         itemId: "{7F966A80-EA45-48BB-AF11-A9416836739A}"
         sectionName: "Data"
         fields:
@@ -454,7 +454,7 @@ components:
 
       folder:
         name: "TabNavigationSection Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/TabNavigationSection Folder"
+        path: "/sitecore/templates/Project/core/Folders/TabNavigationSection Folder"
         itemId: "{7D48B2C0-AF38-4868-B69F-D8F6CD41CB25}"
         standardValues:
           itemId: "{268BBECD-1538-4831-92BA-4B445A0E32CD}"
@@ -463,13 +463,13 @@ components:
 
       renderingParams:
         name: "TabNavigationSection"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Navigation/TabNavigationSection"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Navigation/TabNavigationSection"
         itemId: "{E730897A-05CD-45F5-91F5-0EB9396DF42F}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "TabNavigationSections"
-      path: "/sitecore/content/main/main-website/Data/TabNavigationSections"
+      path: "/sitecore/content/group/sodexo/Data/TabNavigationSections"
       itemId: "{62A76B57-53E0-4F57-A793-E5CF0CC8ADA5}"
       insertOptionsSet: true
       exampleItem:
@@ -481,10 +481,10 @@ components:
 
     rendering:
       name: "TabNavigationSection"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation/TabNavigationSection"
+      path: "/sitecore/layout/Renderings/Project/core/Navigation/TabNavigationSection"
       itemId: "{EFE73752-6046-45A8-92F4-7A68430A0759}"
       componentName: "TabNavigationSection"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/TabNavigationSection"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Navigation/TabNavigationSection"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='TabNavigationSection Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='TabNavigationSection Folder']"
       parametersTemplateId: "{E730897A-05CD-45F5-91F5-0EB9396DF42F}"
       componentQuery: "query TabNavigationSection($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } children { results { id tabLabel: field(name: \"TabLabel\") { jsonValue } tabLink: field(name: \"TabLink\") { jsonValue } } } } }"
@@ -493,7 +493,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/TabNavigationSection"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TabNavigationSection"
       containerId: "{5DF30ECF-56D0-4599-BB2A-C6737C30C333}"
       variants:
         - { name: "Default", itemId: "{37CD0AB0-A6F4-4F5B-9032-666FA10925D4}" }
@@ -551,7 +551,7 @@ components:
     templates:
       datasource:
         name: "ProductPricingCards"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/ProductPricingCards"
+        path: "/sitecore/templates/Project/core/Components/Cards/ProductPricingCards"
         itemId: "{31C6BC75-A564-4E78-A887-7C664C3F284B}"
         sectionName: "Data"
         fields:
@@ -566,7 +566,7 @@ components:
 
       child:
         name: "ProductCard"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/ProductCard"
+        path: "/sitecore/templates/Project/core/Components/Cards/ProductCard"
         itemId: "{ED669B5F-4392-498E-8F5B-A550F75B8C87}"
         sectionName: "Data"
         fields:
@@ -583,7 +583,7 @@ components:
 
       folder:
         name: "ProductPricingCards Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/ProductPricingCards Folder"
+        path: "/sitecore/templates/Project/core/Folders/ProductPricingCards Folder"
         itemId: "{F9A2B3CB-9532-410B-A181-7CFE190D69E5}"
         standardValues:
           itemId: "{E521B7A2-CED4-4BF5-8970-80D682B0DC4B}"
@@ -592,13 +592,13 @@ components:
 
       renderingParams:
         name: "ProductPricingCards"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Cards/ProductPricingCards"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Cards/ProductPricingCards"
         itemId: "{09A830E9-9170-482D-94A9-B024957C7962}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "ProductPricingCards"
-      path: "/sitecore/content/main/main-website/Data/ProductPricingCards"
+      path: "/sitecore/content/group/sodexo/Data/ProductPricingCards"
       itemId: "{B5C8AA4C-5B7D-4008-8945-68F7D909134F}"
       insertOptionsSet: true
       exampleItem:
@@ -611,10 +611,10 @@ components:
 
     rendering:
       name: "ProductPricingCards"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Cards/ProductPricingCards"
+      path: "/sitecore/layout/Renderings/Project/core/Cards/ProductPricingCards"
       itemId: "{EAA7CC9B-4657-410E-9A25-CD33C700261B}"
       componentName: "ProductPricingCards"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/ProductPricingCards"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Cards/ProductPricingCards"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='ProductPricingCards Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ProductPricingCards Folder']"
       parametersTemplateId: "{09A830E9-9170-482D-94A9-B024957C7962}"
       componentQuery: "query ProductPricingCards($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } badgeText: field(name: \"BadgeText\") { jsonValue } priceText: field(name: \"PriceText\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
@@ -623,7 +623,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/ProductPricingCards"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ProductPricingCards"
       containerId: "{2D0654D5-0BFB-4ABB-9B42-83278B8AEC42}"
       variants:
         - { name: "Default", itemId: "{8059925F-0667-437B-AD6F-450BAF663C08}" }
@@ -678,7 +678,7 @@ components:
     templates:
       datasource:
         name: "LegalComplianceBanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/LegalComplianceBanner"
+        path: "/sitecore/templates/Project/core/Components/Content/LegalComplianceBanner"
         itemId: "{460F2B72-A839-4A13-8A9E-4C75B93CE1A5}"
         sectionName: "Data"
         fields:
@@ -693,7 +693,7 @@ components:
 
       folder:
         name: "LegalComplianceBanner Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/LegalComplianceBanner Folder"
+        path: "/sitecore/templates/Project/core/Folders/LegalComplianceBanner Folder"
         itemId: "{01E1E871-F228-46E6-817E-F5E9A0018BE6}"
         standardValues:
           itemId: "{B7291FCF-6414-4FA0-9C29-B5DE7F20C84C}"
@@ -702,13 +702,13 @@ components:
 
       renderingParams:
         name: "LegalComplianceBanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/LegalComplianceBanner"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/LegalComplianceBanner"
         itemId: "{E9DA71E0-F51B-42CE-980D-C959E2A8D427}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "LegalComplianceBanners"
-      path: "/sitecore/content/main/main-website/Data/LegalComplianceBanners"
+      path: "/sitecore/content/group/sodexo/Data/LegalComplianceBanners"
       itemId: "{6565D16E-5989-481B-AF40-CFFA4D58DF12}"
       insertOptionsSet: true
       exampleItem:
@@ -717,10 +717,10 @@ components:
 
     rendering:
       name: "LegalComplianceBanner"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/LegalComplianceBanner"
+      path: "/sitecore/layout/Renderings/Project/core/Content/LegalComplianceBanner"
       itemId: "{58490557-5582-4B19-9E31-CE6A80F95D93}"
       componentName: "LegalComplianceBanner"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/LegalComplianceBanner"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/LegalComplianceBanner"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='LegalComplianceBanner Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='LegalComplianceBanner Folder']"
       parametersTemplateId: "{E9DA71E0-F51B-42CE-980D-C959E2A8D427}"
       componentQuery: ""
@@ -728,7 +728,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/LegalComplianceBanner"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LegalComplianceBanner"
       containerId: "{A5368715-1C3A-49CC-88A7-1FFB98645A93}"
       variants:
         - { name: "Default", itemId: "{E3E57B11-8697-4BC7-B56F-352091BDC6BC}" }
@@ -780,7 +780,7 @@ components:
     templates:
       datasource:
         name: "ValuePropositionGrid"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/ValuePropositionGrid"
+        path: "/sitecore/templates/Project/core/Components/Content/ValuePropositionGrid"
         itemId: "{C0E69319-CE82-4A4A-B23C-F291A306F7BE}"
         sectionName: "Data"
         fields:
@@ -795,7 +795,7 @@ components:
 
       child:
         name: "ValuePropositionItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/ValuePropositionItem"
+        path: "/sitecore/templates/Project/core/Components/Content/ValuePropositionItem"
         itemId: "{18975833-7FD9-4CA6-A4DC-D01CD3454D4B}"
         sectionName: "Data"
         fields:
@@ -810,7 +810,7 @@ components:
 
       folder:
         name: "ValuePropositionGrid Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/ValuePropositionGrid Folder"
+        path: "/sitecore/templates/Project/core/Folders/ValuePropositionGrid Folder"
         itemId: "{1C4155D9-9038-4372-8D50-DF5230CC3D5F}"
         standardValues:
           itemId: "{D4817FA6-99AD-4471-9442-959B2BEF168C}"
@@ -819,13 +819,13 @@ components:
 
       renderingParams:
         name: "ValuePropositionGrid"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/ValuePropositionGrid"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/ValuePropositionGrid"
         itemId: "{C2D23D84-A2C4-46E3-BA20-B33C5BA1E21D}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "ValuePropositionGrids"
-      path: "/sitecore/content/main/main-website/Data/ValuePropositionGrids"
+      path: "/sitecore/content/group/sodexo/Data/ValuePropositionGrids"
       itemId: "{BE69F95D-9D08-4C4B-ADF3-59007B2E0BB4}"
       insertOptionsSet: true
       exampleItem:
@@ -838,10 +838,10 @@ components:
 
     rendering:
       name: "ValuePropositionGrid"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/ValuePropositionGrid"
+      path: "/sitecore/layout/Renderings/Project/core/Content/ValuePropositionGrid"
       itemId: "{4281E3CD-2309-4427-9A3E-D69FDD32FCDA}"
       componentName: "ValuePropositionGrid"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/ValuePropositionGrid"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/ValuePropositionGrid"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='ValuePropositionGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ValuePropositionGrid Folder']"
       parametersTemplateId: "{C2D23D84-A2C4-46E3-BA20-B33C5BA1E21D}"
       componentQuery: "query ValuePropositionGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children { results { id itemTitle: field(name: \"ItemTitle\") { jsonValue } itemDescription: field(name: \"ItemDescription\") { jsonValue } itemIcon: field(name: \"ItemIcon\") { jsonValue } itemLink: field(name: \"ItemLink\") { jsonValue } } } } }"
@@ -850,7 +850,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/ValuePropositionGrid"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ValuePropositionGrid"
       containerId: "{24A8E37E-7102-407A-9899-8CD940160F39}"
       variants:
         - { name: "Default", itemId: "{B2D75BE0-CE27-431F-BF59-9F49EEC5DF31}" }
@@ -902,7 +902,7 @@ components:
     templates:
       datasource:
         name: "TrustStatsRow"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/TrustStatsRow"
+        path: "/sitecore/templates/Project/core/Components/Content/TrustStatsRow"
         itemId: "{88376EB8-A0B7-4FFB-AEA1-AD143726CFD3}"
         sectionName: "Data"
         fields:
@@ -917,7 +917,7 @@ components:
 
       child:
         name: "StatItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/StatItem"
+        path: "/sitecore/templates/Project/core/Components/Content/StatItem"
         itemId: "{D7A407DE-322F-432E-8D2C-4F46D11835B1}"
         sectionName: "Data"
         fields:
@@ -932,7 +932,7 @@ components:
 
       folder:
         name: "TrustStatsRow Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/TrustStatsRow Folder"
+        path: "/sitecore/templates/Project/core/Folders/TrustStatsRow Folder"
         itemId: "{46D41D60-385E-46C3-BC78-B050A45B2684}"
         standardValues:
           itemId: "{632023A3-2280-49D7-B935-B85D997274B0}"
@@ -941,13 +941,13 @@ components:
 
       renderingParams:
         name: "TrustStatsRow"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/TrustStatsRow"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/TrustStatsRow"
         itemId: "{16C3AA57-3944-427A-B2B8-15CD03355885}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "TrustStatsRows"
-      path: "/sitecore/content/main/main-website/Data/TrustStatsRows"
+      path: "/sitecore/content/group/sodexo/Data/TrustStatsRows"
       itemId: "{6A826E8E-4AB2-4F62-8605-40430028C64C}"
       insertOptionsSet: true
       exampleItem:
@@ -961,10 +961,10 @@ components:
 
     rendering:
       name: "TrustStatsRow"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/TrustStatsRow"
+      path: "/sitecore/layout/Renderings/Project/core/Content/TrustStatsRow"
       itemId: "{E6D0C7C1-ACFF-4E85-8600-196649FEFFB9}"
       componentName: "TrustStatsRow"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/TrustStatsRow"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/TrustStatsRow"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='TrustStatsRow Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='TrustStatsRow Folder']"
       parametersTemplateId: "{16C3AA57-3944-427A-B2B8-15CD03355885}"
       componentQuery: "query TrustStatsRow($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } eyebrowText: field(name: \"EyebrowText\") { jsonValue } children { results { id statValue: field(name: \"StatValue\") { jsonValue } statLabel: field(name: \"StatLabel\") { jsonValue } statDescription: field(name: \"StatDescription\") { jsonValue } statIcon: field(name: \"StatIcon\") { jsonValue } } } } }"
@@ -973,7 +973,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/TrustStatsRow"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TrustStatsRow"
       containerId: "{7AE37D15-B227-4274-809B-27023796BACD}"
       variants:
         - { name: "Default", itemId: "{71BDCB75-6061-460C-98BE-86C4E5E79B3A}" }
@@ -1022,7 +1022,7 @@ components:
     templates:
       datasource:
         name: "TestimonialBlock"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/TestimonialBlock"
+        path: "/sitecore/templates/Project/core/Components/Social Proof/TestimonialBlock"
         itemId: "{BBF97517-1FE5-405B-AAE7-5309BE26249A}"
         sectionName: "Data"
         fields:
@@ -1036,7 +1036,7 @@ components:
 
       child:
         name: "TestimonialItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/TestimonialItem"
+        path: "/sitecore/templates/Project/core/Components/Social Proof/TestimonialItem"
         itemId: "{29792B9C-9B29-4D8F-BF71-02084EE8102A}"
         sectionName: "Data"
         fields:
@@ -1053,7 +1053,7 @@ components:
 
       folder:
         name: "TestimonialBlock Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/TestimonialBlock Folder"
+        path: "/sitecore/templates/Project/core/Folders/TestimonialBlock Folder"
         itemId: "{15CD446D-4B70-44A4-B422-E746D4EE75A7}"
         standardValues:
           itemId: "{3738A485-A0D7-45C3-A9BB-36F3485F4231}"
@@ -1062,13 +1062,13 @@ components:
 
       renderingParams:
         name: "TestimonialBlock"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Social Proof/TestimonialBlock"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Social Proof/TestimonialBlock"
         itemId: "{670B1F23-39B4-4CBD-8E94-9E019B8B3546}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "TestimonialBlocks"
-      path: "/sitecore/content/main/main-website/Data/TestimonialBlocks"
+      path: "/sitecore/content/group/sodexo/Data/TestimonialBlocks"
       itemId: "{E5004E14-EA49-43B7-A093-006648A14A60}"
       insertOptionsSet: true
       exampleItem:
@@ -1080,10 +1080,10 @@ components:
 
     rendering:
       name: "TestimonialBlock"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Social Proof/TestimonialBlock"
+      path: "/sitecore/layout/Renderings/Project/core/Social Proof/TestimonialBlock"
       itemId: "{90021266-66B3-47B6-9709-A070F56064A1}"
       componentName: "TestimonialBlock"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/TestimonialBlock"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Social Proof/TestimonialBlock"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='TestimonialBlock Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='TestimonialBlock Folder']"
       parametersTemplateId: "{670B1F23-39B4-4CBD-8E94-9E019B8B3546}"
       componentQuery: "query TestimonialBlock($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { sectionTitle: field(name: \"SectionTitle\") { jsonValue } children { results { id quoteText: field(name: \"QuoteText\") { jsonValue } authorName: field(name: \"AuthorName\") { jsonValue } authorRole: field(name: \"AuthorRole\") { jsonValue } authorImage: field(name: \"AuthorImage\") { jsonValue } companyName: field(name: \"CompanyName\") { jsonValue } companyLogo: field(name: \"CompanyLogo\") { jsonValue } } } } }"
@@ -1092,7 +1092,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/TestimonialBlock"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TestimonialBlock"
       containerId: "{77FA9798-E911-41DC-804F-5A3649087CB4}"
       variants:
         - { name: "Default", itemId: "{7C588A0F-5720-4CA7-A50A-4AD02E272B62}" }
@@ -1142,7 +1142,7 @@ components:
     templates:
       datasource:
         name: "CTABanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/CTABanner"
+        path: "/sitecore/templates/Project/core/Components/Banners/CTABanner"
         itemId: "{980CB544-BD26-4866-83BB-6DBEB9156558}"
         sectionName: "Data"
         fields:
@@ -1158,7 +1158,7 @@ components:
 
       folder:
         name: "CTABanner Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/CTABanner Folder"
+        path: "/sitecore/templates/Project/core/Folders/CTABanner Folder"
         itemId: "{FC43C070-0F25-4C89-84B4-6B3BD4867D2D}"
         standardValues:
           itemId: "{FC79E10D-D927-46C1-9F3A-4044007C266A}"
@@ -1167,13 +1167,13 @@ components:
 
       renderingParams:
         name: "CTABanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Banners/CTABanner"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Banners/CTABanner"
         itemId: "{1C5F5CAE-E35F-4DEA-9A14-E1AB0DD0376A}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "CTABanners"
-      path: "/sitecore/content/main/main-website/Data/CTABanners"
+      path: "/sitecore/content/group/sodexo/Data/CTABanners"
       itemId: "{F86BE13D-2F5E-4D7E-B2E5-EF4C9637FC4C}"
       insertOptionsSet: true
       exampleItem:
@@ -1182,10 +1182,10 @@ components:
 
     rendering:
       name: "CTABanner"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Banners/CTABanner"
+      path: "/sitecore/layout/Renderings/Project/core/Banners/CTABanner"
       itemId: "{F6A1FA05-15FC-46C9-B921-98E79EFF5F4E}"
       componentName: "CTABanner"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/CTABanner"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Banners/CTABanner"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='CTABanner Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='CTABanner Folder']"
       parametersTemplateId: "{1C5F5CAE-E35F-4DEA-9A14-E1AB0DD0376A}"
       componentQuery: ""
@@ -1193,7 +1193,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/CTABanner"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/CTABanner"
       containerId: "{A739A883-D5E1-4CAD-A8EE-5D3287D6B238}"
       variants:
         - { name: "Default", itemId: "{B526E0D8-C4F9-4A21-AFA9-B828119FA988}" }
@@ -1243,7 +1243,7 @@ components:
     templates:
       datasource:
         name: "FeatureCardsGrid"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid"
+        path: "/sitecore/templates/Project/core/Components/Cards/FeatureCardsGrid"
         itemId: "{E94D3C21-7DE5-4270-B691-8E29673A1E2C}"
         sectionName: "Data"
         fields:
@@ -1258,7 +1258,7 @@ components:
 
       child:
         name: "FeatureCardItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardItem"
+        path: "/sitecore/templates/Project/core/Components/Cards/FeatureCardItem"
         itemId: "{E2014BDC-3AF2-4ADD-A731-86E873EBF24C}"
         sectionName: "Data"
         fields:
@@ -1273,7 +1273,7 @@ components:
 
       folder:
         name: "FeatureCardsGrid Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/FeatureCardsGrid Folder"
+        path: "/sitecore/templates/Project/core/Folders/FeatureCardsGrid Folder"
         itemId: "{D78F8FC7-D951-4771-A3E7-F2709984D4ED}"
         standardValues:
           itemId: "{54FB5F51-C345-40FB-A065-54A62E7AB7E4}"
@@ -1282,13 +1282,13 @@ components:
 
       renderingParams:
         name: "FeatureCardsGrid"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Cards/FeatureCardsGrid"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Cards/FeatureCardsGrid"
         itemId: "{F337398E-5A93-4D46-B893-6AA2DCCB6E80}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "FeatureCardsGrids"
-      path: "/sitecore/content/main/main-website/Data/FeatureCardsGrids"
+      path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids"
       itemId: "{BAB76C01-9A6E-49D5-9F44-22D7EDBE13FE}"
       insertOptionsSet: true
       exampleItem:
@@ -1301,10 +1301,10 @@ components:
 
     rendering:
       name: "FeatureCardsGrid"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Cards/FeatureCardsGrid"
+      path: "/sitecore/layout/Renderings/Project/core/Cards/FeatureCardsGrid"
       itemId: "{E194B962-0617-4A10-B4DB-2A4D19248C13}"
       componentName: "FeatureCardsGrid"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards/FeatureCardsGrid"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Cards/FeatureCardsGrid"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureCardsGrid Folder']"
       parametersTemplateId: "{F337398E-5A93-4D46-B893-6AA2DCCB6E80}"
       componentQuery: "query FeatureCardsGrid($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children { results { id cardTitle: field(name: \"CardTitle\") { jsonValue } cardDescription: field(name: \"CardDescription\") { jsonValue } cardImage: field(name: \"CardImage\") { jsonValue } cardLink: field(name: \"CardLink\") { jsonValue } } } } }"
@@ -1313,7 +1313,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/FeatureCardsGrid"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FeatureCardsGrid"
       containerId: "{72669095-6581-4595-9C9E-2F650BCA4404}"
       variants:
         - { name: "Default", itemId: "{495EF058-D306-4328-ABE4-261E7CFE8E9E}" }
@@ -1361,7 +1361,7 @@ components:
     templates:
       datasource:
         name: "ImageGallery"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Media/ImageGallery"
+        path: "/sitecore/templates/Project/core/Components/Media/ImageGallery"
         itemId: "{2CA92B60-D88F-428E-A222-8A601C3D99DE}"
         sectionName: "Data"
         fields:
@@ -1375,7 +1375,7 @@ components:
 
       folder:
         name: "ImageGallery Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/ImageGallery Folder"
+        path: "/sitecore/templates/Project/core/Folders/ImageGallery Folder"
         itemId: "{C291EC18-A95F-4792-9778-C27D29C83062}"
         standardValues:
           itemId: "{B30B0625-DC67-4951-866C-0C31E24F2C6D}"
@@ -1384,13 +1384,13 @@ components:
 
       renderingParams:
         name: "ImageGallery"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Media/ImageGallery"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Media/ImageGallery"
         itemId: "{21B5B0D2-34FB-47FF-B995-906EBAC653EB}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "ImageGalleries"
-      path: "/sitecore/content/main/main-website/Data/ImageGalleries"
+      path: "/sitecore/content/group/sodexo/Data/ImageGalleries"
       itemId: "{98392731-3CBC-498C-888B-9669BA639B96}"
       insertOptionsSet: true
       exampleItem:
@@ -1399,10 +1399,10 @@ components:
 
     rendering:
       name: "ImageGallery"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Media/ImageGallery"
+      path: "/sitecore/layout/Renderings/Project/core/Media/ImageGallery"
       itemId: "{E1BCD607-51C4-4248-8EE2-B7F474D40B3E}"
       componentName: "ImageGallery"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Media/ImageGallery"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Media/ImageGallery"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='ImageGallery Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ImageGallery Folder']"
       parametersTemplateId: "{21B5B0D2-34FB-47FF-B995-906EBAC653EB}"
       componentQuery: ""
@@ -1410,7 +1410,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/ImageGallery"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ImageGallery"
       containerId: "{C022A2B3-EF0B-4035-9103-F752D98E0C6A}"
       variants:
         - { name: "Default", itemId: "{36325627-294D-44ED-BD63-2E622F782684}" }
@@ -1456,7 +1456,7 @@ components:
     templates:
       datasource:
         name: "LogoCloud"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/LogoCloud"
+        path: "/sitecore/templates/Project/core/Components/Social Proof/LogoCloud"
         itemId: "{2409D9AA-E711-431D-BEC8-7FF278DC4D6B}"
         sectionName: "Data"
         fields:
@@ -1470,7 +1470,7 @@ components:
 
       child:
         name: "LogoItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/LogoItem"
+        path: "/sitecore/templates/Project/core/Components/Social Proof/LogoItem"
         itemId: "{C48880B3-B0B9-49EA-BF19-931C68A8A37C}"
         sectionName: "Data"
         fields:
@@ -1484,7 +1484,7 @@ components:
 
       folder:
         name: "LogoCloud Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/LogoCloud Folder"
+        path: "/sitecore/templates/Project/core/Folders/LogoCloud Folder"
         itemId: "{250B1404-5B91-4249-AA2E-B8ADF034E768}"
         standardValues:
           itemId: "{9D3E77AE-C168-42EC-AC40-E035CF8DCD0A}"
@@ -1493,13 +1493,13 @@ components:
 
       renderingParams:
         name: "LogoCloud"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Social Proof/LogoCloud"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Social Proof/LogoCloud"
         itemId: "{27BD1A7E-77B6-4F1C-9F91-EF317149F541}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "LogoClouds"
-      path: "/sitecore/content/main/main-website/Data/LogoClouds"
+      path: "/sitecore/content/group/sodexo/Data/LogoClouds"
       itemId: "{A0F83F36-4BFB-4C6A-9079-A01EC54A5276}"
       insertOptionsSet: true
       exampleItem:
@@ -1512,10 +1512,10 @@ components:
 
     rendering:
       name: "LogoCloud"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Social Proof/LogoCloud"
+      path: "/sitecore/layout/Renderings/Project/core/Social Proof/LogoCloud"
       itemId: "{A53006E8-C66B-419F-859D-7CFA92E7E26B}"
       componentName: "LogoCloud"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof/LogoCloud"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Social Proof/LogoCloud"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='LogoCloud Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='LogoCloud Folder']"
       parametersTemplateId: "{27BD1A7E-77B6-4F1C-9F91-EF317149F541}"
       componentQuery: "query LogoCloud($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } children { results { id logoImage: field(name: \"LogoImage\") { jsonValue } companyName: field(name: \"CompanyName\") { jsonValue } logoLink: field(name: \"LogoLink\") { jsonValue } } } } }"
@@ -1524,7 +1524,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/LogoCloud"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LogoCloud"
       containerId: "{0D58C38F-2601-444C-8981-6FB3DCA202EC}"
       variants:
         - { name: "Default", itemId: "{125C1A27-2F29-4A84-B45A-DD43279C23CE}" }
@@ -1573,7 +1573,7 @@ components:
     templates:
       datasource:
         name: "SiteFooterData"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData"
+        path: "/sitecore/templates/Project/core/Components/Navigation/SiteFooterData"
         itemId: "{98B34BFF-0D74-4798-B2D8-CB52C19F7C92}"
         sectionName: "Data"
         fields:
@@ -1585,7 +1585,7 @@ components:
 
       folder:
         name: "SiteFooterData Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData Folder"
+        path: "/sitecore/templates/Project/core/Components/Navigation/SiteFooterData Folder"
         itemId: "{08DFAE03-D93A-4882-ADC4-2AB81ECEBCA1}"
         standardValues:
           itemId: "{FA1F6EE1-6678-441A-820E-0F6136B64EE2}"
@@ -1594,13 +1594,13 @@ components:
 
       renderingParams:
         name: "SiteFooter"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Navigation/SiteFooter"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Navigation/SiteFooter"
         itemId: "{E7E0DD7B-2039-4895-970B-20BB8FCD8C89}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "SiteFooters"
-      path: "/sitecore/content/main/main-website/Data/SiteFooters"
+      path: "/sitecore/content/group/sodexo/Data/SiteFooters"
       itemId: "{79F4A73C-71D2-4959-8FDE-C7D9C8748990}"
       insertOptionsSet: true
       exampleItem:
@@ -1609,10 +1609,10 @@ components:
 
     rendering:
       name: "SiteFooter"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation/SiteFooter"
+      path: "/sitecore/layout/Renderings/Project/core/Navigation/SiteFooter"
       itemId: "{4E7E77EF-529C-4C28-A5D8-94C5ACA065FF}"
       componentName: "SiteFooter"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/SiteFooterData"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Navigation/SiteFooterData"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='SiteFooterData Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='SiteFooterData Folder']"
       parametersTemplateId: "{E7E0DD7B-2039-4895-970B-20BB8FCD8C89}"
       componentQuery: "query SiteFooterData($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { brandLogo: field(name: \"BrandLogo\") { jsonValue } } }"
@@ -1620,7 +1620,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/SiteFooter"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/SiteFooter"
       containerId: "{613FAEEA-7FDC-453E-96DC-9B52337AC257}"
       variants:
         - { name: "Default", itemId: "{143CFE84-1E77-4961-975C-38564DC43DB9}" }
@@ -1662,7 +1662,7 @@ components:
     templates:
       datasource:
         name: "NewsletterSignup"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/NewsletterSignup"
+        path: "/sitecore/templates/Project/core/Components/Forms/NewsletterSignup"
         itemId: "{A16CAF37-8EF7-4FB1-A6D4-A85638F4EB15}"
         sectionName: "Data"
         fields:
@@ -1678,7 +1678,7 @@ components:
 
       folder:
         name: "NewsletterSignup Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/NewsletterSignup Folder"
+        path: "/sitecore/templates/Project/core/Folders/NewsletterSignup Folder"
         itemId: "{AA127BAE-6335-477A-B960-B01E852D8E6A}"
         standardValues:
           itemId: "{48C7A44C-F842-45E8-809B-5A1CDE1052F9}"
@@ -1687,13 +1687,13 @@ components:
 
       renderingParams:
         name: "NewsletterSignup"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms/NewsletterSignup"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Forms/NewsletterSignup"
         itemId: "{CD463E67-290F-4365-B96D-DE763DC43CC2}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "NewsletterSignups"
-      path: "/sitecore/content/main/main-website/Data/NewsletterSignups"
+      path: "/sitecore/content/group/sodexo/Data/NewsletterSignups"
       itemId: "{4046B0A4-5F07-4F4B-8D6F-E04EDE1E1204}"
       insertOptionsSet: true
       exampleItem:
@@ -1702,10 +1702,10 @@ components:
 
     rendering:
       name: "NewsletterSignup"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms/NewsletterSignup"
+      path: "/sitecore/layout/Renderings/Project/core/Forms/NewsletterSignup"
       itemId: "{C739DB42-43E5-4DAC-B5FC-404EDDC9E37C}"
       componentName: "NewsletterSignup"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/NewsletterSignup"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Forms/NewsletterSignup"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='NewsletterSignup Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='NewsletterSignup Folder']"
       parametersTemplateId: "{CD463E67-290F-4365-B96D-DE763DC43CC2}"
       componentQuery: ""
@@ -1713,7 +1713,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/NewsletterSignup"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/NewsletterSignup"
       containerId: "{3DC77ED9-7155-4AE9-A658-D884E35D949A}"
       variants:
         - { name: "Default", itemId: "{F0F09912-52F5-4429-8CBF-F6FAA8AD2453}" }
@@ -1759,7 +1759,7 @@ components:
     templates:
       datasource:
         name: "ClinicFinder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/ClinicFinder"
+        path: "/sitecore/templates/Project/core/Components/Forms/ClinicFinder"
         itemId: "{48B29018-6C43-4953-A332-DA092C4CF220}"
         sectionName: "Data"
         fields:
@@ -1775,7 +1775,7 @@ components:
 
       folder:
         name: "ClinicFinder Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/ClinicFinder Folder"
+        path: "/sitecore/templates/Project/core/Folders/ClinicFinder Folder"
         itemId: "{28C35A84-7C9D-446A-AFC6-D4676EF36070}"
         standardValues:
           itemId: "{AD37E5B1-D176-42CF-87E0-90CEB142ED9A}"
@@ -1784,7 +1784,7 @@ components:
 
       renderingParams:
         name: "ClinicFinder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms/ClinicFinder"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Forms/ClinicFinder"
         itemId: "{B731DF49-D71C-46AF-8AEE-65844813175F}"
         baseTemplatesSet: true
 
@@ -1801,10 +1801,10 @@ components:
 
     rendering:
       name: "ClinicFinder"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms/ClinicFinder"
+      path: "/sitecore/layout/Renderings/Project/core/Forms/ClinicFinder"
       itemId: "{7E16668E-78C9-4968-A91A-85530ACD464D}"
       componentName: "ClinicFinder"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/ClinicFinder"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Forms/ClinicFinder"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='ClinicFinder Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='ClinicFinder Folder']"
       parametersTemplateId: "{B731DF49-D71C-46AF-8AEE-65844813175F}"
       componentQuery: ""
@@ -1858,7 +1858,7 @@ components:
     templates:
       datasource:
         name: "IdentityCaptureForm"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/IdentityCaptureForm"
+        path: "/sitecore/templates/Project/core/Components/Forms/IdentityCaptureForm"
         itemId: "{9DB25583-B9C2-466B-8DB5-B5726A356AC1}"
         sectionName: "Content"
         fields:
@@ -1878,7 +1878,7 @@ components:
 
       folder:
         name: "IdentityCaptureForm Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/IdentityCaptureForm Folder"
+        path: "/sitecore/templates/Project/core/Folders/IdentityCaptureForm Folder"
         itemId: "{DA3E6AB6-1E72-4582-9ECB-E55E9501C35E}"
         standardValues:
           itemId: "{F2DDFF41-1F2A-4B99-8D7A-69D915865942}"
@@ -1887,13 +1887,13 @@ components:
 
       renderingParams:
         name: "IdentityCaptureForm"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms/IdentityCaptureForm"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Forms/IdentityCaptureForm"
         itemId: "{2FE9AC9B-3E46-4AC2-8AB0-36668595F199}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "IdentityCaptureForms"
-      path: "/sitecore/content/main/main-website/Data/IdentityCaptureForms"
+      path: "/sitecore/content/group/sodexo/Data/IdentityCaptureForms"
       itemId: "{826BD609-C026-458D-901A-C3503DAEF853}"
       insertOptionsSet: true   # silent-write — verify in Content Editor
       exampleItem:
@@ -1902,10 +1902,10 @@ components:
 
     rendering:
       name: "IdentityCaptureForm"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms/IdentityCaptureForm"
+      path: "/sitecore/layout/Renderings/Project/core/Forms/IdentityCaptureForm"
       itemId: "{FAA6D190-2A7C-4A18-A09D-7E5D33A5BDAF}"
       componentName: "IdentityCaptureForm"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms/IdentityCaptureForm"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Forms/IdentityCaptureForm"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='IdentityCaptureForm Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='IdentityCaptureForm Folder']"
       parametersTemplateId: "{2FE9AC9B-3E46-4AC2-8AB0-36668595F199}"
       componentQuery: ""
@@ -1913,7 +1913,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/IdentityCaptureForm"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/IdentityCaptureForm"
       containerId: "{24632B0B-55E2-4F2C-8D98-875972209B99}"
       variants:
         - { name: "Default", itemId: "{27234935-C791-404E-84D9-8E83ADD0A60D}" }
@@ -1955,13 +1955,13 @@ components:
     templates:
       renderingParams:
         name: "IdentityEventDevForm"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms/IdentityEventDevForm"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Forms/IdentityEventDevForm"
         itemId: "{A515B444-A9EE-45C1-8254-B60956A18A32}"
         baseTemplatesSet: true
 
     rendering:
       name: "IdentityEventDevForm"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms/IdentityEventDevForm"
+      path: "/sitecore/layout/Renderings/Project/core/Forms/IdentityEventDevForm"
       itemId: "{06D05BB6-2DD6-457A-BC64-22A07F7D4359}"
       componentName: "IdentityEventDevForm"
       datasourceTemplatePath: ""
@@ -1972,7 +1972,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/IdentityEventDevForm"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/IdentityEventDevForm"
       containerId: "{DF35E4E7-28AF-49F7-AB9B-037DABBB5F5F}"
       variants:
         - { name: "Default", itemId: "{216D0EE6-3A08-429E-A34B-C1AA1CD7E493}" }
@@ -2011,7 +2011,7 @@ components:
     templates:
       datasource:
         name: "FAQAccordion"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/FAQAccordion"
+        path: "/sitecore/templates/Project/core/Components/Content/FAQAccordion"
         itemId: "{0A12DF91-36FC-4579-8DBC-A1D23C13ED74}"
         sectionName: "Data"
         fields:
@@ -2026,7 +2026,7 @@ components:
 
       child:
         name: "FAQItem"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/FAQItem"
+        path: "/sitecore/templates/Project/core/Components/Content/FAQItem"
         itemId: "{73DF51E6-E92D-4742-9E0A-74D2CA36EF7F}"
         sectionName: "Data"
         fields:
@@ -2039,7 +2039,7 @@ components:
 
       folder:
         name: "FAQAccordion Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/FAQAccordion Folder"
+        path: "/sitecore/templates/Project/core/Folders/FAQAccordion Folder"
         itemId: "{241185E3-179A-4689-A63B-760B3E9FDDE3}"
         standardValues:
           itemId: "{74047873-7F8F-4136-BB98-C965E2A20248}"
@@ -2048,13 +2048,13 @@ components:
 
       renderingParams:
         name: "FAQAccordion"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/FAQAccordion"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/FAQAccordion"
         itemId: "{76972C36-B419-4693-8D06-441D9837D77B}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "FAQAccordions"
-      path: "/sitecore/content/main/main-website/Data/FAQAccordions"
+      path: "/sitecore/content/group/sodexo/Data/FAQAccordions"
       itemId: "{547BF25D-1445-4C45-9C04-66FCB3FD339B}"
       insertOptionsSet: true
       exampleItem:
@@ -2067,10 +2067,10 @@ components:
 
     rendering:
       name: "FAQAccordion"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/FAQAccordion"
+      path: "/sitecore/layout/Renderings/Project/core/Content/FAQAccordion"
       itemId: "{0F7C27E2-B960-47E9-AB85-F8A9C45D0F9C}"
       componentName: "FAQAccordion"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/FAQAccordion"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/FAQAccordion"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FAQAccordion Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FAQAccordion Folder']"
       parametersTemplateId: "{76972C36-B419-4693-8D06-441D9837D77B}"
       componentQuery: "query FAQAccordion($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } description: field(name: \"Description\") { jsonValue } children { results { id question: field(name: \"Question\") { jsonValue } answer: field(name: \"Answer\") { jsonValue } } } } }"
@@ -2079,7 +2079,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/FAQAccordion"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FAQAccordion"
       containerId: "{55FB6F57-5566-4CAF-ADDD-18BFB0152893}"
       variants:
         - { name: "Default", itemId: "{3D01B4ED-75E0-4AD3-A6F4-FA47606082CB}" }
@@ -2128,7 +2128,7 @@ components:
     templates:
       datasource:
         name: "RichTextBlock"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/RichTextBlock"
+        path: "/sitecore/templates/Project/core/Components/Content/RichTextBlock"
         itemId: "{D74F19B9-2239-4F05-8B2F-727393777ED8}"
         sectionName: "Data"
         fields:
@@ -2141,7 +2141,7 @@ components:
 
       folder:
         name: "RichTextBlock Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/RichTextBlock Folder"
+        path: "/sitecore/templates/Project/core/Folders/RichTextBlock Folder"
         itemId: "{95048E8F-2500-4046-A1A3-385BD346D67E}"
         standardValues:
           itemId: "{A66F194D-2FB8-48BD-A699-B869194BD8C4}"
@@ -2150,13 +2150,13 @@ components:
 
       renderingParams:
         name: "RichTextBlock"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/RichTextBlock"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/RichTextBlock"
         itemId: "{F4E4FB5D-1AA3-4851-B349-14765BD8D390}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "RichTextBlocks"
-      path: "/sitecore/content/main/main-website/Data/RichTextBlocks"
+      path: "/sitecore/content/group/sodexo/Data/RichTextBlocks"
       itemId: "{E94DA9F2-19A0-4EEB-9F1C-C5B53DF8D8ED}"
       insertOptionsSet: true
       exampleItem:
@@ -2165,10 +2165,10 @@ components:
 
     rendering:
       name: "RichTextBlock"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/RichTextBlock"
+      path: "/sitecore/layout/Renderings/Project/core/Content/RichTextBlock"
       itemId: "{D008D5FE-B27E-419F-889C-115B3D48A114}"
       componentName: "RichTextBlock"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/RichTextBlock"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/RichTextBlock"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='RichTextBlock Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='RichTextBlock Folder']"
       parametersTemplateId: "{F4E4FB5D-1AA3-4851-B349-14765BD8D390}"
       componentQuery: ""
@@ -2176,7 +2176,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/RichTextBlock"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/RichTextBlock"
       containerId: "{F11626A1-AE7B-46F7-AB3A-F9EB9779C5EC}"
       variants:
         - { name: "Default", itemId: "{68885D4E-9808-421D-AB93-30E9FF27D8F1}" }
@@ -2225,7 +2225,7 @@ components:
     templates:
       datasource:
         name: "FeatureHighlight"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/FeatureHighlight"
+        path: "/sitecore/templates/Project/core/Components/Content/FeatureHighlight"
         itemId: "{73A389EE-482A-4974-B4CF-76996B15A5F3}"
         sectionName: "Data"
         fields:
@@ -2241,7 +2241,7 @@ components:
 
       folder:
         name: "FeatureHighlight Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/FeatureHighlight Folder"
+        path: "/sitecore/templates/Project/core/Folders/FeatureHighlight Folder"
         itemId: "{2FEF6352-04FC-434B-A550-A0EAF916F630}"
         standardValues:
           itemId: "{30783D70-1791-4E45-BFEA-E152E66504E4}"
@@ -2250,13 +2250,13 @@ components:
 
       renderingParams:
         name: "FeatureHighlight"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/FeatureHighlight"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/FeatureHighlight"
         itemId: "{6EA32325-4741-42DF-B476-C9426314C5AA}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "FeatureHighlights"
-      path: "/sitecore/content/main/main-website/Data/FeatureHighlights"
+      path: "/sitecore/content/group/sodexo/Data/FeatureHighlights"
       itemId: "{0A212E28-4EDE-45DE-8A8F-E1004E8AAD25}"
       insertOptionsSet: true
       exampleItem:
@@ -2265,10 +2265,10 @@ components:
 
     rendering:
       name: "FeatureHighlight"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/FeatureHighlight"
+      path: "/sitecore/layout/Renderings/Project/core/Content/FeatureHighlight"
       itemId: "{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
       componentName: "FeatureHighlight"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/FeatureHighlight"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/FeatureHighlight"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FeatureHighlight Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FeatureHighlight Folder']"
       parametersTemplateId: "{6EA32325-4741-42DF-B476-C9426314C5AA}"
       componentQuery: ""
@@ -2276,7 +2276,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/FeatureHighlight"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FeatureHighlight"
       containerId: "{D3E5415A-9247-4572-B146-73E4AEF78195}"
       variants:
         - { name: "Default", itemId: "{0FDFE204-724E-4850-8891-ECC443607643}" }
@@ -2319,7 +2319,7 @@ components:
     templates:
       parent:
         name: "HeroBannerCarousel"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBannerCarousel"
+        path: "/sitecore/templates/Project/core/Components/Banners/HeroBannerCarousel"
         itemId: "{91715B4F-D2EF-4748-AB3A-3653739F4C19}"
         sectionName: "Data"
         fields:
@@ -2333,7 +2333,7 @@ components:
 
       child:
         name: "HeroBannerCarouselSlide"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBannerCarouselSlide"
+        path: "/sitecore/templates/Project/core/Components/Banners/HeroBannerCarouselSlide"
         itemId: "{4828B260-DC19-4C4F-BF0E-1DD5AE47EDCC}"
         sectionName: "Data"
         fields:
@@ -2349,7 +2349,7 @@ components:
 
       folder:
         name: "HeroBannerCarousel Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBannerCarousel Folder"
+        path: "/sitecore/templates/Project/core/Components/Banners/HeroBannerCarousel Folder"
         itemId: "{40F156B6-8298-4EDD-AE19-CCB4030CA11E}"
         standardValues:
           itemId: "{D781C7A3-99D1-4EBB-8D75-969E1468D83C}"
@@ -2358,13 +2358,13 @@ components:
 
       renderingParams:
         name: "HeroBannerCarousel"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Banners/HeroBannerCarousel"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Banners/HeroBannerCarousel"
         itemId: "{F159AA7F-9083-4F44-90C7-97F13AC725CC}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "HeroBannerCarousels"
-      path: "/sitecore/content/main/main-website/Data/HeroBannerCarousels"
+      path: "/sitecore/content/group/sodexo/Data/HeroBannerCarousels"
       itemId: "{E4703202-A87E-4387-987C-6B69E67ACADC}"
       insertOptionsSet: true
       exampleItem:
@@ -2376,10 +2376,10 @@ components:
 
     rendering:
       name: "HeroBannerCarousel"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Banners/HeroBannerCarousel"
+      path: "/sitecore/layout/Renderings/Project/core/Banners/HeroBannerCarousel"
       itemId: "{4C5C1FA5-C077-491D-9686-40D0F68EF03E}"
       componentName: "HeroBannerCarousel"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners/HeroBannerCarousel"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Banners/HeroBannerCarousel"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='HeroBannerCarousel Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='HeroBannerCarousel Folder']"
       parametersTemplateId: "{F159AA7F-9083-4F44-90C7-97F13AC725CC}"
       componentQuery: "query HeroBannerCarousel($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { title: field(name: \"Title\") { jsonValue } children { results { id slideTitle: field(name: \"SlideTitle\") { jsonValue } slideSubtitle: field(name: \"SlideSubtitle\") { jsonValue } slideImage: field(name: \"SlideImage\") { jsonValue } primaryLink: field(name: \"PrimaryLink\") { jsonValue } secondaryLink: field(name: \"SecondaryLink\") { jsonValue } } } } }"
@@ -2422,13 +2422,13 @@ components:
     templates:
       renderingParams:
         name: "ArticleHero"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Article/ArticleHero"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Article/ArticleHero"
         itemId: "{04e653c6-cd34-4435-8a9f-2224164f1cc5}"
         baseTemplatesSet: true
 
     rendering:
       name: "ArticleHero"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Article/ArticleHero"
+      path: "/sitecore/layout/Renderings/Project/core/Article/ArticleHero"
       itemId: "{83bd1231-a48f-4f54-a361-20904c69a641}"
       componentName: "ArticleHero"
       parametersTemplate: "{04E653C6-CD34-4435-8A9F-2224164F1CC5}"
@@ -2449,7 +2449,7 @@ components:
 
     headlessVariants:
       containerId: "{9894746a-f336-4856-bd1f-c1663374703c}"
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/ArticleHero"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ArticleHero"
       definitions:
         - { name: "Default", itemId: "{71d4165d-543e-4b4f-8c88-da9d8d395163}" }
         - { name: "Minimal", itemId: "{fc567658-54d2-465e-80f4-85feb79c8598}" }
@@ -2478,13 +2478,13 @@ components:
     templates:
       renderingParams:
         name: "ArticleBody"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Article/ArticleBody"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Article/ArticleBody"
         itemId: "{93d4326d-3525-45c4-bc6b-bc3b5d9c1e9a}"
         baseTemplatesSet: true
 
     rendering:
       name: "ArticleBody"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Article/ArticleBody"
+      path: "/sitecore/layout/Renderings/Project/core/Article/ArticleBody"
       itemId: "{0e64edca-06dd-469a-b3d1-93d8700a8f41}"
       componentName: "ArticleBody"
       parametersTemplate: "{93D4326D-3525-45C4-BC6B-BC3B5D9C1E9A}"
@@ -2505,7 +2505,7 @@ components:
 
     headlessVariants:
       containerId: "{2e05330b-e438-4006-9096-165a2c36e425}"
-      containerPath: "/sitecore/content/main/main-website/Presentation/Headless Variants/ArticleBody"
+      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ArticleBody"
       definitions:
         - { name: "Default", itemId: "{4ffc7bca-050e-4867-838d-f3bd19238f8c}" }
         - { name: "WithSidebar", itemId: "{bae365fb-8958-4b03-b494-1beccfd5d897}" }
@@ -2528,12 +2528,12 @@ components:
     templates:
       renderingParams:
         name: "LandingHero"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingHero"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingHero"
         itemId: "{38646376-EC1A-4367-A527-58108E8FFDA6}"
         baseTemplatesSet: true
     rendering:
       name: "LandingHero"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingHero"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingHero"
       itemId: "{C9FFEF83-C928-4346-AA68-14B3EE0B0017}"
       componentName: "LandingHero"
       parametersTemplate: "{38646376-EC1A-4367-A527-58108E8FFDA6}"
@@ -2574,12 +2574,12 @@ components:
     templates:
       renderingParams:
         name: "LandingFeatures"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingFeatures"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingFeatures"
         itemId: "{6AA6E2B1-9DD8-4FB6-8608-E5D653826F5B}"
         baseTemplatesSet: true
     rendering:
       name: "LandingFeatures"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingFeatures"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingFeatures"
       itemId: "{B92A0B89-790F-4D94-89C7-B361C8688765}"
       componentName: "LandingFeatures"
       parametersTemplate: "{6AA6E2B1-9DD8-4FB6-8608-E5D653826F5B}"
@@ -2615,12 +2615,12 @@ components:
     templates:
       renderingParams:
         name: "LandingStats"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingStats"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingStats"
         itemId: "{112EFD22-E816-4654-BDCC-6A8AFCB312EB}"
         baseTemplatesSet: true
     rendering:
       name: "LandingStats"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingStats"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingStats"
       itemId: "{9E525B59-B9BF-4EB7-B75D-10811EF6100D}"
       componentName: "LandingStats"
       parametersTemplate: "{112EFD22-E816-4654-BDCC-6A8AFCB312EB}"
@@ -2656,12 +2656,12 @@ components:
     templates:
       renderingParams:
         name: "LandingSocialProof"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingSocialProof"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingSocialProof"
         itemId: "{292054A5-FC43-40FE-8398-EA7744F50E5C}"
         baseTemplatesSet: true
     rendering:
       name: "LandingSocialProof"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingSocialProof"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingSocialProof"
       itemId: "{66E80043-36E4-48AE-8CAF-EEF4A77690BE}"
       componentName: "LandingSocialProof"
       parametersTemplate: "{292054A5-FC43-40FE-8398-EA7744F50E5C}"
@@ -2698,12 +2698,12 @@ components:
     templates:
       renderingParams:
         name: "LandingFAQ"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingFAQ"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingFAQ"
         itemId: "{102619E2-6891-46B8-821D-755F85FF5D84}"
         baseTemplatesSet: true
     rendering:
       name: "LandingFAQ"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingFAQ"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingFAQ"
       itemId: "{5A8724FB-D6E6-4C9D-8A4A-EFD8750B0019}"
       componentName: "LandingFAQ"
       parametersTemplate: "{102619E2-6891-46B8-821D-755F85FF5D84}"
@@ -2739,12 +2739,12 @@ components:
     templates:
       renderingParams:
         name: "LandingFinalCTA"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/LandingFinalCTA"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Landing/LandingFinalCTA"
         itemId: "{17AD398D-2EC8-4FB5-8693-89FE5676458A}"
         baseTemplatesSet: true
     rendering:
       name: "LandingFinalCTA"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/LandingFinalCTA"
+      path: "/sitecore/layout/Renderings/Project/core/Landing/LandingFinalCTA"
       itemId: "{14FCB11C-364D-4BC2-9238-B29B4C6F8145}"
       componentName: "LandingFinalCTA"
       parametersTemplate: "{17AD398D-2EC8-4FB5-8693-89FE5676458A}"
@@ -2779,7 +2779,7 @@ sharedDataTemplates:
     templates:
       datasource:
         name: "Person"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Data/Person"
+        path: "/sitecore/templates/Project/core/Data/Person"
         itemId: "{513c2b76-7415-48b7-84a5-e663d3bb9129}"
         sectionName: "Person Data"
         sectionId: "{b6dcff32-14b5-4942-b443-fb57f6431bfb}"
@@ -2797,7 +2797,7 @@ sharedDataTemplates:
 
       folder:
         name: "Person Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/Person Folder"
+        path: "/sitecore/templates/Project/core/Folders/Person Folder"
         itemId: "{b3f8d738-07bf-4f8d-b4af-68a875d78ac6}"
         standardValues:
           itemId: "{4fe086ce-ebbe-4d8d-ae49-c7091f16d6b6}"
@@ -2806,7 +2806,7 @@ sharedDataTemplates:
 
     datasourceFolder:
       name: "People"
-      path: "/sitecore/content/main/main-website/Data/People"
+      path: "/sitecore/content/group/sodexo/Data/People"
       itemId: "{b4a7e448-2620-458e-9108-e6123c433660}"
       insertOptionsSet: true
       exampleItem:
@@ -2845,14 +2845,14 @@ pageTemplates:
     templates:
       pageTemplate:
         name: "Article Page"
-        path: "/sitecore/templates/Project/main/Page Types/Article Page"
+        path: "/sitecore/templates/Project/core/Page Types/Article Page"
         itemId: "{74360ad2-d3df-4fce-834c-2f5420488677}"
         sectionName: "Article Data"
         sectionId: "{522fdf75-94d9-4aa8-882b-cbe30fe54efb}"
         fields:
           - { name: "ArticleContent", type: "Rich Text", itemId: "{63471bba-943c-4d82-b7bf-d7ec82babbf7}" }
           - { name: "ArticleImage", type: "Image", itemId: "{bb96e156-f355-4cc6-894b-5e70a45d8f30}" }
-          - { name: "ArticleAuthor", type: "Droptree", itemId: "{068d4fa8-7b15-4b86-b38a-9e40a58c548b}", source: "/sitecore/content/main/main-website/Data/People" }
+          - { name: "ArticleAuthor", type: "Droptree", itemId: "{068d4fa8-7b15-4b86-b38a-9e40a58c548b}", source: "/sitecore/content/group/sodexo/Data/People" }
           - { name: "ArticlePublicationDate", type: "Date", itemId: "{2fecdae7-6f5d-46a8-a9c9-c128dc4f4d0c}" }
           - { name: "ArticleKeyTakeaways", type: "Rich Text", itemId: "{bfa05db5-8ccf-4ba2-b312-21194a8a5d75}" }
           - { name: "ArticleReadTime", type: "Single-Line Text", itemId: "{76c93dec-a8a6-4185-9fd9-8247ebfb2dd0}" }
@@ -2864,7 +2864,7 @@ pageTemplates:
     contentTree:
       articlesParent:
         name: "Articles"
-        path: "/sitecore/content/main/main-website/Home/Articles"
+        path: "/sitecore/content/group/sodexo/Home/Articles"
         itemId: "{d8b01498-2838-4388-a68f-86665d9c1c80}"
         insertOptionsSet: true
 
@@ -2885,19 +2885,19 @@ pageTemplates:
 
     partialDesign:
       name: "Article Layout"
-      path: "/sitecore/content/main/main-website/Presentation/Partial Designs/Article Layout"
+      path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Article Layout"
       itemId: "{4e09b734-6f98-4599-bc8d-9b15b07b291c}"
       components: ["ArticleHero", "ArticleBody"]
       placeholder: "headless-main"
 
     pageDesign:
       name: "Article"
-      path: "/sitecore/content/main/main-website/Presentation/Page Designs/Article"
+      path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Article"
       itemId: "{ea8b44fc-b855-40ea-b8e5-b210119c9aab}"
 
     notes:
       - "2026-05-18: Created Article Page template (Issue #10). Inherits from Page template. Insert options on Articles parent set via __Masters (silent-write)."
-      - "2026-05-18: Template moved from /sitecore/templates/Project/fmc-custom-demo/Page Types to /sitecore/templates/Project/main/Page Types per project conventions."
+      - "2026-12-10: Article, Landing, and Brand page templates live under /sitecore/templates/Project/core/Page Types, with the field template named Brand Page Base."
       - "2026-05-18: Created Article Layout partial design + Article page design (Issue #15). Components placed in headless-main. Page Design and Partial Design association via MCP (silent-write) — verify linkage in Content Editor."
 
   - name: "Landing Page"
@@ -2915,7 +2915,7 @@ pageTemplates:
     templates:
       pageTemplate:
         name: "Landing Page"
-        path: "/sitecore/templates/Project/main/Page Types/Landing Page"
+        path: "/sitecore/templates/Project/core/Page Types/Landing Page"
         itemId: "{50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE}"
         sections:
           - { name: "Hero Data", itemId: "{C4C0EAC9-964E-42D2-B4CD-BE26344026EB}" }
@@ -2980,7 +2980,7 @@ pageTemplates:
     contentTree:
       lpParent:
         name: "lp"
-        path: "/sitecore/content/main/main-website/Home/lp"
+        path: "/sitecore/content/group/sodexo/Home/lp"
         itemId: "{AF65681C-5C75-40D2-89A3-3779D5A47A27}"
         insertOptionsSet: pendingManual
 
@@ -3006,7 +3006,7 @@ pageTemplates:
 
     partialDesign:
       name: "Landing Page Layout"
-      path: "/sitecore/content/main/main-website/Presentation/Partial Designs/Landing Page Layout"
+      path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout"
       itemId: "{BEF9B1FC-E7F6-4296-B60B-780728B557C0}"
       components: ["LandingHero", "LandingFeatures", "LandingStats", "LandingSocialProof", "LandingFAQ", "LandingFinalCTA"]
       placeholder: "headless-main"
@@ -3014,7 +3014,7 @@ pageTemplates:
 
     pageDesign:
       name: "Landing Page"
-      path: "/sitecore/content/main/main-website/Presentation/Page Designs/Landing Page"
+      path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Landing Page"
       itemId: "{E38ABC20-C7EA-43C8-AAAF-22CA71342814}"
       partialDesignsLinked: pendingManual
       linkedToStandardValues: pendingManual
@@ -3051,7 +3051,7 @@ pageTemplates:
     templates:
       datasource:
         name: "Search Experience"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/Search Experience"
+        path: "/sitecore/templates/Project/core/Components/Search/Search Experience"
         itemId: "{51121015-6E69-4E58-AD50-48D426F75816}"
         baseTemplatesSet: true
 
@@ -3061,18 +3061,18 @@ pageTemplates:
 
       renderingParams:
         name: "SearchExperience"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchExperience"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchExperience"
         itemId: "{1CEDC37D-38EB-46AB-A4D4-FBFC708DEA96}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "Search Experiences"
-      path: "/sitecore/content/main/main-website/Data/Search Experiences"
+      path: "/sitecore/content/group/sodexo/Data/Search Experiences"
       itemId: "{1E320CFC-62AD-4378-97F7-6BFF5875BB3A}"
 
     rendering:
       name: "SearchExperience"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchExperience"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchExperience"
       itemId: "{01FAB68F-ADAE-4AD1-BFC6-1AE6125E71E7}"
       componentName: "SearchExperience"
       parametersTemplate: "{1CEDC37D-38EB-46AB-A4D4-FBFC708DEA96}"
@@ -3093,7 +3093,7 @@ pageTemplates:
     templates:
       datasource:
         name: "PreviewSearch"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/PreviewSearch"
+        path: "/sitecore/templates/Project/core/Components/Search/PreviewSearch"
         itemId: "{9E0A42E1-0D5C-4E7D-9CBD-65B95AE302B0}"
         baseTemplatesSet: true
 
@@ -3103,18 +3103,18 @@ pageTemplates:
 
       renderingParams:
         name: "PreviewSearch"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/PreviewSearch"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/PreviewSearch"
         itemId: "{5CB6E348-70EC-4408-AB41-ACBD8CA97B37}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "PreviewSearches"
-      path: "/sitecore/content/main/main-website/Data/PreviewSearches"
+      path: "/sitecore/content/group/sodexo/Data/PreviewSearches"
       itemId: "{047DA76C-BF7A-4B53-A5EA-3A356A45B6F1}"
 
     rendering:
       name: "PreviewSearch"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/PreviewSearch"
+      path: "/sitecore/layout/Renderings/Project/core/Search/PreviewSearch"
       itemId: "{2EC8DE4B-5A47-4217-8C53-E57BD1B80F03}"
       componentName: "PreviewSearch"
       parametersTemplate: "{5CB6E348-70EC-4408-AB41-ACBD8CA97B37}"
@@ -3133,7 +3133,7 @@ pageTemplates:
     templates:
       datasource:
         name: "SearchResults"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/SearchResults"
+        path: "/sitecore/templates/Project/core/Components/Search/SearchResults"
         itemId: "{5CF70CBE-F1C9-4E58-A424-A6614EBD7071}"
         baseTemplatesSet: true
 
@@ -3143,18 +3143,18 @@ pageTemplates:
 
       renderingParams:
         name: "SearchResults"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchResults"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchResults"
         itemId: "{5406C548-15C9-4377-89B4-E58BC1D62DDF}"
         baseTemplatesSet: true
 
     datasourceFolder:
       name: "SearchResults"
-      path: "/sitecore/content/main/main-website/Data/SearchResults"
+      path: "/sitecore/content/group/sodexo/Data/SearchResults"
       itemId: "{A03B9129-4D08-435E-B038-29802CE6A603}"
 
     rendering:
       name: "SearchResults"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchResults"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchResults"
       itemId: "{D33F0079-E54F-48C3-A33A-6A3A83146DA8}"
       componentName: "SearchResults"
       parametersTemplate: "{5406C548-15C9-4377-89B4-E58BC1D62DDF}"
@@ -3180,7 +3180,7 @@ pageTemplates:
     templates:
       datasource:
         name: "Search Experience V2"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/Search Experience V2"
+        path: "/sitecore/templates/Project/core/Components/Search/Search Experience V2"
         itemId: "{C48E0097-5DEC-4A99-9780-CC6C5F5ED0DB}"
         sectionName: "Search Configuration"
         fields:
@@ -3198,7 +3198,7 @@ pageTemplates:
 
       folder:
         name: "Search Experience V2 Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/Search Experience V2 Folder"
+        path: "/sitecore/templates/Project/core/Folders/Search Experience V2 Folder"
         itemId: "{A75BC153-964F-4F97-8A3D-AB3FA61496CB}"
         standardValues:
           itemId: "{B451D7E9-63F7-4FB4-9098-EB8DD2B56EBC}"
@@ -3207,7 +3207,7 @@ pageTemplates:
 
       renderingParams:
         name: "SearchExperienceV2"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchExperienceV2"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchExperienceV2"
         itemId: "{8D097502-7D90-4690-822E-A1C9D3432F91}"
         baseTemplatesSet: true
         fields:
@@ -3216,7 +3216,7 @@ pageTemplates:
 
     datasourceFolder:
       name: "Search Experiences V2"
-      path: "/sitecore/content/main/main-website/Data/Search Experiences V2"
+      path: "/sitecore/content/group/sodexo/Data/Search Experiences V2"
       itemId: "{D5C6A76F-1A01-4B05-8B62-337B1B684D45}"
       insertOptionsSet: true
       exampleItem:
@@ -3225,11 +3225,11 @@ pageTemplates:
 
     rendering:
       name: "SearchExperienceV2"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchExperienceV2"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchExperienceV2"
       itemId: "{505B6BB0-DEEA-46F9-9AB2-7020E386F4F0}"
       componentName: "SearchExperienceV2"
-      datasourceTemplate: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/Search Experience V2"
-      datasourceLocation: "/sitecore/content/main/main-website/Data/Search Experiences V2"
+      datasourceTemplate: "/sitecore/templates/Project/core/Components/Search/Search Experience V2"
+      datasourceLocation: "/sitecore/content/group/sodexo/Data/Search Experiences V2"
       parametersTemplate: "{8D097502-7D90-4690-822E-A1C9D3432F91}"
       addFieldEditorButton: true
       registeredInAvailableRenderings: true
@@ -3265,155 +3265,155 @@ lookups:
   - path: "/sitecore/content/group/shared/Data"
     itemId: "{31DDA067-62F0-4571-A969-F979C4F49DB3}"
     lastReadAt: "2026-12-07T23:50:00+01:00"
-  - path: "/sitecore/content/main/main-website/Data"
+  - path: "/sitecore/content/group/sodexo/Data"
     itemId: "{E6C852B5-B70D-412C-B5C6-E6502842F74E}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search"
+  - path: "/sitecore/templates/Project/core/Components/Search"
     itemId: "{44092340-AF76-44F3-A6C3-AA7347CE9D8B}"
     lastReadAt: "2026-05-20T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Search"
     itemId: "{F741895B-29B4-4DC4-BDB7-053860880C4C}"
     lastReadAt: "2026-05-20T12:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search"
+  - path: "/sitecore/layout/Renderings/Project/core/Search"
     itemId: "{E1647CE1-4C12-4F5D-86A6-60848D035B4B}"
     lastReadAt: "2026-05-20T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo"
+  - path: "/sitecore/templates/Project/core"
     itemId: "{9CAD33DE-63B0-46A0-9EF0-B5B0F1C81630}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components"
+  - path: "/sitecore/templates/Project/core/Components"
     itemId: "{EB0D4C3C-A85E-4F74-A989-9D3BABBDB3CA}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Folders"
+  - path: "/sitecore/templates/Project/core/Folders"
     itemId: "{55F36BEC-24C5-428E-BB45-B2385B03D492}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters"
     itemId: "{BEC41516-9F60-48E0-8E80-D515482B6BCC}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Headless Variants"
+  - path: "/sitecore/content/group/sodexo/Presentation/Headless Variants"
     itemId: "{7BC665DC-D7DA-418E-AEC6-124D6291E93F}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Available Renderings/Page Content"
+  - path: "/sitecore/content/group/sodexo/Presentation/Available Renderings/Page Content"
     itemId: "{2BF7E311-E3A5-4290-A043-AB97EA1DFB15}"
     lastReadAt: "2026-03-25T12:00:00Z"
     note: "Available Renderings — NEVER replace, always concatenate"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo"
+  - path: "/sitecore/layout/Renderings/Project/core"
     itemId: "{4A1F0B51-F3F3-43D2-B184-C7A9F549154D}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation"
+  - path: "/sitecore/templates/Project/core/Components/Navigation"
     itemId: "{137B3477-F05E-417E-8720-80C78F734A16}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Navigation"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Navigation"
     itemId: "{E585C82C-539D-4CE3-9549-5516B8E446E1}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Navigation"
+  - path: "/sitecore/layout/Renderings/Project/core/Navigation"
     itemId: "{084FE23E-1222-4990-95E5-CB9699EF8BF0}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Banners"
+  - path: "/sitecore/templates/Project/core/Components/Banners"
     itemId: "{BDA5E409-2215-4D36-8935-0D088468BF30}"
     lastReadAt: "2026-03-25T13:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Banners"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Banners"
     itemId: "{64C89015-C579-4F00-BA9D-479C8F88517B}"
     lastReadAt: "2026-03-25T13:30:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Banners"
+  - path: "/sitecore/layout/Renderings/Project/core/Banners"
     itemId: "{2616307D-811D-4C01-9F2A-7E1613B7B582}"
     lastReadAt: "2026-03-25T13:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Cards"
+  - path: "/sitecore/templates/Project/core/Components/Cards"
     itemId: "{2737F062-D331-43A0-9680-4B4FF0297BF5}"
     lastReadAt: "2026-03-25T15:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Cards"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Cards"
     itemId: "{920FEF90-2A9E-47FD-9BB0-DE3FF919976C}"
     lastReadAt: "2026-03-25T15:30:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Cards"
+  - path: "/sitecore/layout/Renderings/Project/core/Cards"
     itemId: "{A7D72959-F0B0-4557-AAD0-2A93D55D936D}"
     lastReadAt: "2026-03-25T15:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content"
+  - path: "/sitecore/templates/Project/core/Components/Content"
     itemId: "{5B2102A8-73B8-42A8-A150-67516452B20F}"
     lastReadAt: "2026-03-25T16:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Content"
     itemId: "{4FAF69C8-C273-47E0-A5FE-8DAD6E00F1B5}"
     lastReadAt: "2026-03-25T16:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content"
+  - path: "/sitecore/layout/Renderings/Project/core/Content"
     itemId: "{2A701448-0CEB-4B4F-9162-2B9D46434E3D}"
     lastReadAt: "2026-03-25T16:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Social Proof"
+  - path: "/sitecore/templates/Project/core/Components/Social Proof"
     itemId: "{BBE9CB99-05F3-41F7-874B-9C5F7F741E0F}"
     lastReadAt: "2026-03-25T17:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Social Proof"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Social Proof"
     itemId: "{89311674-1D2F-4561-A279-4695A061DD18}"
     lastReadAt: "2026-03-25T17:30:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Social Proof"
+  - path: "/sitecore/layout/Renderings/Project/core/Social Proof"
     itemId: "{9F6CB1FD-6EC5-4633-A6EF-A447DA39E9E3}"
     lastReadAt: "2026-03-25T17:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Media"
+  - path: "/sitecore/templates/Project/core/Components/Media"
     itemId: "{40BBF51C-CF04-4568-A62C-FE146C454E76}"
     lastReadAt: "2026-03-25T19:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Media"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Media"
     itemId: "{7D1061A3-70D2-4C07-BF3E-BE3D1683B489}"
     lastReadAt: "2026-03-25T19:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Media"
+  - path: "/sitecore/layout/Renderings/Project/core/Media"
     itemId: "{64E2BB4F-B6A7-4AA4-82A9-937CA81BBB19}"
     lastReadAt: "2026-03-25T19:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Components/Forms"
+  - path: "/sitecore/templates/Project/core/Components/Forms"
     itemId: "{294DE541-F302-4ACC-A490-FE3D203A1E23}"
     lastReadAt: "2026-03-25T20:30:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Forms"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Forms"
     itemId: "{7E8CEA1D-2EE5-4CCA-A51F-7DC33EE7A01A}"
     lastReadAt: "2026-03-25T20:30:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Forms"
+  - path: "/sitecore/layout/Renderings/Project/core/Forms"
     itemId: "{0A7AA74E-9652-4890-B218-EAC82F157663}"
     lastReadAt: "2026-03-25T20:30:00Z"
 
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Data"
+  - path: "/sitecore/templates/Project/core/Data"
     itemId: "{6a4bb397-d787-422d-896a-1f3f9941f0ec}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Data/Person"
+  - path: "/sitecore/templates/Project/core/Data/Person"
     itemId: "{513c2b76-7415-48b7-84a5-e663d3bb9129}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/main/main-website/Data/People"
+  - path: "/sitecore/content/group/sodexo/Data/People"
     itemId: "{b4a7e448-2620-458e-9108-e6123c433660}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/templates/Project/main/Page Types"
-    itemId: "{e7769708-59a5-4636-a9ea-c02245185e61}"
+  - path: "/sitecore/templates/Project/core/Page Types"
+    itemId: "{924DE169-4802-4D1F-8986-54647FC0BCC5}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/templates/Project/main/Page Types/Article Page"
+  - path: "/sitecore/templates/Project/core/Page Types/Article Page"
     itemId: "{74360ad2-d3df-4fce-834c-2f5420488677}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/main/main-website/Home/Articles"
+  - path: "/sitecore/content/group/sodexo/Home/Articles"
     itemId: "{d8b01498-2838-4388-a68f-86665d9c1c80}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/main/main-website/Home"
+  - path: "/sitecore/content/group/sodexo/Home"
     itemId: "{e2124310-f817-4644-8671-bff8e72b66d7}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Article"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Article"
     itemId: "{e29ea544-4c99-4a0e-af12-f2c7309db279}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Article"
+  - path: "/sitecore/layout/Renderings/Project/core/Article"
     itemId: "{222fab12-4e0e-49c6-85f8-363b1956528f}"
     lastReadAt: "2026-05-18T12:00:00Z"
 
   # Landing Page lookups (added 2026-06-09)
-  - path: "/sitecore/templates/Project/main/Page Types/Landing Page"
+  - path: "/sitecore/templates/Project/core/Page Types/Landing Page"
     itemId: "{50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing"
+  - path: "/sitecore/templates/Project/core/Rendering Parameters/Landing"
     itemId: "{3F3D0A73-3486-4AEA-9F4F-CDC12F6ADC4A}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing"
+  - path: "/sitecore/layout/Renderings/Project/core/Landing"
     itemId: "{142E3FB6-A1D0-4D7A-8AF3-F0E7DD155024}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/main/main-website/Home/lp"
+  - path: "/sitecore/content/group/sodexo/Home/lp"
     itemId: "{AF65681C-5C75-40D2-89A3-3779D5A47A27}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Partial Designs"
+  - path: "/sitecore/content/group/sodexo/Presentation/Partial Designs"
     itemId: "{B9355266-E4F8-4352-8F64-2700D071D46A}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Page Designs"
+  - path: "/sitecore/content/group/sodexo/Presentation/Page Designs"
     itemId: "{0E863278-EA75-48C0-82C0-762B566CC40E}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Partial Designs/Landing Page Layout"
+  - path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout"
     itemId: "{BEF9B1FC-E7F6-4296-B60B-780728B557C0}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/main/main-website/Presentation/Page Designs/Landing Page"
+  - path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Landing Page"
     itemId: "{E38ABC20-C7EA-43C8-AAAF-22CA71342814}"
     lastReadAt: "2026-06-09T00:00:00Z"
 
@@ -3434,7 +3434,7 @@ lookups:
     templates:
       datasource:
         name: "Quote"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/Quote"
+        path: "/sitecore/templates/Project/core/Components/Content/Quote"
         itemId: "{6038CD05-3166-4A7C-B0FA-505DEB204BD9}"
         sectionName: "Data"
         fields:
@@ -3449,7 +3449,7 @@ lookups:
 
       folder:
         name: "Quote Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/Quote Folder"
+        path: "/sitecore/templates/Project/core/Folders/Quote Folder"
         itemId: "{EB508C02-2CC4-47F0-A0FC-156488B7D580}"
         standardValues:
           itemId: "{1ED2DC61-E6D3-4A81-82B2-C94AC5DC5F91}"
@@ -3458,7 +3458,7 @@ lookups:
 
       renderingParams:
         name: "Quote"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Content/Quote"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Content/Quote"
         itemId: "{D1B911B5-CF67-4162-BB12-A7E9F26017CE}"
         baseTemplatesSet: true
 
@@ -3473,10 +3473,10 @@ lookups:
 
     rendering:
       name: "Quote"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/Quote"
+      path: "/sitecore/layout/Renderings/Project/core/Content/Quote"
       itemId: "{F44F91B0-859A-4FC5-88D8-1920DEEBB5E5}"
       componentName: "Quote"
-      datasourceTemplatePath: "/sitecore/templates/Project/fmc-custom-demo/Components/Content/Quote"
+      datasourceTemplatePath: "/sitecore/templates/Project/core/Components/Content/Quote"
       datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='Quote Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='Quote Folder']"
       parametersTemplateId: "{D1B911B5-CF67-4162-BB12-A7E9F26017CE}"
       componentQuery: ""
@@ -3535,7 +3535,7 @@ lookups:
     templates:
       datasource:
         name: "GroupSiteNavigatorBanner"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Navigation/GroupSiteNavigatorBanner"
+        path: "/sitecore/templates/Project/core/Components/Navigation/GroupSiteNavigatorBanner"
         itemId: "{6FD5AD38-3827-41E4-94DC-27C333A29187}"
         fields:
           - { name: "Message", type: "Single-Line Text", itemId: "{63584E80-72C2-45CD-8986-A2E76AFB27AD}" }
@@ -3579,7 +3579,7 @@ lookups:
       is not a content item); BlogListing now renders nothing on the Articles
       listing so it does not duplicate the new sections.
     rendering:
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Content/BlogListing"
+      path: "/sitecore/layout/Renderings/Project/core/Content/BlogListing"
       itemId: "73db9924-ccb3-4a02-a28d-6c36fd4c4e7c"
     headlessVariants:
       groupId: "cbccc9e6-916b-4b77-8cf1-c04d8932ac09"
@@ -3829,7 +3829,7 @@ lookups:
       blue filled CTAs, yellow closing band, Pazuelo case study on the
       blue story band. Story text uses accentFg (white on KW).
       2026-09-30: Added site-collection Brand Page data template under
-      /sitecore/templates/Project/main/Page Types (61aa2fd9) so Pages can
+      /sitecore/templates/Project/core/Page Types (61aa2fd9) so Pages can
       attach a data template to the Brand Page Design. Mapped to design
       864858ae.
       2026-09-30: Recreated the three live brand pages on the site-collection
@@ -3837,21 +3837,21 @@ lookups:
       and copied field values. New item IDs (Sitecore has no change-template
       MCP). Listing cards still resolve by URL.
     template:
-      name: "Brand Page"
+      name: "Brand Page Base"
       itemId: "58beac02-7773-41a7-b06b-fe49b1a3f72b"
-      path: "/sitecore/templates/Project/fmc-custom-demo/Page Types/Brand Page"
+      path: "/sitecore/templates/Project/core/Page Types/Brand Page Base"
       standardValuesId: "d3ab9c3e-fe69-43f9-9170-c179eee4199d"
     siteDataTemplate:
       name: "Brand Page"
       itemId: "61aa2fd9-3a69-4f7a-963d-bcfb98829edf"
-      path: "/sitecore/templates/Project/main/Page Types/Brand Page"
+      path: "/sitecore/templates/Project/core/Page Types/Brand Page"
       standardValuesId: "bc1b525f-25e6-4da2-84c0-7bf05825f96b"
       inheritsFrom: "58beac02-7773-41a7-b06b-fe49b1a3f72b"
       note: "Site-collection data template so Pages can assign it to the Brand Page Design. The three live brand pages now use this template."
     renderingParams:
       name: "BrandPage"
       itemId: "b9baf4ba-9190-492f-87f4-9ba912ba0e2b"
-      path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Brand/BrandPage"
+      path: "/sitecore/templates/Project/core/Rendering Parameters/Brand/BrandPage"
     brandStyles:
       folderId: "16772a50-30a0-47f6-b51e-775d3549326e"
       options:
@@ -3899,7 +3899,7 @@ components-searchv3:
     templates:
       datasource:
         name: "SearchResults"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/SearchResults"
+        path: "/sitecore/templates/Project/core/Components/Search/SearchResults"
         itemId: "{5CF70CBE-F1C9-4E58-A424-A6614EBD7071}"
         preExisting: true
         baseTemplatesSet: true
@@ -3919,7 +3919,7 @@ components-searchv3:
 
       renderingParams:
         name: "SearchResults"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchResults"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchResults"
         itemId: "{5406C548-15C9-4377-89B4-E58BC1D62DDF}"
         preExisting: true
         note: "Field inventory not audited — verify columns/pageSize params exist before relying on them."
@@ -3931,7 +3931,7 @@ components-searchv3:
 
     datasourceFolder:
       name: "SearchResults"
-      path: "/sitecore/content/main/main-website/Data/SearchResults"
+      path: "/sitecore/content/group/sodexo/Data/SearchResults"
       itemId: "{A03B9129-4D08-435E-B038-29802CE6A603}"
       preExisting: true
       items:
@@ -3947,7 +3947,7 @@ components-searchv3:
 
     rendering:
       name: "SearchResults"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchResults"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchResults"
       itemId: "{D33F0079-E54F-48C3-A33A-6A3A83146DA8}"
       preExisting: true
       componentName: "SearchResults"
@@ -3996,7 +3996,7 @@ components-searchv3:
     templates:
       datasource:
         name: "SearchCollection"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/SearchCollection"
+        path: "/sitecore/templates/Project/core/Components/Search/SearchCollection"
         itemId: "{449FE2DC-8D9A-439E-8BB1-6EBB01D43083}"
         baseTemplatesSet: true  # verified via read-back
         sectionName: "Data"
@@ -4017,20 +4017,20 @@ components-searchv3:
           defaults: { SortOrder: "desc", MaxItems: "3" }
       folder:
         name: "SearchCollection Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/SearchCollection Folder"
+        path: "/sitecore/templates/Project/core/Folders/SearchCollection Folder"
         itemId: "{2BC2C0A6-62DE-4125-B058-C7AA6899134A}"
         standardValues:
           itemId: "{34792034-B76E-4181-9CE7-306BD1C88FEE}"
           masters: ["SearchCollection"]
       renderingParams:
         name: "SearchCollection"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchCollection"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchCollection"
         itemId: "{7429FA8F-12D7-4B63-83ED-01379E197397}"
         baseTemplatesSet: true  # set at creation, 4 GUIDs
 
     datasourceFolder:
       name: "SearchCollections"
-      path: "/sitecore/content/main/main-website/Data/SearchCollections"
+      path: "/sitecore/content/group/sodexo/Data/SearchCollections"
       itemId: "{7A7EE0AB-BD25-4CC1-A827-AD88F8C4E75B}"
       insertOptionsVerified: true  # list_avail_insertopts returns SearchCollection
       items:
@@ -4042,7 +4042,7 @@ components-searchv3:
 
     rendering:
       name: "SearchCollection"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchCollection"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchCollection"
       itemId: "{158772E0-46FD-4626-9144-527C24854F97}"
       componentName: "SearchCollection"
       parametersTemplate: "{7429FA8F-12D7-4B63-83ED-01379E197397}"
@@ -4092,7 +4092,7 @@ components-searchv3:
       tests: "src/__tests__/components/search-typeahead/SearchTypeahead.test.tsx (11 passing, SDK-mock seam)"
 
     headlessVariants:
-      container: { path: "/sitecore/content/main/main-website/Presentation/Headless Variants/SearchTypeahead", itemId: "{5F220220-DC16-49D1-8D9E-6C5BAEB51F78}" }
+      container: { path: "/sitecore/content/group/sodexo/Presentation/Headless Variants/SearchTypeahead", itemId: "{5F220220-DC16-49D1-8D9E-6C5BAEB51F78}" }
       definitions:
         - { name: "Default", itemId: "{9E3E0253-FFF5-42B4-8425-9F8DF87689E4}" }
         - { name: "Header", itemId: "{7A5E68E3-BEDE-4E83-B453-4A2298BBA3BD}" }
@@ -4125,7 +4125,7 @@ components-searchv3:
     templates:
       datasource:
         name: "SearchTypeahead"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Components/Search/SearchTypeahead"
+        path: "/sitecore/templates/Project/core/Components/Search/SearchTypeahead"
         itemId: "{4FC72579-05B8-4334-8A6E-3307C335A7F7}"
         baseTemplatesSet: true  # verified via read-back
         sectionName: "Data"
@@ -4141,20 +4141,20 @@ components-searchv3:
           defaults: { MaxSuggestions: "5" }
       folder:
         name: "SearchTypeahead Folder"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Folders/SearchTypeahead Folder"
+        path: "/sitecore/templates/Project/core/Folders/SearchTypeahead Folder"
         itemId: "{347CD435-A09A-4636-B17E-F00FB5D7907F}"
         standardValues:
           itemId: "{CBE433B7-4499-4491-B938-7FEAB5D588F8}"
           masters: ["SearchTypeahead"]
       renderingParams:
         name: "SearchTypeahead"
-        path: "/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Search/SearchTypeahead"
+        path: "/sitecore/templates/Project/core/Rendering Parameters/Search/SearchTypeahead"
         itemId: "{28ADEFCC-7F97-4488-AC5C-762FC3EF177D}"
         baseTemplatesSet: true  # set at creation, 4 GUIDs
 
     datasourceFolder:
       name: "SearchTypeaheads"
-      path: "/sitecore/content/main/main-website/Data/SearchTypeaheads"
+      path: "/sitecore/content/group/sodexo/Data/SearchTypeaheads"
       itemId: "{C9A981B0-4852-4036-BEFA-656E95D6ED7D}"
       insertOptionsVerified: true  # list_avail_insertopts returns SearchTypeahead
       items:
@@ -4166,7 +4166,7 @@ components-searchv3:
 
     rendering:
       name: "SearchTypeahead"
-      path: "/sitecore/layout/Renderings/Project/fmc-custom-demo/Search/SearchTypeahead"
+      path: "/sitecore/layout/Renderings/Project/core/Search/SearchTypeahead"
       itemId: "{59FFD4F9-1D2B-4C56-94D8-C15235AC3E0F}"
       componentName: "SearchTypeahead"
       parametersTemplate: "{28ADEFCC-7F97-4488-AC5C-762FC3EF177D}"
@@ -4210,7 +4210,7 @@ demoContent:
   - name: "Articles corpus 2026-08-18 (10 items, unpublished)"
     kind: "pages"
     template: "Article Page Template"
-    parentPath: "/sitecore/content/main/main-website/Home/Articles/"
+    parentPath: "/sitecore/content/group/sodexo/Home/Articles/"
     items:
       - { name: "Feature Flags Beyond On And Off", itemId: "{6C2F724D-85B8-4FC0-8F75-F1853C5AF539}", date: "2026-01-13", author: "Marcus Webb" }
       - { name: "Planning And Designing For Personalization", itemId: "{8BD20E7D-ED8D-4EC6-BD7E-0CBAE3F7F844}", date: "2026-02-05", author: "Jane Smith" }
@@ -4246,7 +4246,7 @@ demoContent:
   # path — update the field if a page is renamed/moved.
   - name: "ArticleUrl field on Article Page Template"
     kind: "templateField"
-    path: "/sitecore/templates/Project/main/Page Types/Article Page/Article Data/ArticleUrl"
+    path: "/sitecore/templates/Project/core/Page Types/Article Page/Article Data/ArticleUrl"
     itemId: "{7168B48A-BBBD-4F00-A3DB-2BAB0441128F}"
     type: "Single-Line Text"
     createdAt: "2026-08-18"
@@ -4271,7 +4271,7 @@ demoContent:
   - name: "Canary Releases Explained"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/main/main-website/Home/Articles/Canary Releases Explained"
+    path: "/sitecore/content/group/sodexo/Home/Articles/Canary Releases Explained"
     itemId: "{2652AE38-3F8E-484A-B45C-DBBA192DEC9F}"
     probeKeyword: "canary"
     author: "Marcus Webb"
@@ -4284,7 +4284,7 @@ demoContent:
   - name: "Zero Downtime Database Migrations"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/main/main-website/Home/Articles/Zero Downtime Database Migrations"
+    path: "/sitecore/content/group/sodexo/Home/Articles/Zero Downtime Database Migrations"
     itemId: "{4377E7CA-9CC2-47BE-8996-1A40F717D613}"
     probeKeyword: "migrations"
     author: "Jane Smith"
@@ -4295,7 +4295,7 @@ demoContent:
   - name: "Observability Beyond Dashboards"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/main/main-website/Home/Articles/Observability Beyond Dashboards"
+    path: "/sitecore/content/group/sodexo/Home/Articles/Observability Beyond Dashboards"
     itemId: "{35035763-61D1-4ADA-A25E-A8FBDB1E659B}"
     probeKeyword: "observability"
     author: "Marcus Webb"
@@ -4306,7 +4306,7 @@ demoContent:
   - name: "SearchExperience dictionary entries"
     kind: "dictionary"
     template: "Dictionary entry ({6D1CD897-1936-4A3A-A511-289A94C2A7B1})"
-    path: "/sitecore/content/main/main-website/Dictionary/"
+    path: "/sitecore/content/group/sodexo/Dictionary/"
     createdAt: "2026-08-06"
     notes:
       - "11 entries for all DICTIONARY_KEYS in src/lib/search/search-components/constants.ts. Fixes MISSING_MESSAGE next-intl errors on pages hosting SearchExperienceV2 — the component's t() || fallback pattern is dead code with next-intl (missing key throws, does not return falsy). Component-side fix on improvement backlog."
@@ -4327,7 +4327,7 @@ demoContent:
   - name: "Articles Search (SearchExperienceV2 datasource)"
     kind: "dataItem"
     template: "Search Experience V2"
-    path: "/sitecore/content/main/main-website/Data/Search Experiences V2/Articles Search"
+    path: "/sitecore/content/group/sodexo/Data/Search Experiences V2/Articles Search"
     itemId: "{638071B9-9241-4096-911B-F5208C30791E}"
     createdAt: "2026-08-06"
     fields:
@@ -4343,7 +4343,7 @@ demoContent:
   - name: "Marcus Webb"
     kind: "dataItem"
     template: "Person"
-    path: "/sitecore/content/main/main-website/Data/People/Marcus Webb"
+    path: "/sitecore/content/group/sodexo/Data/People/Marcus Webb"
     itemId: "{EB2E25A6-F68D-4E9F-845F-C7A9B1625A55}"
     createdAt: "2026-08-05"
     notes:

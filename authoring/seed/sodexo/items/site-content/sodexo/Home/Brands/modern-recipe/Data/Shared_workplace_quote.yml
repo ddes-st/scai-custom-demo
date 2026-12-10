@@ -1,0 +1,26 @@
+﻿---
+ID: "80ebefc6-6d5c-4f97-95e7-b5375bb0d3d4"
+Parent: "31b7751f-11d4-4f0c-b58d-f008022fc69d"
+Template: "6038cd05-3166-4a7c-b0fa-505deb204bd9"
+Path: "/sitecore/content/group/sodexo/Home/Brands/modern-recipe/Data/Shared_workplace_quote"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T225040Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "2d5cf330-bab3-4ba3-8836-503e9d892755"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T225040Z
+    - ID: "ed3afb02-a5f5-47c3-aee5-950f207527be"
+      Hint: QuoteTitle
+      Value: Shared_workplace_quote

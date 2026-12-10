@@ -1,0 +1,41 @@
+﻿---
+ID: "3f1eb1f1-3955-4ef2-bddf-05d543224bf0"
+Parent: "b85e4634-bacb-4c1a-977e-07e9b9625781"
+Template: "d74f19b9-2239-4f05-8b2f-727393777ed8"
+Path: /sitecore/content/group/shared/Data/Group/RichTextBlocks/Cookie policy
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "1e23eeda-e14c-429f-8ca5-4f1d3de10949"
+      Hint: Body
+      Value: |
+        <p>This notice covers the Sodexo.com and Modern Recipe sites in this collection. It is written once in the shared library and shown on both sites. Where a local law asks for more detail, that local notice applies.</p><h2>1. What a cookie is</h2><p>A cookie is a small file stored on your device when you open one of these sites. Similar tools, such as pixels, can remember a choice, keep a session open, and show which pages are useful.</p><h2>2. The cookies we use</h2><p>Cookies on these sites fall into a few groups.</p><ul><li><strong>Session cookies.</strong> These connect your actions during one visit and are removed when you close the browser.</li><li><strong>Persistent cookies.</strong> These stay on your device until they expire or you clear them.</li><li><strong>First-party cookies.</strong> These are set by the site you are visiting.</li><li><strong>Third-party cookies.</strong> These are set by a separate provider, such as a measurement or campaign partner.</li></ul><h3>A) Necessary cookies</h3><p>Necessary cookies keep the site working: your cookie choice, a signed-in session, and the page you asked for. The sites do not wait for a separate choice before setting these.</p><h3>B) Functional cookies</h3><p>Functional cookies remember preferences such as language. If you refuse them, those preferences are not saved.</p><h3>C) Measurement cookies</h3><p>Measurement cookies tell us which pages are read and where a visit started, so the sites can be improved. The reports are aggregated.</p><h3>D) Campaign cookies</h3><p>Campaign cookies help show a more relevant follow-up on other sites. If you refuse them, you can still see general messages.</p><h2>3. Transfers outside your country</h2><p>Some of these tools are operated by partners in other countries. When that happens, the transfer follows the safeguards required by the law that applies to the site you are using.</p><h2>4. How long they stay</h2><p>A session cookie is removed when you close the browser. Other cookies stay for up to 13 months, or until you clear them.</p><h2 id="cookie-settings">5. How to choose</h2><p>On your first visit, a banner asks you to accept or refuse the optional cookies. You can change that choice in two ways:</p><ul><li>Use the cookie settings on the banner, or return to this section later.</li><li>Set your browser to accept or refuse cookies. The major browsers explain this in their own help pages.</li></ul><p>Necessary cookies stay in place so the choice itself can be remembered. Refusing the optional cookies limits some features, such as a remembered sign-in.</p><h2>6. Changes to this notice</h2><p>We update this notice when the sites or the law change. The date below is the date of this demonstration version.</p><h2>7. Contact</h2><p>Questions about this demonstration notice can be sent through the contact page on either site.</p><p>Last version: 8 December 2026</p><p><em>Demonstration copy for the Group collection. This is not a legal notice of Sodexo S.A.</em></p>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T230522Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8a1bde30-c1a6-4eb1-b30a-c9202cd3980a"
+      Hint: Title
+      Value: Cookie Policy
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "a6573442-e719-452b-84a6-8ca759043cd9"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T233259Z

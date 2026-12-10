@@ -32,7 +32,7 @@ Use this skill when:
 ## Prerequisites
 - Project config must exist (`docs/ai/config/project.yaml`)
 - Manifest must exist (`docs/ai/manifests/sitecore-manifest.yaml`)
-- Page Types parent folder exists at `/sitecore/templates/Project/main/Page Types/` (created by Article skill; reuse)
+- Page Types parent folder exists at `projectTemplatesRoot/Page Types` (`/sitecore/templates/Project/core/Page Types`). Reuse it.
 
 ---
 
@@ -45,7 +45,7 @@ This skill orchestrates multiple sub-skills in sequence. Each phase depends on t
 Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
 
 1. **Landing Page template** — inherits from base page template
-   - Path: `/sitecore/templates/Project/main/Page Types/Landing Page`
+   - Path: `projectTemplatesRoot/Page Types/Landing Page` (`/sitecore/templates/Project/core/Page Types/Landing Page`)
    - Base template: same Page template Article inherits from (resolve via MCP from Home or from existing manifest entry)
    - **6 template sections** in render order: Hero Data, Features Data, Stats Data, Social Proof Data, FAQ Data, Final CTA Data
    - **40 fields total** — see `page-template-registry.yaml` → `landing.templateSections` for the canonical list with types, validation regexes, and help text
@@ -53,7 +53,7 @@ Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
    - Every SLT field with `validation` gets its validation regex set
    - `__Standard Values` created and populated with the v1 defaults from the registry's `standardValuesDefaults` block
 
-2. **Content tree** — `lp` parent page at `/sitecore/content/main/main-website/Home/lp` with insert options for Landing Page template only
+2. **Content tree** — `lp` parent page at `/sitecore/content/group/sodexo/Home/lp` with insert options for Landing Page template only
 
 3. **Layout.tsx** — extend `RouteFields` with all 40 new fields (optional). Field type mapping:
    - Single-Line Text → `Field<string>`
@@ -66,8 +66,8 @@ Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
 Follow `docs/ai/skills/sitecore-create-context-component.md` for each component. All 6 share the same recipe — only the consumed route fields and component-specific JSX differ.
 
 For each component:
-1. Create Rendering Parameters template at `/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/<ComponentName>` with the 4 standard base templates
-2. Create JSON Rendering at `/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/<ComponentName>` with:
+1. Create Rendering Parameters template at `renderingParamsRoot/Landing/<ComponentName>` (`/sitecore/templates/Project/core/Rendering Parameters/Landing/<ComponentName>`) with the 4 standard base templates
+2. Create JSON Rendering at `renderingsRoot/Landing/<ComponentName>` (`/sitecore/layout/Renderings/Project/core/Landing/<ComponentName>`) with:
    - `Component Name [shared]` = PascalCase matching TSX filename
    - `Parameters Template [shared]` = Item ID (GUID) of the RP template (never a path)
    - Empty `Datasource Template`, `Datasource Location`, `ComponentQuery`
@@ -94,7 +94,7 @@ Lean v1 scope — only the Hero gets multiple variants. All other components shi
 Follow `docs/ai/skills/sitecore-add-variants.md` for each component:
 
 #### LandingHero variants
-Create Headless Variants container at `/sitecore/content/main/main-website/Presentation/Headless Variants/LandingHero` and 3 Variant Definition items:
+Create Headless Variants container at `/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingHero` and 3 Variant Definition items:
 - `Default` — centered eyebrow + headline + subhead + dual CTAs above hero image/video
 - `SplitImage` — two-column: text left, hero image/video right (preferred for known-account ABM)
 - `Minimal` — text-only, no media (preferred for retargeting visitors)
@@ -108,7 +108,7 @@ Each variant = a named export in the TSX file matching the Variant Definition it
 
 Create a Partial Design for the landing page layout:
 
-1. Navigate to `/sitecore/content/main/main-website/Presentation/Partial Designs/`
+1. Navigate to `/sitecore/content/group/sodexo/Presentation/Partial Designs/`
 2. Create new Partial Design item named "Landing Page Layout"
 3. Add components to `headless-main` placeholder **in this order**:
    1. LandingHero
@@ -196,14 +196,14 @@ Follow the existing naming pattern in the file.
 
 | Item | Path |
 |---|---|
-| Page template | `/sitecore/templates/Project/main/Page Types/Landing Page` |
-| RP templates | `/sitecore/templates/Project/fmc-custom-demo/Rendering Parameters/Landing/<Component>` |
-| Renderings | `/sitecore/layout/Renderings/Project/fmc-custom-demo/Landing/<Component>` |
-| Headless Variants | `/sitecore/content/main/main-website/Presentation/Headless Variants/<Component>` |
-| Partial Design | `/sitecore/content/main/main-website/Presentation/Partial Designs/Landing Page Layout` |
-| Content tree parent | `/sitecore/content/main/main-website/Home/lp` |
+| Page template | `projectTemplatesRoot/Page Types/Landing Page` (`/sitecore/templates/Project/core/Page Types/Landing Page`) |
+| RP templates | `renderingParamsRoot/Landing/<Component>` (`/sitecore/templates/Project/core/Rendering Parameters/Landing/<Component>`) |
+| Renderings | `renderingsRoot/Landing/<Component>` (`/sitecore/layout/Renderings/Project/core/Landing/<Component>`) |
+| Headless Variants | `/sitecore/content/group/sodexo/Presentation/Headless Variants/<Component>` |
+| Partial Design | `/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout` |
+| Content tree parent | `/sitecore/content/group/sodexo/Home/lp` |
 
-Note: Page templates live under `Project/main/Page Types/` (Article convention), but RP templates and renderings live under `Project/fmc-custom-demo/`. This is the established split — don't try to unify.
+Page templates, rendering parameters, and renderings all live under the `core` roots in `project.yaml`. `renderingParamsRoot` is `projectTemplatesRoot/Rendering Parameters`.
 
 ---
 
