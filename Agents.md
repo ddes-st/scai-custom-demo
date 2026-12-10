@@ -5,7 +5,7 @@
 This repository contains **XM Cloud Front End Application Starter Kits** - a collection of production-ready Next.js starter applications for Sitecore XM Cloud development. Each starter demonstrates modern headless CMS patterns with Sitecore Content SDK integration.
 
 **Repository Structure:**
-- `/examples/` - Contains starter front-end applications (Next.js and SPA)
+- `/examples/` - Rendering hosts: `basic-nextjs` and `portal`
 - `/authoring/` - Sitecore content items, templates, and deployment configurations
 - `/local-containers/` - Docker setup for local development environments
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
@@ -22,7 +22,7 @@ Each Next.js starter under `examples/*` uses this layout under `src/`. All of th
 | **`src/components/`** | **React components.** Feature folders (e.g. `hero/`, `article-header/`), `ui/` for Shadcn, `content-sdk/`, BYOC. |
 | **`src/lib/`** | **APIs and helpers.** `sitecore-client.ts` (Content SDK client), `component-props/`, `utils.ts`, constants. |
 | **Styles** | **Global and feature styles.** Location varies by starter: `src/app/globals.css` and/or `src/assets/` (e.g. `main.scss`, `styles/globals.css`, `base/`, `components/`). No single `src/styles/` folder. |
-| **`src/utils/`** | Shared utilities (e.g. `NoDataFallback.tsx`). Present in kit starters. |
+| **`src/utils/`** | Shared utilities, when a host keeps helpers there. |
 | **`src/i18n/`** | Internationalization (routing, request). Present in App Router starters. |
 | **`src/proxy.ts`** | Next.js proxy (locale, multisite, redirects, personalization). |
 
@@ -56,50 +56,14 @@ Details: **[CONTRIBUTING.md – What we do not accept](CONTRIBUTING.md#what-we-d
 
 | Starter | Purpose | Use Case | Key Features |
 |---------|---------|----------|--------------|
-| **basic-nextjs** | Foundation | Learning XM Cloud basics | Minimal setup, App Router, basic components |
-| **kit-nextjs-article-starter** | Editorial | Lifestyle/magazine sites | Article layouts, rich content, Solterra & Co. brand |
-| **kit-nextjs-location-finder** | Location-based | Car dealers, retail chains | Google Maps integration, location search, Alaris brand |
-| **kit-nextjs-product-listing** | E-commerce | Product catalogs | Product grids, filters, SYNC audio brand |
-| **kit-nextjs-skate-park** | Demo/Examples | Component showcase | Component variants, testing patterns |
-| **basic-spa** | SPA Alternative | Angular applications | Angular + Node proxy, SSR support |
+| **basic-nextjs** | Demo builder | `group` / `sodexo` and client demos | App Router, component library, content seed |
+| **portal** | Portal | `marketing` / `brand-hub` | App Router, Portal setup, Content Hub |
 
-### When to Use Which Starter
+### Which host to change
 
-**Choose `basic-nextjs` if:**
-- You're new to XM Cloud and Sitecore Content SDK
-- You need a minimal starting point
-- You want to understand core integration patterns
-- You're building a simple site with basic components
+**Change `examples/basic-nextjs` for** the demo builder, Sodexo, and client demo components.
 
-**Choose `kit-nextjs-article-starter` if:**
-- Building editorial/magazine/lifestyle websites
-- Need rich content layouts and article structures
-- Want examples of complex content hierarchies
-- Building content-heavy sites (blogs, news, magazines)
-
-**Choose `kit-nextjs-location-finder` if:**
-- Building location-based applications
-- Need Google Maps integration
-- Require location search functionality
-- Building dealer/retail/store locator sites
-
-**Choose `kit-nextjs-product-listing` if:**
-- Building product catalog sites
-- Need product filtering and search
-- Require e-commerce patterns
-- Building audio/tech product sites
-
-**Choose `kit-nextjs-skate-park` if:**
-- Learning component patterns and variants
-- Need examples of component architecture
-- Testing XM Cloud integration patterns
-- Building component libraries
-
-**Choose `basic-spa` if:**
-- Prefer Angular over React
-- Need SPA architecture with SSR
-- Building Angular-based applications
-- Require Node proxy for XM Cloud integration
+**Change `examples/portal` for** the portal, brand hub, and Portal setup.
 
 ## Development Workflow
 
@@ -124,7 +88,7 @@ Details: **[CONTRIBUTING.md – What we do not accept](CONTRIBUTING.md#what-we-d
 
 ### Commands (starter scripts)
 
-Run these from **inside a starter directory** (e.g. `examples/kit-nextjs-skate-park`), not the repo root.
+Run these from **inside a rendering host** (`examples/basic-nextjs` or `examples/portal`), not the repo root.
 
 | Command | Description |
 |---------|-------------|
@@ -245,7 +209,7 @@ if (!fields?.data?.datasource) {
 ## Technology Stack
 
 ### Core Technologies
-- **Next.js 14+** - App Router (default); `basic-nextjs-pages-router` uses Pages Router
+- **Next.js** - App Router on both rendering hosts
 - **TypeScript** - Strict mode enabled
 - **Sitecore XM Cloud** - Headless CMS platform
 - **Sitecore Content SDK** - `@sitecore-content-sdk/nextjs`
@@ -452,13 +416,9 @@ This repository uses **DMZ git workflow**:
 
 ## Quick Decision Tree
 
-**Which starter should I modify?**
-- Learning basics → `basic-nextjs`
-- Editorial content → `kit-nextjs-article-starter`
-- Location features → `kit-nextjs-location-finder`
-- Product catalogs → `kit-nextjs-product-listing`
-- Component examples → `kit-nextjs-skate-park`
-- Angular SPA → `basic-spa`
+**Which host should I modify?**
+- Demo builder, Sodexo, client demos → `examples/basic-nextjs`
+- Portal and brand hub → `examples/portal`
 
 **Where should I add a new component?**
 - `src/components/[component-name]/ComponentName.tsx`
@@ -479,7 +439,7 @@ This repository uses **DMZ git workflow**:
 
 ### 1. Add a utility in a starter
 
-**Example:** Add a constant or helper in a starter (e.g. `examples/kit-nextjs-skate-park/src/lib/constants.ts` or `src/utils/date-utils.ts`):
+**Example:** Add a constant or helper in a host (e.g. `examples/basic-nextjs/src/lib/constants.ts`):
 
 - Export from the module (or from `src/lib/index.ts` / barrel if the starter has one) if it is shared
 - Add or update tests (e.g. `*.test.ts` or `*.test.tsx` in the same area or under `__tests__/`) if the starter has a test script
@@ -487,15 +447,15 @@ This repository uses **DMZ git workflow**:
 
 ### 2. Fix a failing test
 
-- From the starter directory (e.g. `examples/kit-nextjs-skate-park`): `npm run test`
-- Or run a single package: `cd examples/kit-nextjs-skate-park && npm run test`
+- From the host directory (e.g. `examples/basic-nextjs`): `npm run test`
+- Or run a single package: `cd examples/basic-nextjs && npm run test`
 - Locate the failing `*.test.ts` or `*.test.tsx` file from the output
 - Preserve intended behavior; fix assertions or implementation so the test passes
 - Re-run `npm run test` (and `npm run build` if you changed implementation) before completing
 
 ### 3. Add or change a component
 
-- Edit under the starter’s `src/components/` (e.g. `examples/kit-nextjs-skate-park/src/components/my-block/MyBlock.tsx`)
+- Edit under the host’s `src/components/` (e.g. `examples/basic-nextjs/src/components/uiim/banners/HeroBanner.tsx`)
 - Follow Locality of Behavior: main component file with variants and props; use `NoDataFallback`, validate `fields?.data?.datasource`, use Sitecore field components (`Text`, `RichText`, `Image`)
 - Use `.env.remote.example` (or `.env.example`) when documenting env vars in the starter; never edit or commit `.env.local`
 - Verify: run `npm install && npm run build` (or `npm run dev`) in that starter; the component map (`.sitecore/component-map.ts`) is generated automatically, do not edit it by hand

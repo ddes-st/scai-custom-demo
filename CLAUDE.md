@@ -17,21 +17,18 @@
 
 ## Repository Overview
 
-This is the **XM Cloud Front End Application Starter Kits** repository containing multiple Next.js starter applications and SPA examples for Sitecore XM Cloud development.
+This repository contains two Next.js rendering hosts for Sitecore XM Cloud: the demo builder and the portal.
 
 **Repository Structure:**
-- `/examples/` - Contains starter front-end applications (Next.js and SPA)
-- `/authoring/` - Sitecore content items, templates, and deployment configurations  
+- `/examples/basic-nextjs` - Demo builder rendering host
+- `/examples/portal` - Portal rendering host
+- `/authoring/` - Sitecore content items, templates, and deployment configurations
 - `/local-containers/` - Docker setup for local development environments
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
 
-**Available Examples:**
-- `basic-nextjs` - Simple Next.js starter with basic XM Cloud integration
-- `kit-nextjs-article-starter` - **Solterra & Co.** - Editorial-style template for lifestyle brands
-- `kit-nextjs-location-finder` - **Alaris** - Car brand template with location finder functionality
-- `kit-nextjs-product-listing` - **SYNC** - Product-focused template for audio gear companies
-- `kit-nextjs-skate-park` - Simple demo site showcasing component examples
-- `basic-spa` - SPA starter kit with Angular and Node proxy
+**Rendering hosts:**
+- `basic-nextjs` - Demo builder. Serves the `group` / `sodexo` site.
+- `portal` - Portal. Serves `marketing` / `brand-hub` after Portal setup.
 
 Each starter demonstrates:
 - Tailwind-based styling with Shadcn/ui components
@@ -42,7 +39,7 @@ Each starter demonstrates:
 ## Technology Stack
 
 **Core Technologies:**
-- **Next.js 14+** - React framework with App Router (all starters except `basic-nextjs-pages-router`)
+- **Next.js** - React framework with App Router on both rendering hosts
 - **TypeScript** - Strict type safety throughout all components
 - **Sitecore XM Cloud** - Headless content management and delivery
 - **Sitecore Content SDK** - Modern SDK for XM Cloud integration
@@ -115,8 +112,8 @@ Below is an outline of the planned workflow and processes that will be followed:
 **Local Development Setup:**
 
 ```bash
-# Navigate to any starter
-cd examples/kit-nextjs-article-starter
+# Navigate to a rendering host
+cd examples/basic-nextjs
 
 # Copy environment template
 cp .env.remote.example .env.local
@@ -941,9 +938,6 @@ const nextConfig = {
 - Fetch layout data in the Server Component with `sitecore-client`
 - Call `notFound()` when the route does not exist
 - Use `draftMode()` and editing search params for preview and Pages Editor
-
-**Pages Router:**
-- Only `examples/basic-nextjs-pages-router` uses `src/pages/[[...path]].tsx` with `getStaticProps` / `getServerSideProps`
 
 ### API Routes
 

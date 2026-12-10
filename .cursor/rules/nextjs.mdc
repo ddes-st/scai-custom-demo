@@ -91,10 +91,6 @@ export default async function Page({ params, searchParams }: PageProps) {
 }
 ```
 
-Pages Router:
-- Only `examples/basic-nextjs-pages-router` uses `src/pages/[[...path]].tsx` with `getStaticProps` / `getServerSideProps`
-- Do not add Pages Router patterns to App Router starters
-
 ## API Routes
 
 XM Cloud Integration:
@@ -132,8 +128,6 @@ export default function proxy(req: NextRequest) {
 
 export const config = { matcher: [/* exclude api, _next, static assets */] };
 ```
-
-Pages Router starter (`basic-nextjs-pages-router`) uses `src/proxy.ts` with the Pages Router multisite proxy variant.
 
 ## Performance Optimization
 
@@ -204,7 +198,8 @@ XM Cloud Integration:
 - Support blue-green deployment patterns
 
 Referenced:
-@examples/kit-nextjs-article-starter/next.config.js
+@examples/basic-nextjs/next.config.ts
+@examples/portal/next.config.ts
 @examples/basic-nextjs/src/app/[site]/[locale]/[[...path]]/page.tsx
 @examples/basic-nextjs/src/proxy.ts
 @examples/basic-nextjs/src/app/api/robots/route.ts

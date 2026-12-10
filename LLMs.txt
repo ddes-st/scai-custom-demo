@@ -137,16 +137,9 @@ const { data: { datasource } = {} } = fields || {};
 - Never edit compiled artifacts
 - Focus only on src/ files and configuration
 
-## Multi-Starter Context
-Repository contains 6 starter applications:
-- basic-nextjs: Simple XM Cloud integration
-- kit-nextjs-article-starter: Editorial template (Solterra & Co.)
-- kit-nextjs-location-finder: Car brand template (Alaris)
-- kit-nextjs-product-listing: Product template (SYNC)
-- kit-nextjs-skate-park: Demo components
-- basic-spa: Angular SPA with Node proxy
-
-Each follows same patterns but maintains unique functionality and design.
+## Rendering hosts
+- basic-nextjs: Demo builder for group / sodexo and client demos
+- portal: Portal for marketing / brand-hub
 
 ## Environment Configuration
 Required variables:

@@ -125,41 +125,21 @@ jobs:
         run: |
           echo "Installing dependencies for all enabled starters..."
 
-          # Install dependencies for each enabled starter
-          if [ -d "examples/kit-nextjs-skate-park" ]; then
-            echo "Installing dependencies for kit-nextjs-skate-park..."
-            cd examples/kit-nextjs-skate-park
-            npm ci
-            cd ../..
-          fi
-
-          if [ -d "examples/kit-nextjs-article-starter" ]; then
-            echo "Installing dependencies for kit-nextjs-article-starter..."
-            cd examples/kit-nextjs-article-starter
-            npm ci
-            cd ../..
-          fi
-
-          if [ -d "examples/kit-nextjs-location-finder" ]; then
-            echo "Installing dependencies for kit-nextjs-location-finder..."
-            cd examples/kit-nextjs-location-finder
-            npm ci
-            cd ../..
-          fi
-
-          if [ -d "examples/kit-nextjs-product-listing" ]; then
-            echo "Installing dependencies for kit-nextjs-product-listing..."
-            cd examples/kit-nextjs-product-listing
-            npm ci
-            cd ../..
-          fi
+          for starter in examples/basic-nextjs examples/portal; do
+            if [ -d "$starter" ]; then
+              echo "Installing dependencies for $starter..."
+              cd "$starter"
+              npm ci
+              cd ../..
+            fi
+          done
 
       - name: Generate Sitecore files for all starters
         run: |
           echo "Generating Sitecore configuration files..."
 
           # Generate files for each enabled starter
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "Generating files for $starter..."
               cd "$starter"
@@ -197,7 +177,7 @@ jobs:
           echo "Running linting and formatting checks..."
 
           # Check each enabled starter
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "=================================="
               echo "Checking $starter"
@@ -234,7 +214,7 @@ jobs:
           echo "Running TypeScript type checking..."
 
           # Check each enabled starter - WARNING ONLY (does not fail the workflow)
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "Type checking $starter..."
               cd "$starter"
@@ -262,7 +242,7 @@ jobs:
           CONFIGURED_SITE_NAME=""
           FIRST_SITE_FOUND=""
           
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "Checking $starter..."
               cd "$starter"
@@ -376,7 +356,7 @@ jobs:
           echo ""
 
           # Build each enabled starter
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "=========================================="
               echo "Building $starter..."
@@ -543,7 +523,7 @@ jobs:
           echo "Running tests with coverage for all starters..."
 
           # Test each enabled starter
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
             if [ -d "$starter" ]; then
               echo "Testing $starter..."
               cd "$starter"
@@ -583,14 +563,10 @@ jobs:
           NEXT_PUBLIC_ENABLE_AIMARKDOWN: 'true'
         run: |
           echo "Running GEO endpoint tests (site must be running)..."
-          echo "Per-starter site names: skate-park | solterra | alaris | sync (must match build and exist in XM Cloud)"
+          echo "Per-host site names: sodexo | brand-hub (must match the site that host serves)"
 
-          # Why site names are hardcoded below: Each starter maps to the canonical Sitecore site name used by that
-          # kit in the All Things JSS / xmcloud-starter-js repo.
-          # GitHub Actions repository variables/secrets usually expose only ONE default NEXT_PUBLIC_DEFAULT_SITE_NAME;
-          # applying that single value to every starter would inline the wrong site into builds and break GEO tests.
-          # Whenever a site name changes in XM Cloud or in this repository, update the case arms to match — do not
-          # rely on the lone repo variable for per-kit site selection.
+          # Each host maps to its Sitecore site name. A single NEXT_PUBLIC_DEFAULT_SITE_NAME
+          # would point the portal build at the demo site. Update the case arms when a site name changes.
 
           # Fully stop the previous Next.js server and free :3000 before starting the next starter
           # (npm spawns child processes; killing only $! can leave node listening on the port)
@@ -616,7 +592,7 @@ jobs:
           }
 
           SERVER_PID=""
-          for starter in examples/kit-nextjs-skate-park examples/kit-nextjs-article-starter examples/kit-nextjs-location-finder examples/kit-nextjs-product-listing; do
+          for starter in examples/basic-nextjs examples/portal; do
               if [ -d "$starter" ]; then
                 echo "GEO tests for $starter..."
                 cd "$starter"
@@ -625,26 +601,19 @@ jobs:
                   stop_geo_server "$SERVER_PID"
                   SERVER_PID=""
 
-                  # sync | solterra | alaris | skate-park — must match XM Cloud + All Things JSS kit (see comment above).
                   case "$starter" in
-                    examples/kit-nextjs-product-listing)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="sync"
+                    examples/basic-nextjs)
+                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="sodexo"
                       ;;
-                    examples/kit-nextjs-article-starter)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="solterra"
-                      ;;
-                    examples/kit-nextjs-location-finder)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="alaris"
-                      ;;
-                    examples/kit-nextjs-skate-park)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="skate-park"
+                    examples/portal)
+                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="brand-hub"
                       ;;
                     *)
                       export NEXT_PUBLIC_DEFAULT_SITE_NAME="${NEXT_PUBLIC_DEFAULT_SITE_NAME:-basic}"
                       ;;
                   esac
                   echo "NEXT_PUBLIC_DEFAULT_SITE_NAME=${NEXT_PUBLIC_DEFAULT_SITE_NAME}"
-                  # npm run start runs build then next:start (kit package.json). Allow time below for build before :3000 is up.
+                  # npm run start runs build then next:start. Allow time below for build before :3000 is up.
                   echo "Starting $starter for GEO (npm run start)..."
                   npm run start &
                   SERVER_PID=$!

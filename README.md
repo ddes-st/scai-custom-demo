@@ -1,8 +1,7 @@
 # Build a Custom Demo
 
 > # ⚠️ Two hosts
-> **The demo builder runs on `examples/basic-nextjs`. The portal runs on `examples/portal`.
-> The kit starters under `examples/` are not deployed.**
+> **The demo builder runs on `examples/basic-nextjs`. The portal runs on `examples/portal`.**
 
 Turn a client's homepage (screenshot + URL) into a themed, content-filled Sitecore XM Cloud demo
 on your own environment. Once setup is done, you build a demo by typing one sentence and attaching
@@ -26,7 +25,7 @@ Use a fresh SitecoreAI environment. Do not create `/sitecore/content/group` or `
 | `basic-nextjs` | `examples/basic-nextjs` | 24.14.1 |
 | `portal` | `examples/portal` | 24.22.1 |
 
-`authoringPath` is `./authoring`, so a Deploy app build pushes the serialization modules registered in `sitecore.json`. Those modules are the library and the `group` collection item. The Sodexo and shared trees live in `authoring/seed` and are not part of that push. The other rendering hosts in that file are disabled.
+`authoringPath` is `./authoring`, so a Deploy app build pushes the serialization modules registered in `sitecore.json`. Those modules are the library and the `group` collection item. The Sodexo and shared trees live in `authoring/seed` and are not part of that push.
 
 ### What the deploy creates
 

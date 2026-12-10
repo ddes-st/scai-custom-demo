@@ -24,9 +24,9 @@ Key entry points:
 - `docs/ai/skills/shared/react-uiim-guidelines.md` — component patterns
 - `docs/ai/reference/sitecore-marketer-mcp-reference.md` — MCP tool behaviors
 
-## For other starters (article-starter, product-listing, skate-park)
+## For `examples/portal`
 
-These starters use the standard XM Cloud component patterns:
+The portal uses the standard XM Cloud component patterns:
 
 - SDK: `@sitecore-content-sdk/nextjs` (NOT `@sitecore-jss/sitecore-jss-nextjs`)
 - Props: extend `ComponentProps` from `@/lib/component-props`

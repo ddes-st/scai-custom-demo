@@ -84,27 +84,19 @@ jobs:
           # Detect which starters have changes
           CHANGED_STARTERS=""
 
-          if echo "$CHANGED_FILES" | grep -q "^examples/kit-nextjs-skate-park/"; then
-            CHANGED_STARTERS="$CHANGED_STARTERS kit-nextjs-skate-park"
+          if echo "$CHANGED_FILES" | grep -q "^examples/basic-nextjs/"; then
+            CHANGED_STARTERS="$CHANGED_STARTERS basic-nextjs"
           fi
 
-          if echo "$CHANGED_FILES" | grep -q "^examples/kit-nextjs-article-starter/"; then
-            CHANGED_STARTERS="$CHANGED_STARTERS kit-nextjs-article-starter"
+          if echo "$CHANGED_FILES" | grep -q "^examples/portal/"; then
+            CHANGED_STARTERS="$CHANGED_STARTERS portal"
           fi
 
-          if echo "$CHANGED_FILES" | grep -q "^examples/kit-nextjs-location-finder/"; then
-            CHANGED_STARTERS="$CHANGED_STARTERS kit-nextjs-location-finder"
-          fi
-
-          if echo "$CHANGED_FILES" | grep -q "^examples/kit-nextjs-product-listing/"; then
-            CHANGED_STARTERS="$CHANGED_STARTERS kit-nextjs-product-listing"
-          fi
-
-          # If no specific starter changes detected, check for global changes
+          # If no specific host changes detected, check for global changes
           if [ -z "$CHANGED_STARTERS" ]; then
             if echo "$CHANGED_FILES" | grep -q "^xmcloud.build.json\|^\.github/\|^README.md\|^CONTRIBUTING.md"; then
-              echo "Global changes detected, validating all starters"
-              CHANGED_STARTERS="kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing"
+              echo "Global changes detected, validating all hosts"
+              CHANGED_STARTERS="basic-nextjs portal"
             fi
           fi
 
@@ -116,7 +108,7 @@ jobs:
           echo "Installing dependencies for all starters..."
 
           # Install dependencies for all enabled starters
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "Installing dependencies for $starter..."
               cd "examples/$starter"
@@ -130,7 +122,7 @@ jobs:
           echo "Generating Sitecore configuration files..."
 
           # Generate files for all enabled starters
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "Generating files for $starter..."
               cd "examples/$starter"
@@ -186,7 +178,7 @@ jobs:
         run: |
           echo "Running linting and formatting checks for all starters..."
           
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "=================================="
               echo "Checking examples/$starter"
@@ -228,7 +220,7 @@ jobs:
           echo "Running TypeScript type checking for all starters..."
 
           # WARNING ONLY - does not fail the workflow
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "Type checking $starter..."
               cd "examples/$starter"
@@ -290,7 +282,7 @@ jobs:
           echo "  NEXT_PUBLIC_DEFAULT_SITE_NAME: ${NEXT_PUBLIC_DEFAULT_SITE_NAME}"
           echo "  SITECORE_EDITING_SECRET: ${SITECORE_EDITING_SECRET:+[SET]}"
 
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "=================================="
               echo "Building $starter"
@@ -323,7 +315,7 @@ jobs:
           echo "Running TypeScript compilation to validate code correctness..."
           echo ""
 
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "=================================="
               echo "TypeScript compile check: $starter"
@@ -365,7 +357,7 @@ jobs:
           echo "Running tests with coverage for all starters..."
 
           # Test all enabled starters
-          for starter in kit-nextjs-skate-park kit-nextjs-article-starter kit-nextjs-location-finder kit-nextjs-product-listing; do
+          for starter in basic-nextjs portal; do
             if [ -d "examples/$starter" ]; then
               echo "=================================="
               echo "Testing $starter"
@@ -422,7 +414,7 @@ jobs:
 
               **Build Type:** ${buildType}
 
-              **Validated Starters:** kit-nextjs-skate-park, kit-nextjs-article-starter, kit-nextjs-location-finder, kit-nextjs-product-listing
+              **Validated hosts:** basic-nextjs, portal
 
               **Checks Performed:**
               - ✅ Linting and formatting

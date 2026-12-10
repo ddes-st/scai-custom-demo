@@ -166,6 +166,6 @@ import { ButtonBase } from '@/components/button-component/ButtonComponent';
 ```
 
 Referenced:
-@examples/kit-nextjs-article-starter/src/components/article-header/ArticleHeader.tsx
-@examples/kit-nextjs-product-listing/src/components/product-listing/ProductListing.tsx
-@examples/kit-nextjs-article-starter/src/utils/NoDataFallback.tsx
+@examples/basic-nextjs/src/components/uiim/article/ArticleHero.tsx
+@examples/basic-nextjs/src/components/uiim/banners/HeroBanner.tsx
+@examples/portal/src/components/sxa/title/Title.tsx

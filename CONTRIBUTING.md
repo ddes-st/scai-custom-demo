@@ -104,20 +104,20 @@ Bi Weekly sprints are used for development with following branches:
 
 3. Working on an Example
 
-Navigate to the relevant example (e.g., kit-nextjs-article-starter) and start the dev server:
+Navigate to the relevant host (`examples/basic-nextjs` or `examples/portal`) and start the dev server:
 
 💡 Make sure to populate the required environment variables in your .env.local file to connect to your XM Cloud instance.
 
    **Development (with hot reload):**
    ```bash
-   cd examples/kit-nextjs-article-starter
+   cd examples/basic-nextjs
    npm install
    npm run dev
    ```
 
    **Build and run for production:**
    ```bash
-   cd examples/kit-nextjs-article-starter
+   cd examples/basic-nextjs
    npm install
    npm run build
    npm run start
