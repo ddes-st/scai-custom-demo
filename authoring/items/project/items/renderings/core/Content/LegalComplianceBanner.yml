@@ -15,7 +15,7 @@ SharedFields:
   Value: "{E9DA71E0-F51B-42CE-980D-C959E2A8D427}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='LegalComplianceBanner Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='LegalComplianceBanner Folder']"
+  Value: "query:$site/..//*[@@templatename='LegalComplianceBanner Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "bdce7416-1d7b-4349-9df1-bd5d7279ee99"

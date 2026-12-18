@@ -15,7 +15,7 @@ SharedFields:
   Value: "{21B5B0D2-34FB-47FF-B995-906EBAC653EB}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='ImageGallery Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='ImageGallery Folder']"
+  Value: "query:$site/..//*[@@templatename='ImageGallery Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "259b101b-f46e-4605-96a3-4162f9129819"

@@ -38,7 +38,7 @@ SharedFields:
   Value: 
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='NavigationHeaderData Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='NavigationHeaderData Folder']"
+  Value: "query:$site/..//*[@@templatename='NavigationHeaderData Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "7d900357-f1c4-439c-b8d4-6cef1f88fc0d"

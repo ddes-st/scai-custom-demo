@@ -15,7 +15,7 @@ SharedFields:
   Value: "{2B0A6906-521D-46B0-A53F-D839F40E51DD}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='AnnouncementBar Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='AnnouncementBar Folder']"
+  Value: "query:$site/..//*[@@templatename='AnnouncementBar Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "80c7b066-18f4-4f4f-b1be-ca72d6c365bd"

@@ -15,7 +15,7 @@ SharedFields:
   Value: "{5CB6E348-70EC-4408-AB41-ACBD8CA97B37}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='PreviewSearch Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='PreviewSearch Folder']"
+  Value: "query:$site/..//*[@@templatename='PreviewSearch Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "bdc6884a-6b84-4ce3-8992-dab69d2f7fe2"

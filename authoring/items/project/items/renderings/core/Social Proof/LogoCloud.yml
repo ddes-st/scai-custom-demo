@@ -19,7 +19,7 @@ SharedFields:
   Value: "{27BD1A7E-77B6-4F1C-9F91-EF317149F541}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='LogoCloud Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='LogoCloud Folder']"
+  Value: "query:$site/..//*[@@templatename='LogoCloud Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "0aa08a86-3997-4104-8be2-211456ebc0eb"

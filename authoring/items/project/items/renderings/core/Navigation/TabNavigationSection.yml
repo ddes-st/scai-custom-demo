@@ -19,7 +19,7 @@ SharedFields:
   Value: "{E730897A-05CD-45F5-91F5-0EB9396DF42F}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='TabNavigationSection Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='TabNavigationSection Folder']"
+  Value: "query:$site/..//*[@@templatename='TabNavigationSection Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "51ca7e56-e341-4397-a0dd-e32f58d46678"

@@ -6,7 +6,7 @@ Path: "/sitecore/layout/Renderings/Project/core/Content/BenefitHighlight"
 SharedFields:
 - ID: "003a72cd-4cd6-4392-9862-41d4159929cd"
   Hint: Data source
-  Value: "query:$site/Data/FeatureHighlights|query:$sharedSites/*[@@name='Data']//*[@@templatename='FeatureHighlight Folder']"
+  Value: "query:$site/..//*[@@templatename='FeatureHighlight Folder']"
 - ID: "037fe404-dd19-4bf7-8e30-4dadf68b27b0"
   Hint: componentName
   Value: BenefitHighlight

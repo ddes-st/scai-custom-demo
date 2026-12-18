@@ -19,7 +19,7 @@ SharedFields:
   Value: "{670B1F23-39B4-4CBD-8E94-9E019B8B3546}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "query:$site/*[@@name='Data']/*[@@templatename='TestimonialBlock Folder']|query:$sharedSites/*[@@name='Data']//*[@@templatename='TestimonialBlock Folder']"
+  Value: "query:$site/..//*[@@templatename='TestimonialBlock Folder']"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "a9c43947-764d-4606-b987-21fe7fd60363"
