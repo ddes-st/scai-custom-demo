@@ -29,7 +29,7 @@ In this repository the library folder is `core`, not the site collection name. `
 
 Page types live at `projectTemplatesRoot/Page Types`. Do not derive those two roots from `siteCollection`.
 
-`siteCollection` and `siteName` are the default `basic-nextjs` site: `group` / `sodexo`. Content paths such as `dataRoot` derive from that pair. Comunicare is `WSA` / `comunicare`. The portal is `marketing` / `brand-hub`. A new client demo sets its own `siteName` on its own branch.
+`siteCollection` and `siteName` are the default `basic-nextjs` site: `group` / `sodexo`. Content paths such as `dataRoot` derive from that pair. Comunicare is `WSA` / `comunicare`. The portal is `marketing` / `sodexo-brand-hub`. A new client demo sets its own `siteName` on its own branch.
 
 The SDK is always `@sitecore-content-sdk/nextjs` — use this directly for all React component imports.
 

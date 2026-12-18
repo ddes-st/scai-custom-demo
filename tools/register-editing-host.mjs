@@ -3,7 +3,7 @@
  *   node tools/register-editing-host.mjs https://portal-scai.vercel.app [hostItemName]
  * Writes ServerSideRenderingEngineEndpointUrl/ConfigUrl/ApplicationUrl on
  * /sitecore/system/Settings/Services/Rendering Hosts/<hostItemName> (default "portal"; created
- * from the "Default" item's template if missing). Auth as in sitecoreai-setup.mjs.
+ * from the "Default" item's template if missing). Auth as in sodexo-brand-hub-setup.mjs.
  */
 import { readFileSync } from "node:fs";
 

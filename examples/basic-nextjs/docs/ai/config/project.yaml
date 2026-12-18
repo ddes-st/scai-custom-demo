@@ -4,7 +4,7 @@
 #
 # Required fields — agent will ask and create this file if it does not exist.
 
-# Default basic-nextjs site. Comunicare is WSA / comunicare. The portal is marketing / brand-hub.
+# Default basic-nextjs site. Comunicare is WSA / comunicare. The portal is marketing / sodexo-brand-hub.
 # A new client demo sets its own siteName on its own branch.
 siteCollection: "group"
 siteName: "sodexo"

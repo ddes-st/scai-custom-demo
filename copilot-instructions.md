@@ -14,7 +14,7 @@ This repository contains two Next.js rendering hosts for Sitecore XM Cloud: the 
 ### Rendering hosts
 
 - **basic-nextjs** - Demo builder. Serves `group` / `sodexo`.
-- **portal** - Portal. Serves `marketing` / `brand-hub` after Portal setup.
+- **portal** - Portal. Serves `marketing` / `sodexo-brand-hub` after the content seed and portal setup.
 
 ### Each starter demonstrates:
 - Tailwind-based styling with Shadcn/ui components

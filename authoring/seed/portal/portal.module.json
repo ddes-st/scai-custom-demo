@@ -1,0 +1,26 @@
+{
+  "namespace": "Core.Portal",
+  "dependsOn": ["Core.Project"],
+  "items": {
+    "includes": [
+      {
+        "name": "project-templates",
+        "path": "/sitecore/templates/Project/marketing",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      },
+      {
+        "name": "project-renderings",
+        "path": "/sitecore/layout/Renderings/Project/marketing",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      },
+      {
+        "name": "site-content",
+        "path": "/sitecore/content/marketing",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

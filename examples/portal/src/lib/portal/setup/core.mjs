@@ -4,7 +4,7 @@
  * available renderings, standard-values layouts, Portal Settings, the page tree, partners,
  * dictionary and language versions; then publishes. Re-running updates fields in place.
  *
- * Shared by the CLI (tools/sitecoreai-setup.mjs, the Sitecore CLI's token) and the Portal setup
+ * Shared by the CLI (tools/sodexo-brand-hub-setup.mjs, the Sitecore CLI's token) and the Portal setup
  * wizard (/portal-setup, a Marketplace app using the author's own rights). Plain JavaScript
  * without Node or browser-only APIs: the caller passes `gql` (Authoring API) and `log`.
  */
@@ -659,7 +659,7 @@ export async function runPortalSetup(args) {
 
 async function runPortalSetupInner({ gql, log = (line) => { void line; }, options: opt = {}, discovery = {}, ctl = { release: null } }) {
 const COLLECTION = opt.collection || "marketing";
-const SITE = opt.site || "brand-hub";
+const SITE = opt.site || "sodexo-brand-hub";
 const LANG = "en";
 const PUBLISH = opt.publish !== false;
 // a campaign microsite (PORTAL_SITE_KIND=microsite, or a joint microsite of the portal's deployment):
@@ -788,10 +788,10 @@ function layoutXml(entries, afterUid = null) {
 
 
   log(`Collection: ${COLLECTION}, site: ${SITE}`);
-  if (!(await getByPath(P.site))) throw new Error(`Site ${P.site} does not exist — create it in Channels first.`);
+  if (!(await getByPath(P.site))) throw new Error(`Site ${P.site} does not exist — run authoring/seed/seed-content.ps1 before this setup.`);
 
   const projectPage = await getByPath(`${P.templates}/Page`);
-  if (!projectPage) throw new Error(`Project page template not found: ${P.templates}/Page — create the site collection ${COLLECTION} (Channels → Create site) first.`);
+  if (!projectPage) throw new Error(`Project page template not found: ${P.templates}/Page — run authoring/seed/seed-content.ps1 before this setup.`);
   T.projectPage = projectPage.itemId;
   log(`  project Page template ${T.projectPage}`);
   // Languages are checked before anything is written: "german" or "de_DE" would otherwise become a

@@ -4,9 +4,9 @@ Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub port
 
 ## Deploy
 
-`xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. Portal sites are not in the serialization modules.
+`xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. The `marketing` / `sodexo-brand-hub` shell is in `authoring/seed/portal`, so a deploy does not create it. The content seed does.
 
-After the host is running, open **Portal setup** in that app. With the defaults it creates the `marketing` collection and the `brand-hub` site, then publishes them. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Portal setup does not read `authoring/seed`. The seed script does not create `marketing` / `brand-hub`. Those commands are in the [root README](../../README.md#commands).
+After the host is running, run the content seed, then `node tools/sodexo-brand-hub-setup.mjs` from the repository root. The seed creates the `marketing` collection and the `sodexo-brand-hub` site. The setup fills that site and publishes it. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
 
 ### Run locally
 
@@ -16,7 +16,7 @@ npm install
 npm run dev                          # http://localhost:3000
 ```
 
-Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `portal`. For the brand hub created by Portal setup, set it to `brand-hub`.
+Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `sodexo-brand-hub`.
 
 - `src/components/Portal/*` — the SitecoreAI renderings (server components; the component map is generated from this folder).
 - `src/components/ui/portal/*` — client islands and shared UI (not in the component map).
@@ -29,7 +29,7 @@ Use the Preview context id and editing secret from the environment's Developer s
 Copying the portal items does not connect them to the Content Hub extension app in this organization. The picks field and the banner, hero and logo **Content Hub image** fields are Marketplace Plugin fields. **Open app** shows only when each field's **Source** is the app id of an app installed here, with a custom-field extension point `/ch-picker`. A snapshot from another org still carries that org's app id, so the Page builder shows the JSON and the help text and no button. Deploying this rendering host does not change Source.
 
 1. In this org's App Studio, create or reuse the custom app, add the **Custom field** extension point `/ch-picker`, and install the app into this environment.
-2. Write that app id into Source. Open **Portal setup** in the deployed app and choose **Content Hub picker → Use this app**. For this project the collection is `marketing` and the site is `brand-hub`.
+2. Write that app id into Source. Open **Portal setup** in the deployed app and choose **Content Hub picker → Use this app**. For this project the collection is `marketing` and the site is `sodexo-brand-hub`.
 3. Publish the Portal templates and reload the Page builder.
 
 The template fields are under `/sitecore/templates/Project/<collection>/Portal`:

@@ -57,7 +57,7 @@ Details: **[CONTRIBUTING.md – What we do not accept](CONTRIBUTING.md#what-we-d
 | Starter | Purpose | Use Case | Key Features |
 |---------|---------|----------|--------------|
 | **basic-nextjs** | Demo builder | `group` / `sodexo` and client demos | App Router, component library, content seed |
-| **portal** | Portal | `marketing` / `brand-hub` | App Router, Portal setup, Content Hub |
+| **portal** | Portal | `marketing` / `sodexo-brand-hub` | App Router, content seed, portal setup, Content Hub |
 
 ### Which host to change
 

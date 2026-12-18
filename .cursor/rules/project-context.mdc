@@ -20,7 +20,7 @@ Repository Structure:
 
 Rendering hosts:
 - `basic-nextjs` - Demo builder (App Router). Serves `group` / `sodexo`.
-- `portal` - Portal (App Router). Serves `marketing` / `brand-hub`.
+- `portal` - Portal (App Router). Serves `marketing` / `sodexo-brand-hub`.
 
 Each starter demonstrates:
 - Tailwind-based styling with Shadcn/ui components

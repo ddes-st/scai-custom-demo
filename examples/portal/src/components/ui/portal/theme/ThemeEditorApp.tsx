@@ -121,7 +121,7 @@ export function ThemeEditorApp() {
         if (cancelled) return;
         if (!d?.item) throw new Error(`No Portal Settings item under ${root}/Settings.`);
         const fields = new Map((d.item.fields?.nodes ?? []).map((f) => [f.name, f.value ?? ""]));
-        if (!fields.has("ThemeVars")) setApiNote("The Portal Settings template has no ThemeVars field yet: run tools/sitecoreai-setup.mjs, then colours and radius can be saved too.");
+        if (!fields.has("ThemeVars")) setApiNote("The Portal Settings template has no ThemeVars field yet: run tools/sodexo-brand-hub-setup.mjs, then colours and radius can be saved too.");
         const current = draftFromFields(fields);
         setItem({ itemId: d.item.itemId, path: d.item.path, language });
         setDraft(current); setSaved(current); setApiNote((n) => n);

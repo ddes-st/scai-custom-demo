@@ -8,11 +8,11 @@
  * connected authoring environment (first endpoint with a sitecorecloud.io host).
  *
  *   DOTNET_ROLL_FORWARD=Major dotnet sitecore cloud login && dotnet sitecore cloud environment connect ...
- *   node tools/sitecoreai-setup.mjs [--no-publish]
+ *   node tools/sodexo-brand-hub-setup.mjs [--no-publish]
  *
  * Environment options (all optional):
  *   XMC_ENV                     name of the connected environment to use (.sitecore/user.json), when several are connected
- *   XMC_COLLECTION / XMC_SITE   site collection and site names
+ *   XMC_COLLECTION / XMC_SITE   site collection and site names (default marketing / sodexo-brand-hub)
  *   MARKETPLACE_APP_ID          this org's Marketplace app id → Source of Picks, ImagePick, HeroImagePick and LogoPick
  *                               (a copied snapshot still has the previous org's id, so Open app is missing until this is set)
  *   PORTAL_PUBLIC_HOST          public hostname of the live site (TargetHostName + https on the site definition)
@@ -87,9 +87,9 @@ async function main() {
     log: (line) => console.log(line),
     discovery,
     options: {
-      collection: process.env.XMC_COLLECTION,
-      site: process.env.XMC_SITE,
-      languages: process.env.PORTAL_LANGUAGES ?? "de-DE",
+      collection: process.env.XMC_COLLECTION || "marketing",
+      site: process.env.XMC_SITE || "sodexo-brand-hub",
+      languages: process.env.PORTAL_LANGUAGES ?? "en-US",
       force: process.env.PORTAL_SETUP_FORCE === "1",
       // the site's portal deployment (Portal Settings → PortalHead, read by the hub app)
       headUrl: process.env.PORTAL_HEAD_URL || (process.env.PORTAL_PUBLIC_HOST ? `https://${process.env.PORTAL_PUBLIC_HOST.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : ""),

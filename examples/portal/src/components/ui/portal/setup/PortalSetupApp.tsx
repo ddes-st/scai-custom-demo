@@ -3,7 +3,7 @@
  * The Portal setup wizard. Runs inside SitecoreAI as a Marketplace app: connects through the
  * Marketplace SDK (client + XMC module), reads this deployment's health and Content Hub data
  * (/api/portal-setup/discovery), lets the author pick or create the site, then runs the shared
- * setup (src/lib/portal/setup/core.mjs — the same code as tools/sitecoreai-setup.mjs) against the
+ * setup (src/lib/portal/setup/core.mjs — the same code as tools/sodexo-brand-hub-setup.mjs) against the
  * Authoring API with the author's own rights. The app's own id becomes the Source of the Picks
  * field, so the Content Hub picker works without copying ids.
  */
@@ -484,7 +484,7 @@ export function PortalSetupApp() {
         <>{deploymentChecks}
         <section className="ps-section">
           <h2>Run the setup</h2>
-          <p className="ps-muted">Open this page from SitecoreAI to run the setup: register it as a Marketplace app (extension point <em>Full screen</em> or <em>Standalone</em>, route <code>/portal-setup</code>, API access <em>SitecoreAI APIs</em>) and install it into the environment. Without SitecoreAI the page only shows the check above. The command-line alternative is <code>node tools/sitecoreai-setup.mjs</code>.</p>
+          <p className="ps-muted">Open this page from SitecoreAI to run the setup: register it as a Marketplace app (extension point <em>Full screen</em> or <em>Standalone</em>, route <code>/portal-setup</code>, API access <em>SitecoreAI APIs</em>) and install it into the environment. Without SitecoreAI the page only shows the check above. The command-line alternative is <code>node tools/sodexo-brand-hub-setup.mjs</code>.</p>
         </section></>
       ) : (
         <>

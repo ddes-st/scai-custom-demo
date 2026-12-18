@@ -37,7 +37,7 @@ Open **http://localhost:3000**.
 
 ### Serialization
 
-Run these from the **repository root** (the folder that contains `sitecore.json` and `authoring/`). Push the library before the site. On a fresh environment, do not create `/sitecore/content/group` or `/sitecore/templates/Project/core` in the UI first.
+Run these from the **repository root** (the folder that contains `sitecore.json` and `authoring/`). The deploy pushes the library. The seed creates the sites. On a fresh environment, do not create `/sitecore/templates/Project/core` or `/sitecore/content/group` in the UI first.
 
 Install the CLI once:
 
@@ -58,7 +58,7 @@ dotnet sitecore cloud login
 dotnet sitecore cloud environment connect --environment-id <environment-id> --allow-write
 ```
 
-The YAML under `authoring/seed` is the Sodexo and shared seed. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
+The YAML under `authoring/seed` is the `group` collection, the Sodexo and shared trees, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
 
 ## Documentation
 

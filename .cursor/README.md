@@ -28,7 +28,7 @@ When using AI coding assistants like Cursor:
 
 This repository contains two rendering hosts:
 - **basic-nextjs** - Demo builder for `group` / `sodexo` and client demos
-- **portal** - Portal for `marketing` / `brand-hub`
+- **portal** - Portal for `marketing` / `sodexo-brand-hub`
 
 Both follow the patterns in these rules.
 

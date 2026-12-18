@@ -1,16 +1,17 @@
-# Applies or refreshes the shared and Sodexo YAML seed in authoring/seed.
-# A Deploy app build does not run this. The YAML files are the seed.
+# Applies or refreshes the group collection, shared, Sodexo, and portal-shell YAML in authoring/seed.
+# A Deploy app build does not run this. The deploy pushes the core library only. The YAML files are the seed.
 #
-#   seed-content.ps1                         create missing group, shared, and Sodexo items
+#   seed-content.ps1                         create or update group, then missing shared, Sodexo, and portal shell items
 #   seed-content.ps1 -Publish                same, then publish the items the push touched
-#   seed-content.ps1 -Reset                  write YAML field values onto existing shared and Sodexo items
+#   seed-content.ps1 -Reset                  write YAML field values onto existing seed items
 #   seed-content.ps1 -Reset -Publish         reset, then publish
-#   seed-content.ps1 -Pull                   rewrite authoring/seed YAML from Sitecore
+#   seed-content.ps1 -Pull                   rewrite shared and Sodexo YAML from Sitecore
 #
 # -Environment is the Sitecore CLI connection name (default: sodexo).
 # -Reset and -Pull cannot be combined. -Publish is ignored with -Pull.
 # -Reset does not delete items. -Pull covers /sitecore/content/group/shared and
-# /sitecore/content/group/sodexo only.
+# /sitecore/content/group/sodexo only. The marketing / sodexo-brand-hub shell is
+# pushed, not pulled: portal setup owns the pages it creates after the shell.
 param(
   [string]$Environment = "sodexo",
   [switch]$Reset,
@@ -25,7 +26,8 @@ $originalJson = [System.IO.File]::ReadAllBytes($sitecoreJson)
 $seedGlobLine = '    "authoring/seed/**/*.module.json"'
 $moduleFiles = @(
   (Join-Path $repo "authoring\seed\shared\shared.module.json"),
-  (Join-Path $repo "authoring\seed\sodexo\sodexo.module.json")
+  (Join-Path $repo "authoring\seed\sodexo\sodexo.module.json"),
+  (Join-Path $repo "authoring\seed\portal\portal.module.json")
 )
 $savedModules = @{}
 
@@ -63,7 +65,7 @@ try {
   }
 
   $command = if ($Pull) { "pull" } else { "push" }
-  $modules = if ($Pull) { @("Core.Shared", "Core.Sodexo") } else { @("Core.Content", "Core.Shared", "Core.Sodexo") }
+  $modules = if ($Pull) { @("Core.Shared", "Core.Sodexo") } else { @("Core.Content", "Core.Shared", "Core.Sodexo", "Core.Portal") }
   $pushArgs = @("sitecore", "ser", $command, "-n", $Environment)
   if ($Publish -and -not $Pull) { $pushArgs += "-p" }
 

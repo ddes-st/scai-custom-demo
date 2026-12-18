@@ -2,7 +2,7 @@
  * The head's own UI strings (buttons, labels, headings the components render themselves, as
  * opposed to authored page texts and Content Hub content). Each key is looked up in the site's
  * SitecoreAI dictionary as `portal-<key>` (items under <site>/Dictionary/Portal, created by
- * tools/sitecoreai-setup.mjs with English and German phrases); the value here is the English
+ * tools/sodexo-brand-hub-setup.mjs with English and German phrases); the value here is the English
  * default used when the dictionary has no entry. Client-safe.
  */
 export const UI_DEFAULTS = {

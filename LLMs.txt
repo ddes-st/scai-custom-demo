@@ -139,7 +139,7 @@ const { data: { datasource } = {} } = fields || {};
 
 ## Rendering hosts
 - basic-nextjs: Demo builder for group / sodexo and client demos
-- portal: Portal for marketing / brand-hub
+- portal: Portal for marketing / sodexo-brand-hub
 
 ## Environment Configuration
 Required variables:
