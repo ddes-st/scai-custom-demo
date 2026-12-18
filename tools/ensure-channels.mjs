@@ -1,0 +1,161 @@
+/**
+ * Registers the collections and sites Channels lists.
+ * The content seed writes items. Channels reads the Sites service, which is filled
+ * only by this API. Run before the seed on a fresh environment.
+ *
+ *   node tools/ensure-channels.mjs
+ *
+ * XMC_ENV is the CLI connection name when several environments are connected.
+ * Auth is the Sitecore CLI login (.sitecore/user.json).
+ */
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const repo = fileURLToPath(new URL("..", import.meta.url));
+
+const SITES = [
+  { collection: "group", collectionDisplay: "Group", site: "shared", display: "Shared", host: "group-shared.internal", renderingHost: "basic-nextjs", pos: "shared" },
+  { collection: "group", collectionDisplay: "Group", site: "sodexo", display: "Sodexo.com", host: "sodexo-group.vercel.app", renderingHost: "basic-nextjs", pos: "sodexo" },
+  { collection: "marketing", collectionDisplay: "Marketing", site: "sodexo-brand-hub", display: "Sodexo Brand Hub", host: "sodexo-brand-hub.internal", renderingHost: "portal", pos: "sodexo-brand-hub" },
+];
+
+const user = JSON.parse(readFileSync(new URL("../.sitecore/user.json", import.meta.url), "utf8"));
+const xm = user.endpoints?.xmCloud;
+const wanted = process.env.XMC_ENV;
+const envEntry = Object.entries(user.endpoints ?? {}).find(([name, endpoint]) => name !== "xmCloud" && /sitecorecloud\.io/.test(endpoint?.host ?? "") && (!wanted || name === wanted));
+if (!xm?.accessToken || !xm.refreshToken || !xm.clientId || !envEntry) {
+  throw new Error("Run `dotnet sitecore cloud login` and `cloud environment connect` first.");
+}
+
+const cmHost = new URL(envEntry[1].host).host;
+const dotnetJson = (args) => JSON.parse(execFileSync("dotnet", ["sitecore", ...args, "--json"], { cwd: repo, encoding: "utf8" }));
+const projects = dotnetJson(["cloud", "project", "list"]);
+let environmentId = process.env.XMC_ENVIRONMENT_ID || "";
+if (!environmentId) {
+  for (const project of projects) {
+    const environments = dotnetJson(["cloud", "environment", "list", "--project-id", project.id]);
+    const match = environments.find((environment) => environment.host === cmHost && environment.type === "cm") ?? environments.find((environment) => environment.host === cmHost);
+    if (match) { environmentId = match.id; break; }
+  }
+}
+if (!environmentId) throw new Error(`No SitecoreAI environment matches ${cmHost}. Set XMC_ENVIRONMENT_ID.`);
+
+const refreshed = await fetch(`${xm.authority.replace(/\/$/, "")}/oauth/token`, {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  body: new URLSearchParams({
+    grant_type: "refresh_token",
+    refresh_token: xm.refreshToken,
+    client_id: xm.clientId,
+    audience: "https://api.sitecorecloud.io",
+    ...(xm.refreshTokenParameters?.organization_id ? { organization_id: xm.refreshTokenParameters.organization_id } : {}),
+  }),
+});
+if (!refreshed.ok) throw new Error(`Could not refresh the Sites API token (${refreshed.status}). Run \`dotnet sitecore cloud login\` again.`);
+const token = (await refreshed.json()).access_token;
+const api = "https://xmapps-api.sitecorecloud.io";
+
+async function sitesApi(method, path, body) {
+  const url = new URL(path, api);
+  url.searchParams.set("environmentId", environmentId);
+  const response = await fetch(url, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await response.text();
+  const payload = text ? JSON.parse(text) : null;
+  if (!response.ok) throw new Error(`${method} ${path} → ${response.status} ${payload?.detail || payload?.title || text}`);
+  return payload;
+}
+
+const list = (payload) => (Array.isArray(payload) ? payload : payload?.data ?? []);
+
+async function waitForJob(handle) {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const job = await sitesApi("GET", `/api/v1/jobs/${encodeURIComponent(handle)}/status`);
+    if (job.status === "Completed" || job.done === true) return job;
+    if (job.status === "Failed") throw new Error((job.errors ?? []).map((error) => error.message).filter(Boolean).join("; ") || `Job ${handle} failed.`);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  throw new Error(`Job ${handle} did not finish within 5 minutes.`);
+}
+
+async function authoringItem(path) {
+  const response = await fetch(`${envEntry[1].host.replace(/\/$/, "")}/sitecore/api/authoring/graphql/v1`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${xm.accessToken}` },
+    body: JSON.stringify({ query: "query($p:String!){ item(where:{path:$p, language:\"en\"}){ itemId } }", variables: { p: path } }),
+  });
+  const body = await response.json();
+  if (body.errors?.length) throw new Error(body.errors.map((error) => error.message).join("; "));
+  return body.data?.item ?? null;
+}
+
+console.log(`Channels environment ${environmentId}`);
+let collections = list(await sitesApi("GET", "/api/v1/collections"));
+for (const name of [...new Set(SITES.map((site) => site.collection))]) {
+  if (collections.some((collection) => collection.name === name)) {
+    console.log(`= collection ${name}`);
+    continue;
+  }
+  const display = SITES.find((site) => site.collection === name).collectionDisplay;
+  console.log(`+ collection ${name}`);
+  const created = await sitesApi("POST", "/api/v1/collections", { name, displayName: display });
+  if (created.handle) await waitForJob(created.handle);
+  collections = list(await sitesApi("GET", "/api/v1/collections"));
+}
+
+const templates = list(await sitesApi("GET", "/api/v1/sites/templates")).filter((template) => template.enabled !== false);
+const template = templates.find((item) => /empty/i.test(item.name ?? "")) ?? templates.find((item) => /blank/i.test(item.name ?? "")) ?? templates[0];
+if (!template?.id) throw new Error("No site template is available in this environment.");
+console.log(`Site template: ${template.name}`);
+
+let sites = list(await sitesApi("GET", "/api/v1/sites"));
+const blocked = [];
+for (const site of SITES) {
+  const collection = collections.find((item) => item.name === site.collection);
+  if (!collection) throw new Error(`Collection ${site.collection} was not created.`);
+  if (sites.some((item) => item.name === site.site && item.collectionId === collection.id)) {
+    console.log(`= site ${site.collection}/${site.site}`);
+    continue;
+  }
+  const contentPath = `/sitecore/content/${site.collection}/${site.site}`;
+  if (await authoringItem(contentPath)) {
+    blocked.push(contentPath);
+    console.log(`! ${contentPath} is already in the content tree, so Channels cannot adopt it.`);
+    continue;
+  }
+  console.log(`+ site ${site.collection}/${site.site}`);
+  const created = await sitesApi("POST", "/api/v1/sites", {
+    siteName: site.site,
+    displayName: site.display,
+    templateId: template.id,
+    collectionId: collection.id,
+    language: "en",
+    languages: ["en"],
+    hostName: site.host,
+    posMappings: [{ name: site.pos, language: "en" }],
+  });
+  if (created.handle) await waitForJob(created.handle);
+  sites = list(await sitesApi("GET", "/api/v1/sites"));
+  const createdSite = sites.find((item) => item.name === site.site && item.collectionId === collection.id);
+  if (!createdSite) continue;
+  const hosts = list(await sitesApi("GET", `/api/v1/sites/${createdSite.id}/hosts`));
+  for (const host of hosts) {
+    const current = host.editingHost?.name ?? host.renderingHost?.name ?? "";
+    if (current === site.renderingHost) continue;
+    await sitesApi("PATCH", `/api/v1/sites/${createdSite.id}/hosts/${host.id}`, { editingHost: site.renderingHost }).catch((error) => {
+      console.log(`  ! rendering host for ${site.site}: ${error.message}`);
+    });
+  }
+}
+
+if (blocked.length) {
+  console.error(`\nChannels does not list content items that were created by serialization.`);
+  console.error(`Remove these items in Content Editor, then run this command again before the seed:`);
+  for (const path of blocked) console.error(`  ${path}`);
+  process.exit(2);
+}
+console.log("Channels registrations are in place.");

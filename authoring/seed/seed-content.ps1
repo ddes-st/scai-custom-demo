@@ -1,7 +1,7 @@
 # Applies or refreshes the group collection, shared, Sodexo, and portal-shell YAML in authoring/seed.
 # A Deploy app build does not run this. The deploy pushes the core library only. The YAML files are the seed.
 #
-#   seed-content.ps1                         create or update group, then missing shared, Sodexo, and portal shell items
+#   seed-content.ps1                         register Channels, then push group, shared, Sodexo, and the portal shell
 #   seed-content.ps1 -Publish                same, then publish the items the push touched
 #   seed-content.ps1 -Reset                  write YAML field values onto existing seed items
 #   seed-content.ps1 -Reset -Publish         reset, then publish
@@ -36,6 +36,10 @@ function Restore-SeedState {
   foreach ($path in $savedModules.Keys) {
     [System.IO.File]::WriteAllText($path, $savedModules[$path])
   }
+  & node (Join-Path $repo "tools\align-seed-ids.mjs") restore
+  if ($LASTEXITCODE -ne 0) {
+    Write-Warning "Seed id restore failed. Run: node tools/align-seed-ids.mjs restore"
+  }
 }
 
 try {
@@ -61,6 +65,19 @@ try {
       $savedModules[$path] = [System.IO.File]::ReadAllText($path)
       $patched = $savedModules[$path].Replace('"CreateOnly"', '"CreateAndUpdate"')
       [System.IO.File]::WriteAllText($path, $patched)
+    }
+  }
+
+  if (-not $Pull) {
+    $env:XMC_ENV = $Environment
+    Write-Host "Registering collections and sites with Channels"
+    & node (Join-Path $repo "tools\ensure-channels.mjs")
+    if ($LASTEXITCODE -ne 0) {
+      throw "Channels registration did not finish (exit $LASTEXITCODE)."
+    }
+    & node (Join-Path $repo "tools\align-seed-ids.mjs") apply
+    if ($LASTEXITCODE -ne 0) {
+      throw "Could not align the seed ids with the sites Channels created."
     }
   }
 

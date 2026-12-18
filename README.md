@@ -57,7 +57,9 @@ dotnet sitecore ser pull -i Core.Project -n sodexo
 
 Do not run this push against the environment this branch was pulled from. The library paths on that environment are still the previous names.
 
-**Content seed.** Shared is applied before Sodexo so links from Sodexo to shared items resolve. The portal shell is applied last.
+**Channels, then the content seed.** Channels lists collections and sites from the Sites API. The seed calls that API first (`group` / `shared`, `group` / `sodexo`, `marketing` / `sodexo-brand-hub`), then pushes the YAML. Shared is applied before Sodexo so links from Sodexo to shared items resolve. The portal shell is applied last.
+
+On an environment where the seed already created those items, Channels cannot adopt them. Delete `/sitecore/content/group` and `/sitecore/content/marketing` in Content Editor, then run the seed again. The API recreates the collection and site records, and the seed puts the pages back.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo
@@ -88,7 +90,7 @@ node tools/sodexo-brand-hub-setup.mjs
 1. Create an empty environment and leave the content tree alone.
 2. Connect this repository in the SitecoreAI Deploy app and deploy.
 3. Confirm `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core` exist. The content tree has no `group` site yet.
-4. Apply the content seed with `-Publish`.
+4. Apply the content seed with `-Publish`. The seed registers the collections and sites with Channels, then pushes the YAML.
 5. From the repository root, with `XMC_ENV` set to the CLI connection name, run `node tools/sodexo-brand-hub-setup.mjs`. The seed has already created `marketing` / `sodexo-brand-hub`. The setup fills templates, renderings, pages, and publishes. It does not read the YAML itself.
 
 Host setup for each app is in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy) and [examples/portal/README.md](examples/portal/README.md#deploy).
