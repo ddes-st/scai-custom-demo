@@ -45,19 +45,18 @@ describe("setup runs (in-memory Authoring API)", () => {
     assert.deepEqual(JSON.parse(fieldOf(header, "LogoPick")).items.map((i: { id: string }) => i.id), ["arvenne-logo-asset"]);
     assert.deepEqual(JSON.parse(fieldOf(at("Data/Portal Picks/Featured models"), "Picks")), { definition: "M_PCM_Product", items: MARQUE.models });
   });
-  test("a microsite's pages show its own header, not the portal's (the default layout is the portal's)", async () => {
+  test("a microsite's pages show its own header, not the portal's (each site has its own Header partial)", async () => {
     const { x, at } = await portalThen({ joint: true, microsite: MARQUE });
-    const sv = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page/__Standard Values`)!.shared.get("__Renderings")!;
-    const svHeader = /<r uid="(\{[^"]+\})"[^>]*ph="headless-header"[^>]*ds="(\{[^"]+\})"/.exec(sv)!;
     const portalHeader = x.byPath(`sitecore/content/${COL}/portal-veltrane/Data/Portal Header/Header`)!;
-    assert.equal(svHeader[2], `{${portalHeader.id}}`); // the default stays the portal's
+    const portalPartial = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Header`)!.shared.get("__Renderings") ?? "";
+    assert.ok(portalPartial.includes(`s:ds="{${portalHeader.id}}"`), "the portal Header partial points at the portal header");
     const own = `{${at("Data/Portal Header/Header")!.id}}`;
-    for (const page of ["Home", "Home/dealers"]) {
-      const layout = at(page)!.shared.get("__Renderings") ?? "";
-      assert.ok(layout.includes(`<r uid="${svHeader[1]}" s:ds="${own}" />`), `${page} points the header at the microsite's own`);
-    }
+    const microPartial = at("Presentation/Partial Designs/Header")!.shared.get("__Renderings") ?? "";
+    assert.ok(microPartial.includes(`s:ds="${own}"`), "the microsite Header partial points at the microsite header");
+    const mapping = at("Presentation/Page Designs")!.shared.get("TemplatesMapping") ?? "";
+    assert.ok(mapping.includes("="), "the microsite maps its page templates to its Page Design");
     const portalHome = x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("__Renderings") ?? "";
-    assert.ok(!portalHome.includes(svHeader[1]), "the portal's own pages keep the default header");
+    assert.ok(!portalHome.includes("headless-header"), "the portal's own pages keep the header on the partial");
   });
   test("a second microsite run keeps its pages as the setup's (no 'changed in SitecoreAI')", async () => {
     const { x } = await portalThen({ joint: true, microsite: MARQUE });
@@ -99,13 +98,17 @@ describe("setup runs (in-memory Authoring API)", () => {
     const { x } = await portalThen({ joint: true, appId: "app-2" });
     const sv = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page/__Standard Values`);
     const header = x.byPath(`sitecore/content/${COL}/portal-veltrane/Data/Portal Header/Header`);
-    assert.ok(sv?.shared.get("__Renderings")?.includes(`{${header!.id}}`), "standard values point at the portal's header");
+    const partial = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Header`);
+    assert.ok(sv?.shared.get("__Renderings")?.includes("headless-main"), "section standard values keep the compact hero");
+    assert.ok(!sv?.shared.get("__Renderings")?.includes("headless-header"), "standard values leave the header to the Page Design");
+    assert.ok(partial?.shared.get("__Renderings")?.includes(`{${header!.id}}`), "the portal Header partial still points at the portal header");
   });
   test("a page whose own layout blanks the header and footer: the check spots it, the fix brings them back", async () => {
     const x = fakeXmc(COL, "portal-veltrane");
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: opts("portal-veltrane") });
-    const sv = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page/__Standard Values`)!.shared.get("__Renderings")!;
-    const uid = (ph: string) => new RegExp(`uid="(\\{[^"]+\\})"[^>]*ph="${ph}"`).exec(sv)![1];
+    const headerXml = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Header`)!.shared.get("__Renderings")!;
+    const footerXml = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Footer`)!.shared.get("__Renderings")!;
+    const uid = (ph: string) => new RegExp(`uid="(\\{[^"]+\\})"[^>]*(?:s:)?ph="${ph}"`).exec(ph === "headless-header" ? headerXml : footerXml)![1];
     const carousel = '<r uid="{CF74BCB0-78F1-8F3E-FD68-32B2861D56E6}" s:par="Variant=carousel&amp;Columns=1" />';
     const blank = (u: string) => `<r uid="${u}" s:id="{00000000-0000-0000-0000-000000000000}" />`;
     const home = x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!;
@@ -119,5 +122,40 @@ describe("setup runs (in-memory Authoring API)", () => {
     assert.equal(home.langs.get("en")!.get("__Final Renderings"), `<r xmlns:p="p" xmlns:s="s" p:p="1"><d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">${carousel}</d></r>`);
     assert.equal(x.calls.publishItem, 1); // that page only
     assert.equal((await checkSite({ gql: x.gql }, site)).find((c: { id: string }) => c.id === "chrome")!.status, "ok");
+  });
+  test("the brand hub setup writes the indigo accent when Accent is empty", async () => {
+    const x = fakeXmc(COL, "portal-veltrane");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
+    const settings = x.byPath(`sitecore/content/${COL}/portal-veltrane/Settings/Portal Settings`)!;
+    assert.equal(fieldOf(settings, "Accent"), "#3c1f8b");
+    settings.langs.get("en")!.set("Accent", "#112233");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false, publish: false } });
+    assert.equal(fieldOf(settings, "Accent"), "#112233");
+  });
+  test("the portal setup creates Header and Footer partials and maps the page templates", async () => {
+    const x = fakeXmc(COL, "portal-veltrane");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: opts("portal-veltrane") });
+    const header = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Header`);
+    const footer = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Footer`);
+    const design = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Page Designs/Default`);
+    const mapping = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Page Designs`)!.shared.get("TemplatesMapping") ?? "";
+    const homeTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page`)!;
+    assert.equal(header?.shared.get("Signature"), "header");
+    assert.equal(footer?.shared.get("Signature"), "footer");
+    assert.ok(header?.shared.get("__Renderings")?.includes("headless-header"));
+    assert.ok(footer?.shared.get("__Renderings")?.includes("headless-footer"));
+    assert.equal(design?.shared.get("PartialDesigns"), `{${header!.id}}|{${footer!.id}}`);
+    assert.ok(mapping.toUpperCase().includes(homeTpl.id.toUpperCase()));
+    assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("Page Design"), `{${design!.id}}`);
+  });
+  test("create-only leaves an existing rendering; reset writes the setup value back", async () => {
+    const x = fakeXmc(COL, "portal-veltrane");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
+    const header = x.byPath(`sitecore/layout/Renderings/Project/${COL}/Portal/PortalHeader`)!;
+    header.shared.set("__Display name", "Author header");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false, publish: false } });
+    assert.equal(header.shared.get("__Display name"), "Author header");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: true, publish: false } });
+    assert.equal(header.shared.get("__Display name"), "Portal header");
   });
 });

@@ -1,19 +1,26 @@
-# Applies or refreshes the group collection, shared, Sodexo, and portal-shell YAML in authoring/seed.
+# Applies or refreshes the seed YAML in authoring/seed for the brands in authoring/setup/catalog.json.
 # A Deploy app build does not run this. The deploy pushes the core library only. The YAML files are the seed.
 #
-#   seed-content.ps1                         register Channels, then push group, shared, Sodexo, and the portal shell
+#   seed-content.ps1                         every brand: register Channels, then push the seed
+#   seed-content.ps1 -Brand sodexo           one brand
+#   seed-content.ps1 -Brand sodexo -Collection marketing
 #   seed-content.ps1 -Publish                same, then publish the items the push touched
 #   seed-content.ps1 -Reset                  write YAML field values onto existing seed items
 #   seed-content.ps1 -Reset -Publish         reset, then publish
-#   seed-content.ps1 -Pull                   rewrite shared and Sodexo YAML from Sitecore
+#   seed-content.ps1 -Pull                   rewrite pullable site YAML from Sitecore
 #
 # -Environment is the Sitecore CLI connection name (default: sodexo).
 # -Reset and -Pull cannot be combined. -Publish is ignored with -Pull.
-# -Reset does not delete items. -Pull covers /sitecore/content/group/shared and
-# /sitecore/content/group/sodexo only. The marketing / sodexo-brand-hub shell is
-# pushed, not pulled: portal setup owns the pages it creates after the shell.
+# -Reset does not delete items. -Pull covers the catalog modules marked pull.
+# Channels creates the site items first. When those items still have the Empty
+# site templates, the seed writes the YAML field values onto them. Later runs
+# add missing items and leave existing items as they are.
+# The full flow, including each site's setup script, is authoring/setup/setup.ps1.
 param(
   [string]$Environment = "sodexo",
+  [string]$Brand = "",
+  [string]$Collection = "",
+  [string]$Site = "",
   [switch]$Reset,
   [switch]$Publish,
   [switch]$Pull
@@ -24,12 +31,18 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $sitecoreJson = Join-Path $repo "sitecore.json"
 $originalJson = [System.IO.File]::ReadAllBytes($sitecoreJson)
 $seedGlobLine = '    "authoring/seed/**/*.module.json"'
-$moduleFiles = @(
-  (Join-Path $repo "authoring\seed\shared\shared.module.json"),
-  (Join-Path $repo "authoring\seed\sodexo\sodexo.module.json"),
-  (Join-Path $repo "authoring\seed\portal\portal.module.json")
-)
 $savedModules = @{}
+$fillModules = @()
+
+function Get-SetupSelection {
+  $catalogArgs = @((Join-Path $repo "tools\setup-catalog.mjs"))
+  if ($Brand) { $catalogArgs += @("--brand", $Brand) }
+  if ($Collection) { $catalogArgs += @("--collection", $Collection) }
+  if ($Site) { $catalogArgs += @("--site", $Site) }
+  $json = & node @catalogArgs
+  if ($LASTEXITCODE -ne 0) { throw "Could not read authoring/setup/catalog.json." }
+  return (($json | Out-String) | ConvertFrom-Json)
+}
 
 function Restore-SeedState {
   [System.IO.File]::WriteAllBytes($sitecoreJson, $originalJson)
@@ -60,8 +73,16 @@ try {
     throw "Use -Pull or -Reset, not both."
   }
 
+  $env:XMC_ENV = $Environment
+  if ($Brand) { $env:XMC_BRAND = $Brand } else { Remove-Item Env:XMC_BRAND -ErrorAction SilentlyContinue }
+  if ($Collection) { $env:XMC_COLLECTION = $Collection } else { Remove-Item Env:XMC_COLLECTION -ErrorAction SilentlyContinue }
+  if ($Site) { $env:XMC_SITE = $Site } else { Remove-Item Env:XMC_SITE -ErrorAction SilentlyContinue }
+  $selection = Get-SetupSelection
+  Write-Host ("Setup selection: " + ($selection.brands -join ", ") + " / " + (($selection.collections | ForEach-Object { $_.id }) -join ", "))
+
   if ($Reset) {
-    foreach ($path in $moduleFiles) {
+    foreach ($relative in @($selection.resetFiles)) {
+      $path = Join-Path $repo ($relative -replace "/", "\")
       $savedModules[$path] = [System.IO.File]::ReadAllText($path)
       $patched = $savedModules[$path].Replace('"CreateOnly"', '"CreateAndUpdate"')
       [System.IO.File]::WriteAllText($path, $patched)
@@ -69,7 +90,6 @@ try {
   }
 
   if (-not $Pull) {
-    $env:XMC_ENV = $Environment
     Write-Host "Registering collections and sites with Channels"
     & node (Join-Path $repo "tools\ensure-channels.mjs")
     if ($LASTEXITCODE -ne 0) {
@@ -79,15 +99,35 @@ try {
     if ($LASTEXITCODE -ne 0) {
       throw "Could not align the seed ids with the sites Channels created."
     }
+    if (-not $Reset) {
+      $scaffold = ((& node (Join-Path $repo "tools\seed-scaffold.mjs")) | Out-String) | ConvertFrom-Json
+      if ($LASTEXITCODE -ne 0) {
+        throw "Could not check whether Channels still owns the site items."
+      }
+      if ($scaffold.fill) {
+        Write-Host "Writing seed fields onto the items Channels created."
+        foreach ($reason in @($scaffold.reasons)) { Write-Host "  $reason" }
+        foreach ($relative in @($scaffold.files)) {
+          $path = Join-Path $repo ($relative -replace "/", "\")
+          $savedModules[$path] = [System.IO.File]::ReadAllText($path)
+          $patched = $savedModules[$path].Replace('"CreateOnly"', '"CreateAndUpdate"')
+          [System.IO.File]::WriteAllText($path, $patched)
+        }
+        $fillModules = @($scaffold.modules)
+      }
+    }
   }
 
   $command = if ($Pull) { "pull" } else { "push" }
-  $modules = if ($Pull) { @("Core.Shared", "Core.Sodexo") } else { @("Core.Content", "Core.Shared", "Core.Sodexo", "Core.Portal") }
+  $modules = if ($Pull) { @($selection.pullModules) } else { @($selection.modules) }
+  if ($Pull -and -not $modules.Count) { throw "This selection has no module to pull." }
   $pushArgs = @("sitecore", "ser", $command, "-n", $Environment)
   if ($Publish -and -not $Pull) { $pushArgs += "-p" }
 
   foreach ($module in $modules) {
-    $suffix = if ($Reset -and $module -ne "Core.Content") { " (reset)" } else { "" }
+    $suffix = ""
+    if ($Reset -and (@($selection.resetModules) -contains $module)) { $suffix = " (reset)" }
+    elseif (@($fillModules) -contains $module) { $suffix = " (seed fields)" }
     Write-Host "$(if ($Pull) { 'Pulling' } else { 'Pushing' }) $module$suffix"
     & dotnet @($pushArgs + @("-i", $module))
     if ($LASTEXITCODE -ne 0) {

@@ -35,7 +35,7 @@ The `sodexo` site uses the `basic-nextjs` editing host. The seed creates the `gr
 
 The YAML files under `authoring/seed` are the content seed. `authoring/seed/seed-content.ps1` does not contain the pages or field values. It registers those files with the Sitecore CLI and pushes or pulls them. Keep the YAML. Deleting it removes the seed.
 
-A later `-Pull` rewrites that YAML from Sitecore for `/sitecore/content/group/shared` and `/sitecore/content/group/sodexo` only. New items under those two paths are added. Changed items are updated. Items removed in Sitecore are removed from the YAML. The next seed run on another environment creates any item that is in the YAML and missing there. Field edits to items that already exist are applied only with `-Reset`. Content outside those two paths, including Modern Recipe and Comunicare, is not pulled. The portal shell is pushed by the seed and is not pulled: portal setup owns the pages it creates after the shell.
+A later `-Pull` rewrites that YAML from Sitecore for `/sitecore/content/group/shared` and `/sitecore/content/group/sodexo` only. New items under those two paths are added. Changed items are updated. Items removed in Sitecore are removed from the YAML. The next seed run on another environment creates any item that is in the YAML and missing there. Channels creates the site items first, with the Empty site templates. The seed writes the YAML field values onto those items while Home still uses that Empty template, and while Page Designs still has no template mapping. After that, field edits to items that already exist are applied only with `-Reset`. Content outside those two paths, including Modern Recipe and Comunicare, is not pulled. The portal shell is pushed by the seed and is not pulled: portal setup owns the pages it creates after the shell.
 
 ### Commands
 
@@ -57,32 +57,45 @@ dotnet sitecore ser pull -i Core.Project -n sodexo
 
 Do not run this push against the environment this branch was pulled from. The library paths on that environment are still the previous names.
 
-**Channels, then the content seed.** Channels lists collections and sites from the Sites API. The seed calls that API first (`group` / `shared`, `group` / `sodexo`, `marketing` / `sodexo-brand-hub`), then pushes the YAML. Shared is applied before Sodexo so links from Sodexo to shared items resolve. The portal shell is applied last.
+**Brands, collections, and sites.** `authoring/setup/catalog.json` lists each brand, then its Sitecore collections, then the sites in each collection. Sodexo is the first brand. Its collections stay `group` (`shared`, `sodexo`) and `marketing` (`sodexo-brand-hub`). A new brand uses a lowercase id (`loreal`, `chanel`, `comexposium`) and collection ids `<brand>-<division>` (`loreal-marketing`).
+
+`authoring/setup/setup.ps1` creates every brand by default. `-Brand`, `-Collection`, and `-Site` limit the run. The script registers the selected collections and sites with Channels, pushes their seed YAML, then runs each selected site's setup script.
+
+**Channels, then the content seed.** Channels lists collections and sites from the Sites API. The seed calls that API first, then pushes the YAML. For Sodexo, shared is applied before Sodexo so links from Sodexo to shared items resolve. The portal shell is applied last.
+
+The Sites API does not accept the interactive `dotnet sitecore cloud login`. In Deploy, open the environment, then **Credentials → Environment → Create credentials → Automation**. Set `XMC_CLIENT_ID` and `XMC_CLIENT_SECRET` in the same PowerShell session as the seed. An organization-level client is rejected.
 
 On an environment where the seed already created those items, Channels cannot adopt them. Delete `/sitecore/content/group` and `/sitecore/content/marketing` in Content Editor, then run the seed again. The API recreates the collection and site records, and the seed puts the pages back.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo
-powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Publish
-powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Reset
-powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Reset -Publish
+$env:XMC_CLIENT_ID = "<automation client id>"
+$env:XMC_CLIENT_SECRET = "<automation client secret>"
+powershell -ExecutionPolicy Bypass -File authoring/setup/setup.ps1 -Environment sodexo
+powershell -ExecutionPolicy Bypass -File authoring/setup/setup.ps1 -Environment sodexo -Publish
+powershell -ExecutionPolicy Bypass -File authoring/setup/setup.ps1 -Environment sodexo -Brand sodexo
+powershell -ExecutionPolicy Bypass -File authoring/setup/setup.ps1 -Environment sodexo -Brand sodexo -Collection marketing
+powershell -ExecutionPolicy Bypass -File authoring/setup/setup.ps1 -Environment sodexo -Reset -Publish
 powershell -ExecutionPolicy Bypass -File authoring/seed/seed-content.ps1 -Environment sodexo -Pull
 ```
 
 | Command | Reads or writes | What it does |
 |---|---|---|
-| `seed-content.ps1` | Writes Sitecore | Creates or updates the `group` collection item, then creates missing shared items, missing Sodexo items, and the missing `marketing` / `sodexo-brand-hub` shell. Shared, Sodexo, and the portal shell are left as they are when they already exist. |
+| `setup.ps1` | Writes Sitecore | Creates every brand in the catalog: Channels, seed YAML, then each site setup. `-Brand`, `-Collection`, and `-Site` limit the run. |
+| `seed-content.ps1` | Writes Sitecore | Same Channels and YAML steps, without the site setup scripts. Writes the YAML onto the items Channels created, then creates missing seed items and leaves existing ones. |
 | `-Publish` | Writes Sitecore | Same push, then publishes the items the push touched. Has no effect together with `-Pull`. |
 | `-Reset` | Writes Sitecore | Writes the YAML field values onto seed items that already exist, and creates items that are missing. Does not delete items authors added. Cannot be combined with `-Pull`. |
 | `-Pull` | Writes YAML | Refreshes `authoring/seed/shared` and `authoring/seed/sodexo` from Sitecore. Does not pull the library, the `group` item, or the portal shell. |
 
 Run the seed push against a fresh environment. `-Pull` is the command to run against the environment where authors changed content, when those changes should become the next seed.
 
-**Portal setup.** Run this after the seed. `XMC_ENV` is the same CLI connection name as `-Environment` on the seed script. The defaults are collection `marketing` and site `sodexo-brand-hub`.
+**Portal setup.** Run this after the seed. `XMC_ENV` is the same CLI connection name as `-Environment` on the seed script. The defaults are collection `marketing` and site `sodexo-brand-hub`. The command creates items that are missing and leaves existing items as they are. `-Reset` writes the setup values onto items that already exist. `-Publish` publishes the templates, renderings, and site the setup touched.
 
 ```bash
 export XMC_ENV=<connection-name>
 node tools/sodexo-brand-hub-setup.mjs
+node tools/sodexo-brand-hub-setup.mjs -Publish
+node tools/sodexo-brand-hub-setup.mjs -Reset
+node tools/sodexo-brand-hub-setup.mjs -Reset -Publish
 ```
 
 ### 1. Deploy from SitecoreAI
@@ -90,8 +103,7 @@ node tools/sodexo-brand-hub-setup.mjs
 1. Create an empty environment and leave the content tree alone.
 2. Connect this repository in the SitecoreAI Deploy app and deploy.
 3. Confirm `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core` exist. The content tree has no `group` site yet.
-4. Apply the content seed with `-Publish`. The seed registers the collections and sites with Channels, then pushes the YAML.
-5. From the repository root, with `XMC_ENV` set to the CLI connection name, run `node tools/sodexo-brand-hub-setup.mjs`. The seed has already created `marketing` / `sodexo-brand-hub`. The setup fills templates, renderings, pages, and publishes. It does not read the YAML itself.
+4. Run `authoring/setup/setup.ps1 -Environment <connection-name> -Publish`. It registers the catalog collections and sites with Channels, writes the seed YAML onto the items Channels created, then runs each site setup, including `sodexo-brand-hub`. A later run leaves items that already exist. `-Reset` writes the seed and setup values back. `-Brand`, `-Collection`, and `-Site` limit the run.
 
 Host setup for each app is in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy) and [examples/portal/README.md](examples/portal/README.md#deploy).
 

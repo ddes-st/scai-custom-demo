@@ -5,6 +5,7 @@
  *   node tools/align-seed-ids.mjs apply
  *   node tools/align-seed-ids.mjs restore
  */
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -67,8 +68,8 @@ async function walk(path) {
   live.set(path.toLowerCase(), guid(data.item.itemId));
   for (const child of data.item.children?.nodes ?? []) await walk(child.path);
 }
-await walk("/sitecore/content/group");
-await walk("/sitecore/content/marketing");
+const selection = JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL("./setup-catalog.mjs", import.meta.url))], { encoding: "utf8" }));
+for (const collection of selection.collections) await walk(`/sitecore/content/${collection.id}`);
 
 const files = walkFiles(seedRoot);
 const idMap = new Map();

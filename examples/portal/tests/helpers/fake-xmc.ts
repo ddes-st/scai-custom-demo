@@ -11,7 +11,7 @@ interface Item { id: string; name: string; parent: string | null; template: stri
 
 // "{A1B2…}", "a1b2-…" and the API's own dashless "a1b2…" are the same id
 const norm = (id: string) => { const h = id.replace(/[{}-]/g, "").toUpperCase(); return /^[0-9A-F]{32}$/.test(h) ? `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}` : id.replace(/[{}]/g, "").toUpperCase(); };
-const SHARED_FIELDS = /^(__Renderings|__Masters|__Display name|__Sortorder|Type|Title|Source|Shared|componentName|Datasource Template|Datasource Location|Parameters Template|__Base template|__Long description|Key|SetupState|PortalHead|StartItem|TargetHostName)$/;
+const SHARED_FIELDS = /^(__Renderings|__Masters|__Display name|__Sortorder|Type|Title|Source|Shared|componentName|Datasource Template|Datasource Location|Parameters Template|__Base template|__Long description|Key|SetupState|PortalHead|StartItem|TargetHostName|Signature|PartialDesigns|TemplatesMapping|Page Design)$/;
 
 export function fakeXmc(collection: string, site: string) {
   const items = new Map<string, Item>();
@@ -50,7 +50,7 @@ export function fakeXmc(collection: string, site: string) {
   ensurePath(`sitecore/templates/Project/${collection}/Page/__Standard Values`, undefined, { __Renderings: '<r><d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{96E5F4BA-A2CF-4A4C-A4E7-64DA88226362}" /></r>' });
   ensurePath(`sitecore/layout/Renderings/Project/${collection}`);
   const addSite = (name: string) => {
-    for (const p of ["Home", "Settings", `Settings/Site Grouping/${name}`, "Data", "Presentation/Available Renderings", "Dictionary"]) ensurePath(`sitecore/content/${collection}/${name}/${p}`);
+    for (const p of ["Home", "Settings", `Settings/Site Grouping/${name}`, "Data", "Presentation/Available Renderings", "Presentation/Partial Designs", "Presentation/Page Designs", "Dictionary"]) ensurePath(`sitecore/content/${collection}/${name}/${p}`);
     // a Home made by the site template: the setup recreates it as a Portal Home Page
   };
   addSite(site);

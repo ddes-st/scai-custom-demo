@@ -1,14 +1,21 @@
 /**
  * Portal setup from the command line — the same steps as the Portal setup wizard (/portal-setup),
- * both from examples/portal/src/lib/portal/setup/core.mjs. Creates (idempotently) the templates,
- * renderings, datasources, Portal Settings, page tree, partners, dictionary and language versions,
- * then publishes. Re-running updates fields in place.
+ * both from examples/portal/src/lib/portal/setup/core.mjs. Creates the templates, renderings,
+ * datasources, Portal Settings, page tree, partners, dictionary and language versions that are
+ * missing. Items that already exist are left as they are.
  *
  * Auth: the Sitecore CLI's cloud login (.sitecore/user.json → xmCloud.accessToken) and the
  * connected authoring environment (first endpoint with a sitecorecloud.io host).
  *
  *   DOTNET_ROLL_FORWARD=Major dotnet sitecore cloud login && dotnet sitecore cloud environment connect ...
- *   node tools/sodexo-brand-hub-setup.mjs [--no-publish]
+ *   node tools/sodexo-brand-hub-setup.mjs
+ *   node tools/sodexo-brand-hub-setup.mjs -Publish
+ *   node tools/sodexo-brand-hub-setup.mjs -Reset
+ *   node tools/sodexo-brand-hub-setup.mjs -Reset -Publish
+ *
+ * -Publish publishes the templates, renderings and site this setup touched.
+ * -Reset writes the setup field values onto items that already exist, and creates items that are missing.
+ * Without -Reset, an item that already exists is left unchanged.
  *
  * Environment options (all optional):
  *   XMC_ENV                     name of the connected environment to use (.sitecore/user.json), when several are connected
@@ -58,8 +65,14 @@ function headEnv() {
   } catch { return {}; }
 }
 
+const args = process.argv.slice(2);
+const flag = (...names) => names.some((name) => args.includes(name));
+const PUBLISH = flag("-Publish", "--publish") && !flag("--no-publish");
+const RESET = flag("-Reset", "--reset");
+
 async function main() {
   console.log(`Authoring API: ${API}`);
+  console.log(RESET ? "Portal setup: reset existing items" : "Portal setup: create missing items only");
   const env = headEnv();
   const edge = async (query) => {
     const r = await fetch(env.EDGE_GRAPHQL_URL, { method: "POST", headers: { "Content-Type": "application/json", "X-GQL-Token": env.EDGE_TOKEN }, body: JSON.stringify({ query }) });
@@ -93,7 +106,8 @@ async function main() {
       force: process.env.PORTAL_SETUP_FORCE === "1",
       // the site's portal deployment (Portal Settings → PortalHead, read by the hub app)
       headUrl: process.env.PORTAL_HEAD_URL || (process.env.PORTAL_PUBLIC_HOST ? `https://${process.env.PORTAL_PUBLIC_HOST.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : ""),
-      publish: !process.argv.includes("--no-publish"),
+      publish: PUBLISH,
+      reset: RESET,
       marketplaceAppId: process.env.MARKETPLACE_APP_ID,
       publicHost: process.env.PORTAL_PUBLIC_HOST,
       trackUsage: process.env.PORTAL_TRACK_USAGE != null ? /^(1|true)$/i.test(process.env.PORTAL_TRACK_USAGE) : undefined,
@@ -103,7 +117,7 @@ async function main() {
   if (process.env.PORTAL_EDITING_URL) {
     console.log("\n[9] rendering host");
     await registerRenderingHost({ gql, log: (line) => console.log(line) }, { name: process.env.PORTAL_EDITING_HOST || `${summary.site}-editing`, url: process.env.PORTAL_EDITING_URL, collection: summary.collection, site: summary.site, useForSite: true });
-    if (!process.argv.includes("--no-publish")) await gql(`mutation($i:PublishItemInput!){ publishItem(input:$i){ operationId } }`, { i: { rootItemPath: `${summary.sitePath}/Settings`, languages: summary.languages, publishSubItems: true, publishRelatedItems: false, publishItemMode: "SMART", targetDatabases: ["experienceedge"] } });
+    if (PUBLISH) await gql(`mutation($i:PublishItemInput!){ publishItem(input:$i){ operationId } }`, { i: { rootItemPath: `${summary.sitePath}/Settings`, languages: summary.languages, publishSubItems: true, publishRelatedItems: false, publishItemMode: "SMART", targetDatabases: ["experienceedge"] } });
   }
 }
 

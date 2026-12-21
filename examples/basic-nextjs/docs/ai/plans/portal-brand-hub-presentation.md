@@ -1,0 +1,85 @@
+# Portal brand-hub presentation plan
+
+Recorded 2026-12-21. `group/sodexo` and `group/shared` are in good shape. This plan is the remaining seed and setup work for `marketing` / `sodexo-brand-hub`.
+
+## What the Page Editor shows today
+
+The editing host is deployed. Home still does not match the brand hub that the `sodexo` branch and the connected instance rendered.
+
+Expected Home:
+
+- Purple header with Brand portal, Assets, Products, Brands, Campaigns, Collections, News, Guidelines
+- Search hero: “What are you making today?”
+- Start from the job
+- Our brands
+- New and approved
+- Footer CTA: “This is what good looks like”
+
+Current Home:
+
+- Header and footer placeholders are empty
+- Main content is the brand-hub component list, still in placeholder or error state
+- Media library and Brand grid report “Experience Edge didn't answer”
+- Guide banner shows “[No text in field]” and a placeholder image
+- Partial Designs and Page Designs folders exist and are empty
+- Portal Home Page, Section Page, and Detail Page standard values carry only the empty layout device
+- Home `__Final Renderings` is empty and the page `Page Design` field is empty
+
+The seed creates the page data templates. The portal setup was written to put header and footer on those templates’ standard values, and to skip Partial Designs. CreateOnly then left the standard values as the empty layout created with the templates. Pages therefore have main content and no chrome.
+
+## Best-practice model
+
+Use the same SXA presentation model as `group/sodexo`:
+
+1. Partial Design `Header` (`fd2059fd`) holds the Portal Header rendering in `headless-header`.
+2. Partial Design `Footer` (`fd2059fd`) holds the Portal Footer rendering in `headless-footer`.
+3. Page Design `Default` (`1105b8f8`) lists those two partials.
+4. `TemplatesMapping` on the Page Designs folder assigns Portal Home Page, Portal Section Page, and Portal Detail Page to that design.
+5. Template standard values keep the layout id. Section pages keep the compact hero. Header and footer stay off the standard values so they are not rendered twice.
+6. Page `__Renderings` stay deltas in `headless-main`.
+7. Each site, including a microsite, owns its Partial Designs. A microsite Header points at that site’s header datasource.
+
+Foundation template ids `BF680756` and `EBCFFAE1` are the wrong masters for this environment. Live Partial Designs and Page Designs folders accept `fd2059fd` and `1105b8f8`.
+
+## Setup changes
+
+- Create the missing Partial Designs, Page Design, and `TemplatesMapping`.
+- Repair unfinished standard-value layouts even in CreateOnly: empty device, or a layout that still places header and footer.
+- Repair empty partial layouts and an empty `PartialDesigns` list in CreateOnly. Leave authored layouts alone.
+- Write `Page Design` on existing pages when that field is empty.
+- Point the chrome check at the partial designs. Fail the check when Header, Footer, or `TemplatesMapping` is missing.
+- Bump `COLLECTION_VERSION` because the standard-value layouts changed.
+
+Do not run a full `setup.ps1 -Reset`. That would write the seed Home shell onto the live Portal Home Page. Re-run portal setup without `-Reset`, then publish.
+
+## Verification
+
+CreateOnly publish on Factory Demo, 2026-12-21:
+
+- Header and Footer partials use template `fd2059fd` and hold the portal datasources in `headless-header` and `headless-footer`
+- Default Page Design uses template `1105b8f8` and lists both partials
+- `TemplatesMapping` assigns Portal Home Page, Portal Section Page, and Portal Detail Page to that design
+- Home Page and Detail Page standard values have the layout id and no header or footer
+- Section Page standard values keep the compact hero
+- Home `Page Design` points at Default; the Home layout delta still has the brand-hub main components
+- Page `__Final Renderings` stays empty, which is normal for SXA: partials merge at render time
+
+Reload Pages on the brand-hub Home to confirm the header and footer. Pages login is required for that visual check.
+
+## Theme and body column
+
+Live Portal Settings Theme fields were empty after CreateOnly setup. The head then used `FALLBACK_ACCENT` `#9528e6`, which is the bright purple on the current Home. The earlier brand hub used the deeper indigo `#3c1f8b`. Setup now writes that accent when Accent is empty, including CreateOnly.
+
+The earlier Home body sat on the default cream canvas `#e7e3da`. The hub-bar shell had forced a white background, so restoring the header also switched the body to white. The hub-bar shell now uses `--site-canvas`.
+
+Body sections are a 1240px centered column. Editor notices and other blocks that are not `.portal-section` stayed full width. The brand-hub stylesheet now puts those blocks in the same column. Header, search hero, overlay cards, compact hero, and the guide banner stay full bleed.
+
+## Separate from presentation
+
+“Experience Edge didn't answer” on Media library and Brand grid is a Content Hub / Experience Edge loader failure. `examples/portal/.env.local` is missing in this workspace. Recheck those sections after the presentation publish. Empty picks and the guide banner image can stay empty until Content Hub Edge answers.
+
+## Out of scope
+
+- `group/sodexo` and `group/shared` seed repair
+- Site-builder pipeline work in `site-builder.md`
+- Phase 3 modern-recipe and WSA / comunicare

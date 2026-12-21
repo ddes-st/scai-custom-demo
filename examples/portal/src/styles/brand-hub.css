@@ -10,7 +10,7 @@
   max-width: none;
   min-height: 100vh;
   padding: 0;
-  background: #fff;
+  background: var(--site-canvas, #e7e3da);
 }
 
 .site-topbar.hub-bar {
@@ -230,10 +230,15 @@
   color: #1a1228;
 }
 
-/* Sections sit in the column once the shell itself is full-bleed. */
+/* Sections sit in the column once the shell itself is full-bleed.
+   Editor notices and other body blocks use the same column: a Content Hub error
+   used to render as a full-width notice because it is not a .portal-section. */
 .site-shell:has(.hub-bar) .portal-section:not(.ch-items-overlay),
 .site-shell:has(.hub-bar) .hub-brands,
-.site-shell:has(.hub-bar) .hub-chips {
+.site-shell:has(.hub-bar) .hub-chips,
+.site-shell:has(.hub-bar) .portal-editor-notice,
+.site-shell:has(.hub-bar) .portal-empty,
+.site-shell:has(.hub-bar) #content > *:not(.variant-search):not(.ch-items-overlay):not(.site-banner-guide):not(.site-index-hero):not(:has(.variant-search)):not(:has(.ch-items-overlay)):not(:has(.site-banner-guide)):not(:has(.site-index-hero)) {
   width: min(1240px, 100%);
   margin-inline: auto;
   padding-inline: 20px;

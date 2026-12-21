@@ -6,7 +6,7 @@ Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub port
 
 `xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. The `marketing` / `sodexo-brand-hub` shell is in `authoring/seed/portal`, so a deploy does not create it. The content seed does.
 
-After the host is running, run the content seed, then `node tools/sodexo-brand-hub-setup.mjs` from the repository root. The seed creates the `marketing` collection and the `sodexo-brand-hub` site. The setup fills that site and publishes it. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
+After the host is running, run `authoring/setup/setup.ps1 -Publish` from the repository root. That creates the catalog brands, including `marketing` / `sodexo-brand-hub`, and then runs the portal setup. The portal setup can also be run alone with `node tools/sodexo-brand-hub-setup.mjs -Publish`. The seed creates the `marketing` collection and the `sodexo-brand-hub` site. The setup creates the missing items on that site and publishes them. A later run leaves items that already exist. `-Reset` writes the setup values back. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
 
 ### Run locally
 

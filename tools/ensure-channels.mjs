@@ -6,7 +6,10 @@
  *   node tools/ensure-channels.mjs
  *
  * XMC_ENV is the CLI connection name when several environments are connected.
- * Auth is the Sitecore CLI login (.sitecore/user.json).
+ * XMC_BRAND, XMC_COLLECTION and XMC_SITE limit the run to that part of authoring/setup/catalog.json.
+ * The Sites API needs an environment automation client: XMC_CLIENT_ID and
+ * XMC_CLIENT_SECRET. The interactive CLI login is used only to find the
+ * environment and to read the content tree.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -14,11 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 
-const SITES = [
-  { collection: "group", collectionDisplay: "Group", site: "shared", display: "Shared", host: "group-shared.internal", renderingHost: "basic-nextjs", pos: "shared" },
-  { collection: "group", collectionDisplay: "Group", site: "sodexo", display: "Sodexo.com", host: "sodexo-group.vercel.app", renderingHost: "basic-nextjs", pos: "sodexo" },
-  { collection: "marketing", collectionDisplay: "Marketing", site: "sodexo-brand-hub", display: "Sodexo Brand Hub", host: "sodexo-brand-hub.internal", renderingHost: "portal", pos: "sodexo-brand-hub" },
-];
+const SITES = JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL("./setup-catalog.mjs", import.meta.url))], { cwd: repo, encoding: "utf8" })).sites;
 
 const user = JSON.parse(readFileSync(new URL("../.sitecore/user.json", import.meta.url), "utf8"));
 const xm = user.endpoints?.xmCloud;
@@ -41,20 +40,34 @@ if (!environmentId) {
 }
 if (!environmentId) throw new Error(`No SitecoreAI environment matches ${cmHost}. Set XMC_ENVIRONMENT_ID.`);
 
-const refreshed = await fetch(`${xm.authority.replace(/\/$/, "")}/oauth/token`, {
-  method: "POST",
-  headers: { "Content-Type": "application/x-www-form-urlencoded" },
-  body: new URLSearchParams({
-    grant_type: "refresh_token",
-    refresh_token: xm.refreshToken,
-    client_id: xm.clientId,
-    audience: "https://api.sitecorecloud.io",
-    ...(xm.refreshTokenParameters?.organization_id ? { organization_id: xm.refreshTokenParameters.organization_id } : {}),
-  }),
-});
-if (!refreshed.ok) throw new Error(`Could not refresh the Sites API token (${refreshed.status}). Run \`dotnet sitecore cloud login\` again.`);
-const token = (await refreshed.json()).access_token;
+const authority = xm.authority.replace(/\/$/, "");
+async function sitesToken() {
+  const clientId = process.env.XMC_CLIENT_ID;
+  const clientSecret = process.env.XMC_CLIENT_SECRET;
+  const body = clientId && clientSecret
+    ? { grant_type: "client_credentials", client_id: clientId, client_secret: clientSecret, audience: "https://api.sitecorecloud.io" }
+    : {
+        grant_type: "refresh_token",
+        refresh_token: xm.refreshToken,
+        client_id: xm.clientId,
+        audience: xm.audience || "https://api.sitecorecloud.io",
+        ...(xm.refreshTokenParameters?.organization_id ? { organization_id: xm.refreshTokenParameters.organization_id } : {}),
+      };
+  const response = await fetch(`${authority}/oauth/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(body),
+  });
+  if (!response.ok) {
+    throw new Error(clientId
+      ? `Automation client login failed (${response.status}). Check XMC_CLIENT_ID and XMC_CLIENT_SECRET. Create the client on the environment, not the organization.`
+      : `Could not refresh the CLI token (${response.status}). Run \`dotnet sitecore cloud login\` again.`);
+  }
+  return (await response.json()).access_token;
+}
+const token = await sitesToken();
 const api = "https://xmapps-api.sitecorecloud.io";
+const usingAutomationClient = !!(process.env.XMC_CLIENT_ID && process.env.XMC_CLIENT_SECRET);
 
 async function sitesApi(method, path, body) {
   const url = new URL(path, api);
@@ -65,8 +78,20 @@ async function sitesApi(method, path, body) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await response.text();
-  const payload = text ? JSON.parse(text) : null;
-  if (!response.ok) throw new Error(`${method} ${path} → ${response.status} ${payload?.detail || payload?.title || text}`);
+  let payload = null;
+  try { payload = text ? JSON.parse(text) : null; } catch { payload = null; }
+  if (response.status === 401) {
+    console.error(usingAutomationClient
+      ? "The Sites API rejected XMC_CLIENT_ID (401). Create the automation client on the environment (Deploy → the environment → Credentials → Environment → Automation), not on the organization."
+      : "The Sites API rejected the interactive Sitecore CLI login (401). Channels registration needs an environment automation client.\nIn Deploy, open this environment → Credentials → Environment → Create credentials → Automation, then run the seed again with XMC_CLIENT_ID and XMC_CLIENT_SECRET set in that PowerShell session.");
+    process.exit(1);
+  }
+  if (!response.ok) {
+    const fields = payload?.errors
+      ? Object.entries(payload.errors).map(([field, messages]) => `${field}: ${[].concat(messages).join(", ")}`).join("; ")
+      : "";
+    throw new Error(`${method} ${path} → ${response.status} ${fields || payload?.detail || payload?.title || text}`);
+  }
   return payload;
 }
 
@@ -94,15 +119,22 @@ async function authoringItem(path) {
 }
 
 console.log(`Channels environment ${environmentId}`);
+const blocked = [];
 let collections = list(await sitesApi("GET", "/api/v1/collections"));
 for (const name of [...new Set(SITES.map((site) => site.collection))]) {
   if (collections.some((collection) => collection.name === name)) {
     console.log(`= collection ${name}`);
     continue;
   }
+  const contentPath = `/sitecore/content/${name}`;
+  if (await authoringItem(contentPath)) {
+    blocked.push(contentPath);
+    console.log(`! ${contentPath} is already in the content tree, so Channels cannot adopt it.`);
+    continue;
+  }
   const display = SITES.find((site) => site.collection === name).collectionDisplay;
   console.log(`+ collection ${name}`);
-  const created = await sitesApi("POST", "/api/v1/collections", { name, displayName: display });
+  const created = await sitesApi("POST", "/api/v1/collections", { name, displayName: display, description: display });
   if (created.handle) await waitForJob(created.handle);
   collections = list(await sitesApi("GET", "/api/v1/collections"));
 }
@@ -113,8 +145,8 @@ if (!template?.id) throw new Error("No site template is available in this enviro
 console.log(`Site template: ${template.name}`);
 
 let sites = list(await sitesApi("GET", "/api/v1/sites"));
-const blocked = [];
 for (const site of SITES) {
+  if (blocked.includes(`/sitecore/content/${site.collection}`)) continue;
   const collection = collections.find((item) => item.name === site.collection);
   if (!collection) throw new Error(`Collection ${site.collection} was not created.`);
   if (sites.some((item) => item.name === site.site && item.collectionId === collection.id)) {

@@ -1,0 +1,82 @@
+{
+  "naming": {
+    "brand": "lowercase brand or organization id, for example sodexo, loreal, chanel, comexposium",
+    "collection": "Sitecore site collection. Sodexo keeps group and marketing. A new brand uses <brand>-<division>, for example loreal-marketing.",
+    "site": "site name under the collection, for example sodexo, shared, sodexo-brand-hub"
+  },
+  "brands": [
+    {
+      "id": "sodexo",
+      "name": "Sodexo",
+      "collections": [
+        {
+          "id": "group",
+          "name": "Group",
+          "modules": [
+            {
+              "name": "Core.Content",
+              "file": "authoring/seed/content/content.module.json",
+              "reset": false,
+              "pull": false
+            },
+            {
+              "name": "Core.Shared",
+              "file": "authoring/seed/shared/shared.module.json",
+              "reset": true,
+              "pull": true,
+              "requires": ["Core.Content"]
+            },
+            {
+              "name": "Core.Sodexo",
+              "file": "authoring/seed/sodexo/sodexo.module.json",
+              "reset": true,
+              "pull": true,
+              "requires": ["Core.Content", "Core.Shared"]
+            }
+          ],
+          "sites": [
+            {
+              "id": "shared",
+              "name": "Shared",
+              "host": "group-shared.internal",
+              "renderingHost": "basic-nextjs",
+              "pos": "shared",
+              "modules": ["Core.Content", "Core.Shared"]
+            },
+            {
+              "id": "sodexo",
+              "name": "Sodexo.com",
+              "host": "sodexo-group.vercel.app",
+              "renderingHost": "basic-nextjs",
+              "pos": "sodexo",
+              "modules": ["Core.Content", "Core.Shared", "Core.Sodexo"]
+            }
+          ]
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing",
+          "modules": [
+            {
+              "name": "Core.Portal",
+              "file": "authoring/seed/portal/portal.module.json",
+              "reset": true,
+              "pull": false
+            }
+          ],
+          "sites": [
+            {
+              "id": "sodexo-brand-hub",
+              "name": "Sodexo Brand Hub",
+              "host": "sodexo-brand-hub.internal",
+              "renderingHost": "portal",
+              "pos": "sodexo-brand-hub",
+              "modules": ["Core.Portal"],
+              "setup": "tools/sodexo-brand-hub-setup.mjs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
