@@ -128,9 +128,12 @@ describe("setup runs (in-memory Authoring API)", () => {
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
     const settings = x.byPath(`sitecore/content/${COL}/portal-veltrane/Settings/Portal Settings`)!;
     assert.equal(fieldOf(settings, "Accent"), "#3c1f8b");
+    assert.equal(JSON.parse(fieldOf(settings, "ThemeVars") || "{}")["--site-canvas"], "#ffffff");
     settings.langs.get("en")!.set("Accent", "#112233");
+    settings.langs.get("en")!.set("ThemeVars", JSON.stringify({ "--site-canvas": "#eeeeee" }));
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false, publish: false } });
     assert.equal(fieldOf(settings, "Accent"), "#112233");
+    assert.equal(JSON.parse(fieldOf(settings, "ThemeVars"))["--site-canvas"], "#eeeeee");
   });
   test("the portal setup creates Header and Footer partials and maps the page templates", async () => {
     const x = fakeXmc(COL, "portal-veltrane");
@@ -147,6 +150,26 @@ describe("setup runs (in-memory Authoring API)", () => {
     assert.equal(design?.shared.get("PartialDesigns"), `{${header!.id}}|{${footer!.id}}`);
     assert.ok(mapping.toUpperCase().includes(homeTpl.id.toUpperCase()));
     assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("Page Design"), `{${design!.id}}`);
+    const pageTpl = x.byPath(`sitecore/templates/Project/${COL}/Page`)!;
+    const sectionTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page`)!;
+    const detailTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page`)!;
+    assert.ok(mapping.toUpperCase().includes(pageTpl.id.toUpperCase()));
+    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}`);
+    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
+    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page/__Standard Values`)!.shared.get("__Masters") ?? "", "");
+    assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("__Masters"), `{${sectionTpl.id}}`);
+    assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home/sales`)!.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
+  });
+  test("standard values without an English version still get the page design layout and insert options", async () => {
+    const x = fakeXmc(COL, "portal-veltrane");
+    x.byPath(`sitecore/templates/Project/${COL}/Page/__Standard Values`)!.langs.delete("en");
+    await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
+    const pageSv = x.byPath(`sitecore/templates/Project/${COL}/Page/__Standard Values`)!;
+    const sectionTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page`)!;
+    const detailTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page`)!;
+    assert.ok(pageSv.langs.has("en"));
+    assert.equal(pageSv.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
+    assert.match(pageSv.shared.get("__Renderings") ?? "", /\bl="\{[0-9A-F-]+\}"/i);
   });
   test("create-only leaves an existing rendering; reset writes the setup value back", async () => {
     const x = fakeXmc(COL, "portal-veltrane");

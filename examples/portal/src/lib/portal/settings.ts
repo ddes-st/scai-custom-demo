@@ -28,13 +28,15 @@ export interface PortalSettings {
   fromSitecore: boolean;
   /** The Theme section as authored (empty strings = not set; see lib/portal/theme.ts for the resolution). */
   theme: PortalThemeSettings;
+  /** Header datasource Chrome. `bar` is the brand-hub chrome, whose default canvas is white. */
+  chrome: string;
 }
 
 /** Theme section as authored: Accent, FontSerif/Sans/Mono, BrandBookLayout and ThemeVars (JSON of CSS token → value, written by the theme editor app). */
 export interface PortalThemeSettings { accent: string; fonts: { serif: string; sans: string; mono: string }; brandBookLayout: string; vars: Record<string, string> }
 const EMPTY_THEME: PortalThemeSettings = { accent: "", fonts: { serif: "", sans: "", mono: "" }, brandBookLayout: "", vars: {} };
 
-interface RawSettings { rootPath: string; brandScope: string[]; trackUsage: boolean; usageSiteLabel: string; siteMode: string; found: boolean; theme: PortalThemeSettings }
+interface RawSettings { rootPath: string; brandScope: string[]; trackUsage: boolean; usageSiteLabel: string; siteMode: string; found: boolean; theme: PortalThemeSettings; chrome: string }
 
 const SITE_ROOT_QUERY = `query($site: String!, $language: String!) {
   layout(site: $site, routePath: "/", language: $language) { item { path parent { path } } }
@@ -55,7 +57,7 @@ export async function siteRootPath(site: string, language: string): Promise<stri
   return item?.parent?.path || (item?.path ? item.path.replace(/\/[^/]+$/, "") : "");
 }
 
-const emptyRaw = (): RawSettings => ({ rootPath: "", brandScope: [], trackUsage: false, usageSiteLabel: "", siteMode: "public", found: false, theme: { ...EMPTY_THEME, fonts: { ...EMPTY_THEME.fonts }, vars: {} } });
+const emptyRaw = (): RawSettings => ({ rootPath: "", brandScope: [], trackUsage: false, usageSiteLabel: "", siteMode: "public", found: false, theme: { ...EMPTY_THEME, fonts: { ...EMPTY_THEME.fonts }, vars: {} }, chrome: "" });
 
 /** THROWS when SitecoreAI doesn't answer (never cached); found=false only when the item really isn't there. */
 async function loadSettingsUncached(site: string, language: string): Promise<RawSettings> {
@@ -72,6 +74,10 @@ async function loadSettingsUncached(site: string, language: string): Promise<Raw
   out.siteMode = (fields.get("SiteMode") ?? "").trim().toLowerCase() === "gated" ? "gated" : "public";
   const t = (n: string) => (fields.get(n) ?? "").trim();
   out.theme = { accent: t("Accent"), fonts: { serif: t("FontSerif"), sans: t("FontSans"), mono: t("FontMono") }, brandBookLayout: t("BrandBookLayout").toLowerCase(), vars: parseThemeVars(t("ThemeVars")) };
+  try {
+    const header = await xmcQuery<{ item?: { fields?: Array<{ name: string; value: string }> } }>(SETTINGS_QUERY, { path: `${out.rootPath}/Data/Portal Header/Header`, language });
+    out.chrome = (header?.item?.fields ?? []).find((f) => f.name === "Chrome")?.value?.trim().toLowerCase() ?? "";
+  } catch { out.chrome = ""; }
   return out;
 }
 
@@ -91,5 +97,6 @@ export async function getPortalSettings(site = "", language = scConfig.defaultLa
     rootPath: raw.rootPath,
     fromSitecore: raw.found,
     theme: raw.theme,
+    chrome: raw.chrome ?? "",
   };
 }

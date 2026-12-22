@@ -74,6 +74,30 @@ The earlier Home body sat on the default cream canvas `#e7e3da`. The hub-bar she
 
 Body sections are a 1240px centered column. Editor notices and other blocks that are not `.portal-section` stayed full width. The brand-hub stylesheet now puts those blocks in the same column. Header, search hero, overlay cards, compact hero, and the guide banner stay full bleed.
 
+## Page data templates
+
+The portal uses three page templates, all inheriting the collection Page template:
+
+- Portal Home Page: the site Home. Insert options are Portal Section Page.
+- Portal Section Page: listing and hub pages. Insert options are Portal Section Page and Portal Detail Page, so a Sales kit section can hold nested sections and a listing can hold its detail wildcard.
+- Portal Detail Page: Content Hub entity pages and `*` wildcards. These are leaves, so insert options stay empty.
+
+`TemplatesMapping` assigns Default to those three templates and to the collection Page template. A leftover Page item still gets the header and footer. The collection Page standard values also get the layout id and the section and detail insert options.
+
+CreateOnly repairs insert options when they are empty, still the inherited Foundation Base Page, or still the earlier setup value. Authored insert options stay.
+
+The collection Page standard-values item can exist without an English version. Setup adds that version before it writes the layout and insert options. Detail Page insert options stay empty on purpose: Pages shows that as NONE SET. Publish includes the collection Page template, because that template sits beside the Portal folder.
+
+CreateOnly publish on Factory Demo, 2026-12-21, after the English-version repair:
+
+- Collection Page standard values have an English version, the layout id, and Portal Section Page plus Portal Detail Page insert options
+- Portal Home Page insert options are Portal Section Page
+- Portal Section Page insert options are Portal Section Page and Portal Detail Page
+- Portal Detail Page insert options are empty
+- `TemplatesMapping` assigns Default to Page, Portal Home Page, Portal Section Page, and Portal Detail Page
+- Home insert options are Portal Section Page; Sales and nested Sales sections offer Section and Detail; the brands wildcard is a leaf
+- Portal Settings Accent is `#3c1f8b`; ThemeVars stay empty, so the body uses the default cream canvas `#e7e3da`
+
 ## Separate from presentation
 
 “Experience Edge didn't answer” on Media library and Brand grid is a Content Hub / Experience Edge loader failure. `examples/portal/.env.local` is missing in this workspace. Recheck those sections after the presentation publish. Empty picks and the guide banner image can stay empty until Content Hub Edge answers.

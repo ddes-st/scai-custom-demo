@@ -2,7 +2,7 @@ import "server-only";
 import { getPortalSettings } from "./settings";
 import { getGlobalConfig } from "../ch/siteConfig";
 import { env } from "../ch/env";
-import { FONT_FAMILY, THEME_TOKENS, TOKEN_DEFAULTS, sanitizeVars } from "./theme-tokens";
+import { FONT_FAMILY, THEME_TOKENS, tokenDefaults, sanitizeVars } from "./theme-tokens";
 
 /**
  * The portal's look and feel, resolved in this order per value:
@@ -23,7 +23,7 @@ export interface PortalTheme {
   /** The authored overrides only (what the ThemeVars field holds), for the editor. */
   customVars: Record<string, string>;
   /** What applies when a SitecoreAI field is empty (Content Hub's BrandSite.Config, else the defaults) — the editor's "inherit" values. */
-  fallback: { accent: string; fonts: { serif: string; sans: string; mono: string }; brandBookLayout: "tabbed" | "editorial" };
+  fallback: { accent: string; fonts: { serif: string; sans: string; mono: string }; brandBookLayout: "tabbed" | "editorial"; vars: Record<string, string> };
   /** Where each value came from (for the health endpoint / debugging). */
   source: { accent: ThemeSource; fonts: ThemeSource; brandBookLayout: ThemeSource; vars: ThemeSource };
 }
@@ -65,13 +65,14 @@ export async function getPortalTheme(site?: string, language?: string): Promise<
   const brandBookLayout = (layoutOwn || layoutCh || "tabbed") as "tabbed" | "editorial";
 
   const customVars = sanitizeVars(t.vars);
+  const defaults = tokenDefaults(settings.chrome === "bar");
   return {
     accent,
     fonts: { serif, sans, mono },
     brandBookLayout,
-    vars: { ...TOKEN_DEFAULTS, ...customVars },
+    vars: { ...defaults, ...customVars },
     customVars,
-    fallback: { accent: accentFallback, fonts: { serif: fontFallback("serif"), sans: fontFallback("sans"), mono: fontFallback("mono") }, brandBookLayout: (layoutCh || "tabbed") as "tabbed" | "editorial" },
+    fallback: { accent: accentFallback, fonts: { serif: fontFallback("serif"), sans: fontFallback("sans"), mono: fontFallback("mono") }, brandBookLayout: (layoutCh || "tabbed") as "tabbed" | "editorial", vars: defaults },
     source: { accent: accentFrom, fonts: fontsSource, brandBookLayout: layoutOwn ? "sitecoreai" : layoutCh ? "contenthub" : "default", vars: Object.keys(customVars).length ? "sitecoreai" : "default" },
   };
 }
@@ -82,7 +83,7 @@ export async function getPortalTheme(site?: string, language?: string): Promise<
  * stylesheet defaults.
  */
 export function themeCss(theme: PortalTheme): string {
-  const vars = [`--portal-accent: ${theme.accent};`, ...THEME_TOKENS.map((t) => `${t.key}: ${theme.vars[t.key] ?? t.default};`)];
+  const vars = [`--portal-accent: ${theme.accent};`, ...THEME_TOKENS.map((t) => `${t.key}: ${theme.vars[t.key] ?? theme.fallback.vars[t.key] ?? t.default};`)];
   const font = (key: "serif" | "sans" | "mono") => {
     const family = theme.fonts[key];
     if (family && family !== DEFAULT_FONTS[key]) vars.push(`--bgd-${key}: "${family.replace(/"/g, "")}", ${FALLBACKS[key]};`);

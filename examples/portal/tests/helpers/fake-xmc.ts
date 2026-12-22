@@ -67,7 +67,7 @@ export function fakeXmc(collection: string, site: string) {
       itemId: it.id.toLowerCase().replace(/-/g, ""), name: it.name, path: pathOf(it), version: has ? 1 : 0,
       template: { templateId: it.template }, parent: it.parent ? { itemId: it.parent } : null,
       fields: has || it.shared.size ? { nodes: fieldsFor(it, lang, !/excludeStandardFields:true/.test(q)) } : null,
-      children: { nodes: children(it.id).map((c) => ({ name: c.name, path: pathOf(c), itemId: c.id.toLowerCase().replace(/-/g, ""), fields: { nodes: fieldsFor(c, lang, false) } })) },
+      children: { nodes: children(it.id).map((c) => ({ name: c.name, path: pathOf(c), itemId: c.id.toLowerCase().replace(/-/g, ""), template: { name: items.get(norm(c.template))?.name ?? "" }, fields: { nodes: fieldsFor(c, lang, false) } })) },
     };
   };
   const setFields = (it: Item, lang: string, fields: Array<{ name: string; value: string }>) => {
@@ -97,7 +97,14 @@ export function fakeXmc(collection: string, site: string) {
         setFields(it, i.language ?? "en", i.fields ?? []);
         return { createItem: { item: { itemId: it.id } } };
       }
-      if (/updateItem/.test(query)) { count("updateItem"); const it = items.get(norm(i.itemId)); if (it) setFields(it, i.language ?? "en", i.fields ?? []); return { updateItem: { item: { itemId: i.itemId } } }; }
+      if (/updateItem/.test(query)) {
+        count("updateItem");
+        const it = items.get(norm(i.itemId));
+        const lang = i.language ?? "en";
+        if (it && !it.langs.has(lang)) throw new Error(`The item '${it.id}' does not contain version # in '${lang}' language`);
+        if (it) setFields(it, lang, i.fields ?? []);
+        return { updateItem: { item: { itemId: i.itemId } } };
+      }
       if (/addItemVersion/.test(query)) { count("addItemVersion"); const it = items.get(norm(i.itemId)); if (it && !it.langs.has(i.language)) it.langs.set(i.language, new Map()); return { addItemVersion: { item: { version: 1 } } }; }
       if (/deleteItem/.test(query)) { count("deleteItem"); items.delete(norm(i.itemId)); return { deleteItem: { successful: true } }; }
       if (/publishItem/.test(query)) { count("publishItem"); return { publishItem: { operationId: "op" } }; }

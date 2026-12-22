@@ -626,7 +626,7 @@ export const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
  * whenever they change; tests/setup-core.test.ts fails until the version and the recorded hash
  * of those parts are updated together.
  */
-export const COLLECTION_VERSION = "5";
+export const COLLECTION_VERSION = "7";
 
 /** A slow answer, not a refusal: the app's client gave up waiting ("Request timed out"). */
 const isTimeout = (e) => /timed out/i.test(String(e?.message ?? e ?? ""));
@@ -705,7 +705,7 @@ const braces = (id) => (id.startsWith("{") ? id : `{${id}}`).toUpperCase();
 const guid = (id) => braces(id.replace(/^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/i, "$1-$2-$3-$4-$5"));
 
 async function getByPath(path) {
-  const d = await gql(`query($p:String!){ item(where:{path:$p, language:"${LANG}"}){ itemId name path fields(ownFields:false, excludeStandardFields:false, first:500){ nodes { name value } } } }`, { p: path });
+  const d = await gql(`query($p:String!){ item(where:{path:$p, language:"${LANG}"}){ itemId name path version fields(ownFields:false, excludeStandardFields:false, first:500){ nodes { name value } } } }`, { p: path });
   // an item without a version in the language answers fields: null — treat it as no fields
   return d.item ? { ...d.item, fields: d.item.fields ?? { nodes: [] }, itemId: guid(d.item.itemId) } : null;
 }
@@ -1319,11 +1319,17 @@ log("\n[1] folders");
     await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: defaultDesign.itemId, language: LANG, fields: [{ name: "PartialDesigns", value: `${headerPartial}|${footerPartial}` }] } });
     log(`  ~ ${designFolder}/Default PartialDesigns`);
   }
-  const mapping = [homeTpl, sectionTpl, detailTpl].map((id) => `${braces(id)}=${braces(pageDesign)}`).join("&");
+  const mappingPairs = [homeTpl, sectionTpl, detailTpl, T.projectPage].map((id) => `${braces(id)}=${braces(pageDesign)}`);
+  const mapping = mappingPairs.join("&");
   const designs = await getByPath(designFolder);
   const mappingNow = designs?.fields.nodes.find((f) => f.name === "TemplatesMapping")?.value ?? "";
-  if (designs && mappingNow !== mapping && (UPDATE || !mappingNow.trim() || createdIds.has(designs.itemId))) {
-    await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: designs.itemId, language: LANG, fields: [{ name: "TemplatesMapping", value: mapping }] } });
+  const mapped = new Set(mappingNow.split("&").map((p) => p.trim()).filter(Boolean).map((p) => p.split("=")[0]?.replace(/[{}]/g, "").toUpperCase()));
+  const mappingMissing = mappingPairs.some((pair) => !mapped.has(pair.split("=")[0].replace(/[{}]/g, "").toUpperCase()));
+  if (designs && mappingNow !== mapping && (UPDATE || !mappingNow.trim() || createdIds.has(designs.itemId) || mappingMissing)) {
+    const next = UPDATE || !mappingNow.trim() || createdIds.has(designs.itemId)
+      ? mapping
+      : [...mappingNow.split("&").map((p) => p.trim()).filter(Boolean), ...mappingPairs.filter((pair) => !mapped.has(pair.split("=")[0].replace(/[{}]/g, "").toUpperCase()))].join("&");
+    await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: designs.itemId, language: LANG, fields: [{ name: "TemplatesMapping", value: next }] } });
     log(`  ~ ${designFolder} TemplatesMapping`);
   }
   await ensureItem(`${P.site}/Settings`, "Portal Settings", settingsTpl, {
@@ -1360,15 +1366,19 @@ log("\n[1] folders");
       log(`  ~ theme from the deployment${theme.brand ? ` (${theme.brand})` : ""}: ${fill.map(([n]) => n).join(", ")}`);
     }
   }
-  // Brand hub accent: deep indigo. Written only where Accent is still empty, including a
-  // CreateOnly run, so a migrated site does not fall back to FALLBACK_ACCENT (#9528e6).
-  // Canvas and fonts stay on the Portal Settings values (empty = the default cream canvas).
+  // Brand hub accent and canvas. Written only where the field is still empty, including a
+  // CreateOnly run, so a migrated site does not fall back to FALLBACK_ACCENT (#9528e6) or the
+  // cream canvas used by the other portal verticals. Fonts stay on the Portal Settings values.
   if (BRAND_HUB) {
     const st = await getByPath(`${P.site}/Settings/Portal Settings`);
-    const cur = String((st?.fields.nodes ?? []).find((x) => x.name === "Accent")?.value ?? "");
-    if (st && !cur.trim()) {
-      await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: st.itemId, language: LANG, fields: [{ name: "Accent", value: "#3c1f8b" }] } });
-      log("  ~ brand hub accent: #3c1f8b");
+    const fields = new Map((st?.fields.nodes ?? []).map((x) => [x.name, String(x.value ?? "")]));
+    const fill = [];
+    if (st && !String(fields.get("Accent") ?? "").trim()) fill.push({ name: "Accent", value: "#3c1f8b" });
+    const themeVars = String(fields.get("ThemeVars") ?? "").trim();
+    if (st && (!themeVars || themeVars === "{}")) fill.push({ name: "ThemeVars", value: JSON.stringify({ "--site-canvas": "#ffffff" }) });
+    if (st && fill.length) {
+      await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: st.itemId, language: LANG, fields: fill } });
+      log(`  ~ brand hub theme: ${fill.map((f) => f.name).join(", ")}`);
     }
   }
 
@@ -1379,10 +1389,15 @@ log("\n[1] folders");
   };
   const sv = async (tplPath, fields) => {
     const path = `${tplPath}/__Standard Values`;
-    const item = await getByPath(path);
+    let item = await getByPath(path);
     if (!item) return ensureItem(tplPath, "__Standard Values", null, fields);
+    if (!item.version) {
+      await gql(`mutation($i:AddItemVersionInput!){ addItemVersion(input:$i){ item { version } } }`, { i: { itemId: item.itemId, language: LANG } });
+      item = await getByPath(path);
+      if (!item) throw new Error(`Could not add an ${LANG} version to ${path}`);
+    }
     const current = new Map(item.fields.nodes.map((f) => [f.name, f.value]));
-    const repair = fields.__Renderings && layoutUnfinished(current.get("__Renderings"));
+    const repair = (fields.__Renderings && layoutUnfinished(current.get("__Renderings"))) || ("__Masters" in fields && mastersNeedRepair(current.get("__Masters"), fields.__Masters));
     if (!mayRewrite(item.itemId) && !repair) return item.itemId;
     const changed = Object.entries(fields).filter(([name, value]) => current.get(name) !== String(value)).map(([name, value]) => ({ name, value: String(value) }));
     if (changed.length) {
@@ -1399,6 +1414,17 @@ log("\n[1] folders");
   const blankSv = await getByPath("/sitecore/templates/Project/core/Blank Page Template/__Standard Values");
   const layoutId = layoutFrom(baseSv) || layoutFrom(blankSv);
   if (!layoutId) throw new Error("Could not read the layout id from the project Page template's standard values.");
+  // Foundation Base Page is the inherited insert option on unfinished page templates. Pages
+  // treats that as unset, and it is not a portal page authors should create.
+  const BASE_PAGE = "{47151711-26CA-434E-8132-D3E0B7D26683}";
+  const masterIds = (value) => String(value ?? "").split("|").map((v) => v.trim()).filter(Boolean).map(braces);
+  const mastersNeedRepair = (current, want) => {
+    const have = masterIds(current);
+    const next = masterIds(want);
+    if (have.join("|") === next.join("|")) return false;
+    const known = new Set([BASE_PAGE, braces(sectionTpl), braces(detailTpl), braces(homeTpl), braces(T.projectPage)]);
+    return have.every((id) => known.has(id));
+  };
   // the page templates' default layout is the collection's: a microsite writes it only where none
   // exists yet. Header and footer stay on each site's Partial Designs.
   const svPage = async (tplPath, fields) => {
@@ -1417,9 +1443,12 @@ log("\n[1] folders");
   // Home has no hero: the wide banner (its own image and texts), then the sections — the page
   // delta below. Section and detail pages keep their compact hero. Header and footer come
   // from the site Page Design.
+  // Home holds section pages. A section holds nested sections (Sales kit) and detail pages.
+  // A detail page is a leaf: Content Hub wildcards and entity pages have no children.
+  await svPage(`${P.templates}/Page`, { __Masters: `${braces(sectionTpl)}|${braces(detailTpl)}`, __Renderings: layoutXmlFull([], layoutId) });
   await svPage(`${TPL}/Portal Home Page`, { HeroImagePick: IMAGE_PICK_DEFAULT, __Masters: sectionTpl, __Renderings: layoutXmlFull([], layoutId) });
-  await svPage(`${TPL}/Portal Section Page`, { HeroImagePick: IMAGE_PICK_DEFAULT, __Masters: detailTpl, __Renderings: layoutXmlFull([{ id: R.PortalHero, params: { Variant: "compact" } }], layoutId) });
-  await svPage(`${TPL}/Portal Detail Page`, { HeroImagePick: IMAGE_PICK_DEFAULT, __Renderings: layoutXmlFull([], layoutId) });
+  await svPage(`${TPL}/Portal Section Page`, { HeroImagePick: IMAGE_PICK_DEFAULT, __Masters: `${braces(sectionTpl)}|${braces(detailTpl)}`, __Renderings: layoutXmlFull([{ id: R.PortalHero, params: { Variant: "compact" } }], layoutId) });
+  await svPage(`${TPL}/Portal Detail Page`, { HeroImagePick: IMAGE_PICK_DEFAULT, __Masters: "", __Renderings: layoutXmlFull([], layoutId) });
   // page deltas position their components after the hero the standard values provide
   const heroCompact = { id: R.PortalHero, params: { Variant: "compact" } };
   const afterCompact = svUid(heroCompact);
@@ -1631,6 +1660,25 @@ log("\n[1] folders");
     for (const child of it.children?.nodes ?? []) await assignPageDesign(child.path);
   };
   await assignPageDesign(`${P.site}/Home`);
+  // Existing pages keep insert options copied at creation. Repair the setup and inherited
+  // values so Home offers sections, sections offer nested sections and details, and details stay leaves.
+  const repairPageMasters = async (path, want) => {
+    const it = await getByPath(path);
+    if (!it) return;
+    const cur = it.fields.nodes.find((f) => f.name === "__Masters")?.value ?? "";
+    if (mastersNeedRepair(cur, want)) {
+      await gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId: it.itemId, language: LANG, fields: [{ name: "__Masters", value: want }] } });
+      log(`  ~ ${path.slice(P.site.length + 1) || "Home"} insert options`);
+    }
+    const kids = await gql(`query($p:String!){ item(where:{path:$p, language:"${LANG}"}){ children(first:200){ nodes { path template { name } } } } }`, { p: path });
+    for (const child of kids?.item?.children?.nodes ?? []) {
+      const name = child.template?.name ?? "";
+      if (name === "Portal Home Page") await repairPageMasters(child.path, sectionTpl);
+      else if (name === "Portal Section Page") await repairPageMasters(child.path, `${braces(sectionTpl)}|${braces(detailTpl)}`);
+      else if (name === "Portal Detail Page") await repairPageMasters(child.path, "");
+    }
+  };
+  await repairPageMasters(`${P.site}/Home`, sectionTpl);
 
   // [8] languages — the head's UI strings as dictionary entries (every language), and for each
   // extra language: the environment language item plus a version of every site content item
@@ -1746,7 +1794,7 @@ log("\n[1] folders");
   if (PUBLISH) {
     log("\n[7] publish");
     // a quick run changed nothing in the collection's templates and renderings: only the site
-    for (const root of FAST ? [P.site] : [TPL, REN, P.site]) {
+    for (const root of FAST ? [P.site] : [`${P.templates}/Page`, TPL, REN, P.site]) {
       const d = await gql(`mutation($i:PublishItemInput!){ publishItem(input:$i){ operationId } }`, { i: { rootItemPath: root, languages: [LANG, ...LANGS], publishSubItems: true, publishRelatedItems: true, publishItemMode: "SMART", targetDatabases: ["experienceedge"] } });
       log(`  publish ${root} → operation ${d.publishItem.operationId}`);
     }

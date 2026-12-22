@@ -18,7 +18,7 @@ import { HUB, resolveHeadFromHost } from "src/lib/portal/hub";
 import { useAuthEpoch } from "components/ui/portal/auth/useAuthEpoch";
 
 interface Draft { accent: string; fonts: { serif: string; sans: string; mono: string }; brandBookLayout: string; vars: Record<string, string> }
-interface Resolved { language: string; theme: { accent: string; fonts: Draft["fonts"]; brandBookLayout: string; customVars: Record<string, string>; fallback: { accent: string; fonts: Draft["fonts"]; brandBookLayout: string } }; brandTheme?: { brand: string; accent: string; fontSerif: string; fontSans: string; vars: Record<string, string> } | null }
+interface Resolved { language: string; theme: { accent: string; fonts: Draft["fonts"]; brandBookLayout: string; customVars: Record<string, string>; fallback: { accent: string; fonts: Draft["fonts"]; brandBookLayout: string; vars?: Record<string, string> } }; brandTheme?: { brand: string; accent: string; fontSerif: string; fontSans: string; vars: Record<string, string> } | null }
 interface SettingsItem { itemId: string; path: string; language: string }
 type Status = "idle" | "saving" | "saved" | "error";
 
@@ -143,11 +143,12 @@ export function ThemeEditorApp() {
 
   // 3. Effective values (draft → inherited) and the live broadcast to the canvas.
   const fallback = resolved?.theme?.fallback ?? { accent: "#9528e6", fonts: { serif: "Instrument Serif", sans: "Instrument Sans", mono: "JetBrains Mono" }, brandBookLayout: "tabbed" };
+  const inheritVars = fallback.vars ?? TOKEN_DEFAULTS;
   const effective = useMemo(() => ({
-    vars: { ...TOKEN_DEFAULTS, ...sanitizeVars(draft.vars) },
+    vars: { ...inheritVars, ...sanitizeVars(draft.vars) },
     accent: HEX_COLOR.test(draft.accent) ? draft.accent : fallback.accent,
     fonts: { serif: draft.fonts.serif || fallback.fonts.serif, sans: draft.fonts.sans || fallback.fonts.sans, mono: draft.fonts.mono || fallback.fonts.mono },
-  }), [draft, fallback.accent, fallback.fonts.serif, fallback.fonts.sans, fallback.fonts.mono]);
+  }), [draft, fallback.accent, fallback.fonts.serif, fallback.fonts.sans, fallback.fonts.mono, inheritVars]);
   effectiveRef.current = effective;
   useEffect(() => {
     // Broadcast whenever embedded (also without a Marketplace host, e.g. a local test harness).

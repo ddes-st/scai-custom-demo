@@ -10,7 +10,7 @@
   max-width: none;
   min-height: 100vh;
   padding: 0;
-  background: var(--site-canvas, #e7e3da);
+  background: var(--site-canvas, #ffffff);
 }
 
 .site-topbar.hub-bar {

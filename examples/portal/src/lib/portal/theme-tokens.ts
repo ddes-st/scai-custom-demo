@@ -26,6 +26,11 @@ export const THEME_TOKENS: ThemeToken[] = [
 
 export const TOKEN_KEYS = new Set(THEME_TOKENS.map((t) => t.key));
 export const TOKEN_DEFAULTS: Record<string, string> = Object.fromEntries(THEME_TOKENS.map((t) => [t.key, t.default]));
+/** Brand-hub pages sit on white. Other verticals keep the cream canvas in TOKEN_DEFAULTS. */
+export const BRAND_HUB_CANVAS = "#ffffff";
+export function tokenDefaults(brandHub = false): Record<string, string> {
+  return brandHub ? { ...TOKEN_DEFAULTS, "--site-canvas": BRAND_HUB_CANVAS } : { ...TOKEN_DEFAULTS };
+}
 
 export const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const LENGTH = /^(?:0|\d*\.?\d+(?:px|rem|em|%))$/;
