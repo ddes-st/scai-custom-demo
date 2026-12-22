@@ -8,7 +8,7 @@ import { FONT_FAMILY, THEME_TOKENS, tokenDefaults, sanitizeVars } from "./theme-
  * The portal's look and feel, resolved in this order per value:
  *   1. the Portal Settings item in SitecoreAI (Theme section: Accent, FontSerif, FontSans,
  *      FontMono, BrandBookLayout, ThemeVars) — the site owner's choice, previewable in the Page
- *      builder and edited live with the theme editor app (/theme-editor);
+ *      builder and edited live with the Portal Manager panel (/panel);
  *   2. Content Hub's BrandSite.Config (site.accent, site.fonts, site.layout.default) — the
  *      settings of the Vercel-only portal, kept as the fallback so both heads can share them;
  *   3. the built-in defaults (FALLBACK_ACCENT, the Instrument/JetBrains fonts, tabbed books).

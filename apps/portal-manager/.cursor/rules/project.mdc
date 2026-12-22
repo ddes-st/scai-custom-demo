@@ -1,0 +1,12 @@
+---
+description: Portal Manager project rules
+alwaysApply: true
+---
+- SitecoreAI Marketplace tools app (Next.js App Router, @sitecore-marketplace-sdk/client). Routes: /picker, /setup, /panel, /ch-info (or those names with _<key>).
+- Production path is hub mode (PORTAL_HUB=1): this app holds no feed secrets, resolves the site's portal head, and forwards tools APIs through /api/hub.
+- Direct mode is the local picker fallback: the server reads the feed through Experience Edge GraphQL (lib/ch/edge.ts, with lib/edge.ts endpoint fallback). Never call the feed from the browser and never send CH_EDGE_TOKEN to the client.
+- The field value format is fixed (lib/picks.ts): {"definition","max"?,"items":[{"id","name"}]}. It must stay compatible with the portal's ContentHubItems rendering. Hub mode may add "src" for the portal head.
+- Keep the folder name `portal-manager`, CH_* env vars, and field JSON. Author-facing copy uses generic feed language. The app name is Portal Manager.
+- Never commit .env.local or print tokens. Use npm run env:vercel to push env vars.
+- Keep docs/ in step with code changes (architecture.md for API or data changes, user-guide.md for UI changes).
+- Run npm run typecheck, npm test, and npm run build before committing.

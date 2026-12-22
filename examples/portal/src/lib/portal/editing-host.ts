@@ -16,8 +16,8 @@ export function isPageBuilderRequest(req: NextRequest): boolean {
   return BUILDER_HEADERS.some((h) => req.headers.has(h)) || BUILDER_COOKIES.some((c) => req.cookies.has(c));
 }
 
-// the head's own app pages (Marketplace apps, sign-in callback, login) and everything that isn't a page
-const OPEN = /^\/(api\/|_next\/|theme-editor|ch-picker|ch-info|portal-setup|sitecore-auth-callback|login|sitemap|robots|llms|ai\/|healthz|sitecore\/api\/|-\/|favicon\.ico|sc_logo\.svg|pdf\.(min|worker\.min)\.mjs)/;
+// the head's own pages (login) and everything that isn't a page
+const OPEN = /^\/(api\/|_next\/|login|sitemap|robots|llms|ai\/|healthz|sitecore\/api\/|-\/|favicon\.ico|sc_logo\.svg|pdf\.(min|worker\.min)\.mjs)/;
 
 /**
  * On an editing host, a page request without a Page builder session gets a quick 404 (no render, no

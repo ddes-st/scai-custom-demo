@@ -1,0 +1,31 @@
+{
+  "name": "portal-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SitecoreAI Marketplace app for the portal: picker, setup, theme panel, and feed info.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/picks.test.ts tests/access.test.ts tests/search.test.ts tests/hub-allow.test.ts",
+    "env:vercel": "node scripts/push-vercel-env.mjs"
+  },
+  "dependencies": {
+    "@auth0/auth0-spa-js": "2.28.2",
+    "@sitecore-marketplace-sdk/client": "^0.4.0",
+    "@sitecore-marketplace-sdk/xmc": "^0.4.3",
+    "jose": "6.2.12",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

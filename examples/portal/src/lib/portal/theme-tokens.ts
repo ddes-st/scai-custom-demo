@@ -1,6 +1,6 @@
 /**
  * The portal's themable CSS custom properties — shared by the server (theme.ts writes them on
- * :root), the Page builder theme editor (/theme-editor) and the live bridge in the editing host.
+ * :root), the Portal Manager panel (/panel) and the live bridge in the editing host.
  * No "server-only": this file ships to the browser. Defaults are the values the stylesheets used
  * as var() fallbacks before the tokens existed, so an untouched theme looks exactly as before.
  */

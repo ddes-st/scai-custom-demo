@@ -1,7 +1,7 @@
 "use client";
 /**
  * Runs in the editing host (Page builder canvas) only: applies theme values sent by the theme
- * editor app (/theme-editor, a Page builder context panel) as inline custom properties on <html>,
+ * editor in Portal Manager (/panel, a Page builder context panel) as inline custom properties on <html>,
  * so colours, fonts and radius change in the canvas as the author drags a colour picker — no
  * save, no reload. On mount it says hello so an editor that is already open re-sends its draft
  * after a canvas reload. Renders nothing; inactive outside an iframe.

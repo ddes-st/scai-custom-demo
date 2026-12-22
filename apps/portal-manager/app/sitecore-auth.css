@@ -1,0 +1,11 @@
+/* Phase B sign-in line of the hub apps (SitecoreAuthBar). SitecoreAI / Blok tokens. */
+.sc-auth { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 6px 20px; font: 12px/1.4 var(--sai-font); background: var(--sai-primary-bg); color: var(--sai-primary-fg); border-bottom: 1px solid var(--sai-line); }
+.sc-auth-signed-in { background: var(--sai-success-bg); color: var(--sai-success-fg); }
+.sc-auth-error, .sc-auth-needs-login { background: var(--sai-warning-bg); color: var(--sai-warning-fg); }
+.sc-auth-line { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.sc-auth-tools { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.sc-auth button { font: inherit; border: 1px solid currentColor; border-radius: 9999px; padding: 2px 10px; background: #fff; color: inherit; cursor: pointer; }
+.sc-auth button:focus-visible { outline: none; box-shadow: var(--sai-focus); }
+.sc-auth-details { flex-basis: 100%; margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.sc-auth-details dt { font-weight: 600; }
+.sc-auth-details dd { margin: 0; overflow-wrap: anywhere; }

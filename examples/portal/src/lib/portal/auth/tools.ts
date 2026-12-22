@@ -5,8 +5,8 @@ import { NextResponse } from "next/server";
 /**
  * The head's tooling APIs (the Marketplace apps' picker, setup discovery, Content Hub info and
  * health routes) answer authors, not visitors. With PORTAL_TOOLS_KEY set they require it — the
- * apps pass it on from their own URL (`/ch-picker_<key>` as the extension point's route in App
- * Studio; see tools-fetch.ts) as the `x-portal-tools-key` header. Without the key they stay
+ * apps pass it on from their own URL (`/picker_<key>` as the extension point's route in App
+ * Studio) as the `x-portal-tools-key` header. Hub mode adds this key on the server. Without the key they stay
  * open as before, minus the records nobody may list (see pickableDefinition).
  */
 export function toolsDenied(request: Request): NextResponse | null {

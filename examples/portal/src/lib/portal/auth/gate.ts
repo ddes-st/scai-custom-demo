@@ -13,7 +13,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, sessionSubject } from "./session";
 import { jointMicrositeOnHost } from "../microsites";
 
-const OPEN = /^\/(login|theme-editor|ch-picker|ch-info|portal-setup|api\/|sitemap|robots|llms|healthz|_next\/|favicon\.ico|sc_logo\.svg|pdf\.(min|worker\.min)\.mjs)/;
+const OPEN = /^\/(login|api\/|sitemap|robots|llms|healthz|_next\/|favicon\.ico|sc_logo\.svg|pdf\.(min|worker\.min)\.mjs)/;
 
 export async function gateRequest(req: NextRequest): Promise<NextResponse | null> {
   if ((process.env.SITE_MODE || "public") !== "gated") return null;

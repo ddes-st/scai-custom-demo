@@ -24,13 +24,15 @@ Use the Preview context id and editing secret from the environment's Developer s
 - `src/lib/portal/*` — Portal Settings, section pages, request context, detail resolution.
 - `scripts/copy-pdf-worker.mjs` — copies the pdf.js build into `public/` before `dev`/`build`.
 
-## Content Hub picker (Open app)
+## Portal Manager (Open app)
 
-Copying the portal items does not connect them to the Content Hub extension app in this organization. The picks field and the banner, hero and logo **Content Hub image** fields are Marketplace Plugin fields. **Open app** shows only when each field's **Source** is the app id of an app installed here, with a custom-field extension point `/ch-picker`. A snapshot from another org still carries that org's app id, so the Page builder shows the JSON and the help text and no button. Deploying this rendering host does not change Source.
+This rendering host serves the portal. Marketplace screens live in Portal Manager (`apps/portal-manager`). Copying the portal items does not connect them to that app in this organization. The picks field and the banner, hero and logo **Content Hub image** fields are Marketplace Plugin fields. **Open app** shows only when each field's **Source** is the Portal Manager app id installed here, with a custom-field extension point `/picker`. A snapshot from another org still carries that org's app id, so the Page builder shows the JSON and the help text and no button. Deploying this rendering host does not change Source.
 
-1. In this org's App Studio, create or reuse the custom app, add the **Custom field** extension point `/ch-picker`, and install the app into this environment.
-2. Write that app id into Source. Open **Portal setup** in the deployed app and choose **Content Hub picker → Use this app**. For this project the collection is `marketing` and the site is `sodexo-brand-hub`.
+1. Deploy Portal Manager, register it in this org's App Studio with the **Custom field** extension point `/picker`, plus `/setup` and `/panel`, and install the app into this environment.
+2. Write that app id into Source. Run portal setup with `MARKETPLACE_APP_ID` set to the Portal Manager id, or open **Portal setup** in Portal Manager. For this project the collection is `marketing` and the site is `sodexo-brand-hub`.
 3. Publish the Portal templates and reload the Page builder.
+
+This host keeps the tools APIs (`/api/picker/*`, `/api/theme`, `/api/ch-info`, `/api/portal-setup/*`, `/api/portal-health`, `/api/asset`) and ThemeLiveBridge.
 
 The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
 

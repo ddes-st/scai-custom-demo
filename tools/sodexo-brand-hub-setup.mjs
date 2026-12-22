@@ -1,5 +1,5 @@
 /**
- * Portal setup from the command line — the same steps as the Portal setup wizard (/portal-setup),
+ * Portal setup from the command line — the same steps as the Portal Manager setup wizard (/setup),
  * both from examples/portal/src/lib/portal/setup/core.mjs. Creates the templates, renderings,
  * datasources, Portal Settings, page tree, partners, dictionary and language versions that are
  * missing. Items that already exist are left as they are.
@@ -20,7 +20,7 @@
  * Environment options (all optional):
  *   XMC_ENV                     name of the connected environment to use (.sitecore/user.json), when several are connected
  *   XMC_COLLECTION / XMC_SITE   site collection and site names (default marketing / sodexo-brand-hub)
- *   MARKETPLACE_APP_ID          this org's Marketplace app id → Source of Picks, ImagePick, HeroImagePick and LogoPick
+ *   MARKETPLACE_APP_ID          Portal Manager's Marketplace app id → Source of Picks, ImagePick, HeroImagePick and LogoPick
  *                               (a copied snapshot still has the previous org's id, so Open app is missing until this is set)
  *   PORTAL_PUBLIC_HOST          public hostname of the live site (TargetHostName + https on the site definition)
  *   PORTAL_TRACK_USAGE=1|0      Portal Settings → TrackUsage (left untouched when unset)

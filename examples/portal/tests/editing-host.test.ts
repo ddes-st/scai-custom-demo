@@ -29,10 +29,16 @@ describe("editing host: pages for the Page builder only", () => {
     assert.equal(editingHostGate(req("/products", { cookie: "__prerender_bypass=abc" })), null);
     assert.equal(editingHostGate(req("/products", { cookie: "sc_site=portal; sc_preview=true" })), null);
   });
-  test("APIs, files, the hub apps and the sign-in pages stay open", () => {
+  test("APIs, files, and the sign-in pages stay open", () => {
     process.env.PORTAL_EDITING_HOST = "1";
-    for (const path of ["/api/editing/render", "/api/editing/config", "/api/asset/x?w=320", "/api/theme", "/api/track", "/_next/static/a.js", "/ch-picker_key123", "/theme-editor_k", "/portal-setup_k", "/ch-info", "/sitecore-auth-callback", "/login", "/robots.txt", "/sitemap.xml"]) {
+    for (const path of ["/api/editing/render", "/api/editing/config", "/api/asset/x?w=320", "/api/theme", "/api/track", "/_next/static/a.js", "/login", "/robots.txt", "/sitemap.xml"]) {
       assert.equal(editingHostGate(req(path)), null, path);
+    }
+  });
+  test("Marketplace screens live on Portal Manager, so the head 404s those paths", () => {
+    process.env.PORTAL_EDITING_HOST = "1";
+    for (const path of ["/ch-picker_key123", "/theme-editor_k", "/portal-setup_k", "/ch-info", "/sitecore-auth-callback"]) {
+      assert.equal(editingHostGate(req(path))?.status, 404, path);
     }
   });
   test("recognised by the pair the Demo Builder sets on editing hosts", () => {

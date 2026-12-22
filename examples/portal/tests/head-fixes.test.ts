@@ -30,7 +30,7 @@ const names = (sel: string) => [...sel.matchAll(/\b([a-zA-Z_]\w*)\b/g)].map((m) 
 describe("F1: the setup app's request timeout", () => {
   test("60 s, and both Marketplace clients that write to SitecoreAI use it", () => {
     assert.ok(MARKETPLACE_REQUEST_TIMEOUT >= 60_000);
-    for (const file of ["src/components/ui/portal/setup/PortalSetupApp.tsx", "src/lib/portal/marketplace-client.ts"]) {
+    for (const file of ["src/lib/portal/marketplace-client.ts"]) {
       const src = fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
       const inits = [...src.matchAll(/ClientSDK\.init\(\{([^}]*)\}/g)].map((m) => m[1]);
       assert.ok(inits.length > 0, file);

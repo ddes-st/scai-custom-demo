@@ -50,7 +50,7 @@ describe("gateRequest", () => {
     assert.equal(await gateRequest(req("/brands", "__prerender_bypass=1")), null);
   });
   test("OPEN paths pass", async () => {
-    for (const p of ["/login", "/api/auth/login", "/theme-editor", "/portal-setup", "/sitemap.xml", "/robots.txt", "/healthz", "/_next/static/x.js", "/favicon.ico", "/pdf.worker.min.mjs"]) {
+    for (const p of ["/login", "/api/auth/login", "/sitemap.xml", "/robots.txt", "/healthz", "/_next/static/x.js", "/favicon.ico", "/pdf.worker.min.mjs"]) {
       assert.equal(await gateRequest(req(p)), null, p);
     }
   });

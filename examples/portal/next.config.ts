@@ -51,14 +51,6 @@ const nextConfig: NextConfig = {
   rewrites: async () => {
     return [
       {
-        // the Marketplace app routes with their access key in the one path segment App Studio
-        // allows (/ch-picker_<key>): the same pages; the key is read from the URL in the browser
-        // (src/lib/portal/tools-fetch.ts)
-        source: '/:page(portal-setup|theme-editor|ch-picker)_:key([A-Za-z0-9_-]{24,200})',
-        destination: '/:page',
-        locale: false,
-      },
-      {
         // sitemap.xml serves the main sitemap
         source: '/sitemap.xml',
         destination: '/api/sitemap',

@@ -6,7 +6,7 @@
  * leaves existing ones (`reset: false`). The Portal setup wizard still updates fields in place.
  *
  * Shared by the CLI (tools/sodexo-brand-hub-setup.mjs, the Sitecore CLI's token) and the Portal setup
- * wizard (/portal-setup, a Marketplace app using the author's own rights). Plain JavaScript
+ * wizard (/setup in Portal Manager, a Marketplace app using the author's own rights). Plain JavaScript
  * without Node or browser-only APIs: the caller passes `gql` (Authoring API) and `log`.
  */
 import { md5Hex } from "./md5.mjs";
@@ -626,7 +626,7 @@ export const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
  * whenever they change; tests/setup-core.test.ts fails until the version and the recorded hash
  * of those parts are updated together.
  */
-export const COLLECTION_VERSION = "7";
+export const COLLECTION_VERSION = "8";
 
 /** A slow answer, not a refusal: the app's client gave up waiting ("Request timed out"). */
 const isTimeout = (e) => /timed out/i.test(String(e?.message ?? e ?? ""));
@@ -902,7 +902,7 @@ log("\n[1] folders");
   await ensureItem(`${TPL}/Portal Settings/Theme`, "FontSans", T.templateField, { Type: "Single-Line Text", Title: "Sans-serif font (Google Fonts family, e.g. Instrument Sans)" });
   await ensureItem(`${TPL}/Portal Settings/Theme`, "FontMono", T.templateField, { Type: "Single-Line Text", Title: "Monospace font (Google Fonts family, e.g. JetBrains Mono)" });
   await ensureItem(`${TPL}/Portal Settings/Theme`, "BrandBookLayout", T.templateField, { Type: "Single-Line Text", Title: "Brand book layout (tabbed | editorial; empty = Content Hub setting)" });
-  await ensureItem(`${TPL}/Portal Settings/Theme`, "ThemeVars", T.templateField, { Type: "Multi-Line Text", Title: "Theme tokens (JSON of CSS variable → value, written by the Portal theme app /theme-editor; empty = defaults)" });
+  await ensureItem(`${TPL}/Portal Settings/Theme`, "ThemeVars", T.templateField, { Type: "Multi-Line Text", Title: "Theme tokens (JSON of CSS variable → value, written by the Portal Manager panel /panel; empty = defaults)" });
   const headerTpl = await ensureTemplate(TPL, "Portal Header", [T.standard], [{ name: "Header", fields: [f("Wordmark", "Single-Line Text"), f("Logo", "Image"), f("ShowNav", "Single-Line Text", { title: "Show navigation (auto | always | never)" }), f("Chrome", "Single-Line Text", { title: "Chrome (plain | bar)" })] }], true);
   // "Portal Banner": an authored image (Content Hub asset through the DAM connector) with texts and a link.
   const bannerTpl = await ensureTemplate(TPL, "Portal Banner", [T.standard], [{ name: "Banner", fields: [
@@ -911,7 +911,7 @@ log("\n[1] folders");
   const footerTpl = await ensureTemplate(TPL, "Portal Footer", [T.standard], [{ name: "Footer", fields: [f("LeftText", "Single-Line Text"), f("RightText", "Single-Line Text")] }], true);
   // "Portal Picks": hand-picked Content Hub products/press releases. Picks is a Marketplace
   // custom field (core: /sitecore/system/Field types/Marketplace Types/Plugin, a memo without the
-  // app); its Source is the "Content Hub picks" Marketplace app id (MARKETPLACE_APP_ID).
+  // app); its Source is the Portal Manager Marketplace app id (MARKETPLACE_APP_ID).
   const picksTpl = await ensureTemplate(TPL, "Portal Picks", [T.standard], [{ name: "Picks", fields: [
     f("Heading", "Single-Line Text"), f("Intro", "Multi-Line Text"),
     f("Picks", "Plugin", { title: FIELD_TITLES.picks.now, ...(opt.marketplaceAppId ? { source: opt.marketplaceAppId } : {}) }),
