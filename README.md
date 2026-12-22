@@ -1,7 +1,7 @@
 # Build a Custom Demo
 
-> # ⚠️ Two hosts
-> **The demo builder runs on `examples/basic-nextjs`. The portal runs on `examples/portal`.**
+> # Three apps
+> **The demo builder runs on `examples/basic-nextjs`. The portal runs on `examples/portal`. Marketplace tools run on `apps/portal-manager`.**
 
 Turn a client's homepage (screenshot + URL) into a themed, content-filled Sitecore XM Cloud demo
 on your own environment. Once setup is done, you build a demo by typing one sentence and attaching
@@ -24,6 +24,8 @@ Use a fresh SitecoreAI environment. Do not create `/sitecore/templates/Project/c
 |---|---|---|
 | `basic-nextjs` | `examples/basic-nextjs` | 24.14.1 |
 | `portal` | `examples/portal` | 24.22.1 |
+
+Portal Manager (`apps/portal-manager`) is a separate SitecoreAI Marketplace app. It is not a rendering host in `xmcloud.build.json`. Deploy it on its own, then register it in App Studio. Setup, field Source, and hub connections are in [apps/portal-manager/README.md](apps/portal-manager/README.md).
 
 `authoringPath` is `./authoring`, so a Deploy app build pushes the serialization modules registered in `sitecore.json`. That module is the `core` library. The `group` collection, Sodexo, shared, and the portal shell live in `authoring/seed` and are not part of that push.
 
@@ -96,6 +98,8 @@ node tools/sodexo-brand-hub-setup.mjs
 node tools/sodexo-brand-hub-setup.mjs -Publish
 node tools/sodexo-brand-hub-setup.mjs -Reset
 node tools/sodexo-brand-hub-setup.mjs -Reset -Publish
+node tools/check-portal-setup-copies.mjs
+node tools/check-portal-setup-copies.mjs --sync
 ```
 
 ### 1. Deploy from SitecoreAI
@@ -105,7 +109,7 @@ node tools/sodexo-brand-hub-setup.mjs -Reset -Publish
 3. Confirm `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core` exist. The content tree has no `group` site yet.
 4. Run `authoring/setup/setup.ps1 -Environment <connection-name> -Publish`. It registers the catalog collections and sites with Channels, writes the seed YAML onto the items Channels created, then runs each site setup, including `sodexo-brand-hub`. A later run leaves items that already exist. `-Reset` writes the seed and setup values back. `-Brand`, `-Collection`, and `-Site` limit the run.
 
-Host setup for each app is in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy) and [examples/portal/README.md](examples/portal/README.md#deploy).
+Host setup for each app is in [examples/basic-nextjs/README.md](examples/basic-nextjs/README.md#deploy), [examples/portal/README.md](examples/portal/README.md#deploy), and [apps/portal-manager/README.md](apps/portal-manager/README.md).
 
 `docs/ai/config/project.yaml` names the default `basic-nextjs` site `group` / `sodexo`. Comunicare is `WSA` / `comunicare`. The portal is `marketing` / `sodexo-brand-hub`. A new client demo sets its own `siteName` on its own branch.
 

@@ -17,11 +17,12 @@
 
 ## Repository Overview
 
-This repository contains two Next.js rendering hosts for Sitecore XM Cloud: the demo builder and the portal.
+This repository contains two Next.js rendering hosts for Sitecore XM Cloud and the Portal Manager Marketplace app.
 
 **Repository Structure:**
 - `/examples/basic-nextjs` - Demo builder rendering host
 - `/examples/portal` - Portal rendering host
+- `/apps/portal-manager` - Portal Manager Marketplace app
 - `/authoring/` - Sitecore content items, templates, and deployment configurations
 - `/local-containers/` - Docker setup for local development environments
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
@@ -29,6 +30,9 @@ This repository contains two Next.js rendering hosts for Sitecore XM Cloud: the 
 **Rendering hosts:**
 - `basic-nextjs` - Demo builder. Serves the `group` / `sodexo` site.
 - `portal` - Portal. Serves `marketing` / `sodexo-brand-hub` after the content seed and portal setup.
+
+**Marketplace app:**
+- `portal-manager` - Portal Manager. Picker, setup, theme panel, and feed info. Production calls the portal head.
 
 Each starter demonstrates:
 - Tailwind-based styling with Shadcn/ui components

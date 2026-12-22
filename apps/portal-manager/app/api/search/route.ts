@@ -12,6 +12,7 @@ import { normalizeDefinition } from "@/lib/picks";
 import { pickImage } from "@/lib/ch/image-links";
 import { imageFromOrigin, sizedFileUrl } from "@/lib/ch/fileUrl";
 import { applyRequestSite } from "@/lib/portal/sites";
+import { HUB_CATALOG_ERROR, hubCatalogClosed } from "@/lib/hub-catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ const PAGE = 60;
 
 export async function GET(request: NextRequest) {
   applyRequestSite(request);
+  if (hubCatalogClosed()) return NextResponse.json({ error: HUB_CATALOG_ERROR }, { status: 404, headers: noStore });
   const refused = denied(request);
   if (refused) return refused;
   const sp = request.nextUrl.searchParams;

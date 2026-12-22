@@ -28,6 +28,7 @@ import { loadPartners } from "@/lib/portal/partners";
 import { unstable_cache } from "next/cache";
 import { edgeRequest } from "@/lib/ch/edge";
 import { partnerOnlyAssets } from "@/lib/ch/partner-assets";
+import { HUB_CATALOG_ERROR, hubCatalogClosed } from "@/lib/hub-catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,7 @@ async function allowedFor(viewer: Viewer, grant: AssetGrant, owners?: string[]):
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (hubCatalogClosed()) return new Response(HUB_CATALOG_ERROR, { status: 404, headers: NO_STORE });
   if (!env.gatedFiles) return new Response("Not found", { status: 404 });
   const { id } = await params;
   const sp = request.nextUrl.searchParams;

@@ -39,7 +39,7 @@ Fill in `.env.local`:
 | `PORTAL_BRANDS` | no | Fallback brand identifiers when Portal Settings has no scope |
 | `SITE_MODE` / `PORTAL_FILES` / `AUTH_SECRET` | gated files | Serve binaries through `/api/asset` in direct mode |
 
-Hub mode is the production path. Direct mode is the local picker fallback. Setup, the panel, and feed info need hub mode, because those screens call the portal head.
+Hub mode is the production path. Direct mode is the local picker fallback. Setup, the panel, and feed info need hub mode, because those screens call the portal head. In hub mode the picker reads the portal catalog; this app's local catalog routes stay closed. Adding or changing a head or a local feed is in [connections.md](connections.md). After editing portal setup, run `node tools/check-portal-setup-copies.mjs` from the repository root. If the copies differ, the check prints the copy commands. `node tools/check-portal-setup-copies.mjs --sync` copies the portal files onto Portal Manager.
 
 ```bash
 npm run dev

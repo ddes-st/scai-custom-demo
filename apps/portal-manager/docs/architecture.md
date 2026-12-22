@@ -20,8 +20,10 @@ The portal rendering host stays the editing and live site. It keeps the tools AP
 
 ## Runtime modes
 
-- **Hub** (`PORTAL_HUB=1` and `NEXT_PUBLIC_PORTAL_HUB=1`): production path. This app is the Marketplace host, resolves the site's portal head, and forwards tools APIs to that head.
+- **Hub** (`PORTAL_HUB=1` and `NEXT_PUBLIC_PORTAL_HUB=1`): production path. This app is the Marketplace host, resolves the site's portal head, and forwards tools APIs to that head. The portal catalog is the source of truth. Local `/api/definitions`, `/api/search`, `/api/facets`, and `/api/asset` stay closed.
 - **Direct** (local picker fallback): this app holds feed credentials and serves the catalog. Setup, the panel, and feed info need hub mode.
+
+How to add or change a head or a local feed: [connections.md](connections.md).
 
 ## The field value
 
@@ -38,7 +40,7 @@ The portal rendering host stays the editing and live site. It keeps the tools AP
 
 ## How a definition is shown: profiles
 
-`lib/ch/entities.ts` decides which fields make an item's title, subtitle and summary, and which asset relation gives its image. Direct mode uses this catalog. Hub mode asks the portal head.
+`lib/ch/entities.ts` decides which fields make an item's title, subtitle and summary, and which asset relation gives its image. Direct mode uses this catalog. Hub mode asks the portal head, whose catalog is the source of truth.
 
 1. **Built-in profiles** cover the standard definitions.
 2. **SitecoreAI profiles** under `<site>/Data/Content Hub Profiles` override those when `SITECORE_EDGE_CONTEXT_ID` is set.
@@ -76,6 +78,8 @@ Filters combine with **AND** across filters and **OR** within one.
 | `GET /api/hub-auth/check` | Hub Sitecore token check |
 
 Hub forwarding allows `picker/(definitions|facets|search)`, `ch-info(/refresh)?`, `theme`, `portal-setup/(discovery|published)`, and `portal-health`.
+
+The setup engine is copied, not shared: `examples/portal/src/lib/portal/setup/` and `apps/portal-manager/lib/portal/setup/`. The portal files are the source of truth. After a setup change, run `node tools/check-portal-setup-copies.mjs` from the repository root. If it fails, it prints the copy commands. `node tools/check-portal-setup-copies.mjs --sync` copies the portal files onto Portal Manager. The same check covers `theme-tokens.ts`. Tests run the check and do not copy.
 
 All answers are `Cache-Control: no-store`. With `PICKER_ACCESS_KEY` or `PORTAL_TOOLS_KEY` set, catalog routes need the key header.
 

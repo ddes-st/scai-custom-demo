@@ -6,8 +6,9 @@
  * leaves existing ones (`reset: false`). The Portal setup wizard still updates fields in place.
  *
  * Shared by the CLI (tools/sodexo-brand-hub-setup.mjs, the Sitecore CLI's token) and the Portal setup
- * wizard (/setup in Portal Manager, a Marketplace app using the author's own rights). Plain JavaScript
- * without Node or browser-only APIs: the caller passes `gql` (Authoring API) and `log`.
+ * wizard (/setup in Portal Manager, a Marketplace app using the author's own rights). Keep this file
+ * identical in examples/portal and apps/portal-manager (`node tools/check-portal-setup-copies.mjs`).
+ * Plain JavaScript without Node or browser-only APIs: the caller passes `gql` (Authoring API) and `log`.
  */
 import { md5Hex } from "./md5.mjs";
 import { moreTranslationsFor } from "./translations.mjs";

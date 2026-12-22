@@ -39,6 +39,7 @@ For the local picker fallback, set `CH_HOST` and `CH_EDGE_TOKEN`, and leave hub 
 | Guide | What it covers |
 |---|---|
 | [docs/setup.md](docs/setup.md) | Hub mode, local fallback, environment variables, GitHub, deploy to Vercel |
+| [docs/connections.md](docs/connections.md) | Add, switch, or change a portal head or a local feed |
 | [docs/register-app.md](docs/register-app.md) | Register Portal Manager in App Studio, install it, and set the field Source |
 | [docs/user-guide.md](docs/user-guide.md) | What authors see and do, and what's saved |
 | [docs/architecture.md](docs/architecture.md) | How it works: hub forwarding, the field value, the API |
@@ -76,5 +77,5 @@ docs/
 | `npm run dev` | Local dev server |
 | `npm run build` | Production build |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | Picks JSON, access key, word search, hub allow-list |
+| `npm test` | Picks JSON, access key, word search, hub allow-list, hub catalog, setup copies |
 | `npm run env:vercel` | Push `.env.local` to the linked Vercel project (values on stdin, nothing printed) |

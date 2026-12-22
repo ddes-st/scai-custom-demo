@@ -1,6 +1,6 @@
 # portal — the head app
 
-Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub portal. Deploy this host together with `basic-nextjs` and the `core` library: [Deploy the solution](../../README.md#deploy-the-solution).
+Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub portal. Deploy this host together with `basic-nextjs` and the `core` library: [Deploy the solution](../../README.md#deploy-the-solution). Marketplace screens live in [Portal Manager](../../apps/portal-manager/README.md).
 
 ## Deploy
 
@@ -16,13 +16,36 @@ npm install
 npm run dev                          # http://localhost:3000
 ```
 
-Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `sodexo-brand-hub`.
+Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `sodexo-brand-hub`. Content Hub credentials (`CH_HOST`, `CH_USER`, `CH_PASS`, `EDGE_TOKEN`) stay on this host. Portal Manager in hub mode calls this host's tools APIs and does not hold those secrets.
+
+| Variable | Role |
+|---|---|
+| `SITECORE_EDGE_CONTEXT_ID` | SitecoreAI Edge context. Preview for local editing |
+| `CH_HOST` / `EDGE_TOKEN` | Content Hub tenant and Experience Edge token |
+| `CH_USER` / `CH_PASS` | REST, gated files, partner kits |
+| `PORTAL_TOOLS_KEY` | Optional key Portal Manager must send. Set the same value on Portal Manager |
+| `PORTAL_BRANDS` | Fallback brand scope when Portal Settings has none |
+| `SITE_MODE` / `AUTH_SECRET` | Public, hybrid, or gated portal |
 
 - `src/components/Portal/*` — the SitecoreAI renderings (server components; the component map is generated from this folder).
 - `src/components/ui/portal/*` — client islands and shared UI (not in the component map).
 - `src/lib/ch/*` — server-only Content Hub loaders (`import "server-only"`); never import them from a client component.
 - `src/lib/portal/*` — Portal Settings, section pages, request context, detail resolution.
 - `scripts/copy-pdf-worker.mjs` — copies the pdf.js build into `public/` before `dev`/`build`.
+
+### Scripts
+
+Run these from `examples/portal`.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Generate the component map, build Sitecore metadata, start Next.js |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run type-check` | TypeScript check |
+| `npm test` | Unit tests, including the setup-copy check against Portal Manager |
+
+`npm run build` needs a usable `SITECORE_EDGE_CONTEXT_ID`. The Sitecore tools step fetches the site list from that environment.
 
 ## Portal Manager (Open app)
 
@@ -32,7 +55,7 @@ This rendering host serves the portal. Marketplace screens live in Portal Manage
 2. Write that app id into Source. Run portal setup with `MARKETPLACE_APP_ID` set to the Portal Manager id, or open **Portal setup** in Portal Manager. For this project the collection is `marketing` and the site is `sodexo-brand-hub`.
 3. Publish the Portal templates and reload the Page builder.
 
-This host keeps the tools APIs (`/api/picker/*`, `/api/theme`, `/api/ch-info`, `/api/portal-setup/*`, `/api/portal-health`, `/api/asset`) and ThemeLiveBridge.
+This host keeps the tools APIs (`/api/picker/*`, `/api/theme`, `/api/ch-info`, `/api/portal-setup/*`, `/api/portal-health`, `/api/asset`) and ThemeLiveBridge. One portal deployment is one Content Hub connection. To point a site at another portal deployment, change that site's Portal Settings → `PortalHead` and list the new host on Portal Manager. See [Portal Manager connections](../../apps/portal-manager/docs/connections.md).
 
 The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
 

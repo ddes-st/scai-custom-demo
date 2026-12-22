@@ -8,6 +8,7 @@ import { denied, noStore } from "@/lib/access";
 import { env } from "@/lib/ch/env";
 import { pickableProfiles } from "@/lib/ch/entities";
 import { applyRequestSite } from "@/lib/portal/sites";
+import { HUB_CATALOG_ERROR, hubCatalogClosed } from "@/lib/hub-catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ const pickableDefinition = (definition: string) => !!definition && !/^BrandSite[
 
 export async function GET(request: Request) {
   applyRequestSite(request);
+  if (hubCatalogClosed()) return NextResponse.json({ error: HUB_CATALOG_ERROR }, { status: 404, headers: noStore });
   const refused = denied(request);
   if (refused) return refused;
   if (!env.edgeToken) return NextResponse.json({ chHost: env.chHost, definitions: [], error: "The feed isn't connected (CH_EDGE_TOKEN)." }, { status: 503, headers: noStore });

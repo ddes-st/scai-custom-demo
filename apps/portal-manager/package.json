@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/picks.test.ts tests/access.test.ts tests/search.test.ts tests/hub-allow.test.ts",
+    "test": "node --experimental-strip-types --test tests/picks.test.ts tests/access.test.ts tests/search.test.ts tests/hub-allow.test.ts tests/hub-catalog.test.ts tests/setup-copies.test.ts",
     "env:vercel": "node scripts/push-vercel-env.mjs"
   },
   "dependencies": {

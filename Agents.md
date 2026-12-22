@@ -6,6 +6,7 @@ This repository contains **XM Cloud Front End Application Starter Kits** - a col
 
 **Repository Structure:**
 - `/examples/` - Rendering hosts: `basic-nextjs` and `portal`
+- `/apps/portal-manager/` - Portal Manager Marketplace app (picker, setup, theme panel, feed info)
 - `/authoring/` - Sitecore content items, templates, and deployment configurations
 - `/local-containers/` - Docker setup for local development environments
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
@@ -57,13 +58,16 @@ Details: **[CONTRIBUTING.md – What we do not accept](CONTRIBUTING.md#what-we-d
 | Starter | Purpose | Use Case | Key Features |
 |---------|---------|----------|--------------|
 | **basic-nextjs** | Demo builder | `group` / `sodexo` and client demos | App Router, component library, content seed |
-| **portal** | Portal | `marketing` / `sodexo-brand-hub` | App Router, content seed, portal setup, Content Hub |
+| **portal** | Portal | `marketing` / `sodexo-brand-hub` | App Router, content seed, Content Hub, tools APIs |
+| **portal-manager** | Portal Manager | SitecoreAI Marketplace tools | Picker, setup, theme panel, feed info |
 
 ### Which host to change
 
 **Change `examples/basic-nextjs` for** the demo builder, Sodexo, and client demo components.
 
-**Change `examples/portal` for** the portal, brand hub, and Portal setup.
+**Change `examples/portal` for** the portal rendering host, brand hub, tools APIs, and ThemeLiveBridge.
+
+**Change `apps/portal-manager` for** Portal Manager: picker, setup, theme panel, and feed info.
 
 ## Development Workflow
 
@@ -419,6 +423,7 @@ This repository uses **DMZ git workflow**:
 **Which host should I modify?**
 - Demo builder, Sodexo, client demos → `examples/basic-nextjs`
 - Portal and brand hub → `examples/portal`
+- Portal Manager Marketplace screens → `apps/portal-manager`
 
 **Where should I add a new component?**
 - `src/components/[component-name]/ComponentName.tsx`

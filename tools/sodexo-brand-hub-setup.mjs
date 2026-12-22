@@ -1,6 +1,7 @@
 /**
  * Portal setup from the command line — the same steps as the Portal Manager setup wizard (/setup),
- * both from examples/portal/src/lib/portal/setup/core.mjs. Creates the templates, renderings,
+ * both from examples/portal/src/lib/portal/setup/core.mjs (keep that file identical to the
+ * Portal Manager copy: node tools/check-portal-setup-copies.mjs). Creates the templates, renderings,
  * datasources, Portal Settings, page tree, partners, dictionary and language versions that are
  * missing. Items that already exist are left as they are.
  *

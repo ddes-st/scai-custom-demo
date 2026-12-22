@@ -1,8 +1,8 @@
-# Sitecore Content SDK Next.js Sample Application
+# Demo builder (`basic-nextjs`)
 
 ## Overview
 
-This is the basic Next.js (App Router) starter with minimal XM Cloud integration.
+This is the demo builder rendering host. It is a Next.js App Router app with Sitecore Content SDK integration. In this repository it serves `group` / `sodexo` and client demo sites. The portal is `examples/portal`. Marketplace tools are `apps/portal-manager`.
 
 ## How to Run This Starter Locally
 
@@ -59,6 +59,18 @@ dotnet sitecore cloud environment connect --environment-id <environment-id> --al
 ```
 
 The YAML under `authoring/seed` is the `group` collection, the Sodexo and shared trees, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
+
+### Scripts
+
+Run these from `examples/basic-nextjs`.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Generate the component map, build Sitecore metadata, start Next.js |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run type-check` | TypeScript check |
+| `npm test` | Unit tests |
 
 ## Documentation
 
