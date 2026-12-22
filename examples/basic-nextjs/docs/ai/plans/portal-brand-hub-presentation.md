@@ -70,7 +70,7 @@ Reload Pages on the brand-hub Home to confirm the header and footer. Pages login
 
 Live Portal Settings Theme fields were empty after CreateOnly setup. The head then used `FALLBACK_ACCENT` `#9528e6`, which is the bright purple on the current Home. The earlier brand hub used the deeper indigo `#3c1f8b`. Setup now writes that accent when Accent is empty, including CreateOnly.
 
-The earlier Home body sat on the default cream canvas `#e7e3da`. The hub-bar shell had forced a white background, so restoring the header also switched the body to white. The hub-bar shell now uses `--site-canvas`.
+The earlier Home body sat on the default cream canvas `#e7e3da`. The brand hub canvas is white `#ffffff`. Header Chrome `bar` selects that default, setup writes `--site-canvas` `#ffffff` into ThemeVars when ThemeVars is empty, and the hub-bar shell uses `--site-canvas`. Other portal verticals keep the cream canvas.
 
 Body sections are a 1240px centered column. Editor notices and other blocks that are not `.portal-section` stayed full width. The brand-hub stylesheet now puts those blocks in the same column. Header, search hero, overlay cards, compact hero, and the guide banner stay full bleed.
 
@@ -96,11 +96,13 @@ CreateOnly publish on Factory Demo, 2026-12-21, after the English-version repair
 - Portal Detail Page insert options are empty
 - `TemplatesMapping` assigns Default to Page, Portal Home Page, Portal Section Page, and Portal Detail Page
 - Home insert options are Portal Section Page; Sales and nested Sales sections offer Section and Detail; the brands wildcard is a leaf
-- Portal Settings Accent is `#3c1f8b`; ThemeVars stay empty, so the body uses the default cream canvas `#e7e3da`
+- Portal Settings Accent is `#3c1f8b`; ThemeVars stayed empty on that publish, so the body still used the default cream canvas `#e7e3da`
+
+CreateOnly publish on Factory Demo, 2026-12-22: Portal Settings ThemeVars is `{"--site-canvas":"#ffffff"}` on master and on the CM Edge graph. Header Chrome is `bar`. The portal editing host deploy `f7baf14d5` includes the brand-hub white canvas default.
 
 ## Separate from presentation
 
-“Experience Edge didn't answer” on Media library and Brand grid is a Content Hub / Experience Edge loader failure. `examples/portal/.env.local` is missing in this workspace. Recheck those sections after the presentation publish. Empty picks and the guide banner image can stay empty until Content Hub Edge answers.
+“Experience Edge didn't answer” on Media library and Brand grid is a Content Hub / Experience Edge loader failure. `examples/portal/.env.local` has empty Sitecore Edge context ids in this workspace. Recheck those sections after the presentation publish. Empty picks and the guide banner image can stay empty until Content Hub Edge answers.
 
 ## Out of scope
 

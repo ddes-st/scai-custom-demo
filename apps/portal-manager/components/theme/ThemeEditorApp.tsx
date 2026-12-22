@@ -232,7 +232,7 @@ export function ThemeEditorApp() {
         <section className="te-section" key={group}>
           <h2>{group}</h2>
           {tokens.map((t) => t.type === "color"
-            ? <ColorRow key={t.key} label={t.label} hint={t.hint} value={draft.vars[t.key] ?? ""} inherited={t.default} onChange={(v) => setVar(t.key, v)} />
+            ? <ColorRow key={t.key} label={t.label} hint={t.hint} value={draft.vars[t.key] ?? ""} inherited={inheritVars[t.key] ?? t.default} onChange={(v) => setVar(t.key, v)} />
             : <LengthRow key={t.key} token={t} value={draft.vars[t.key] ?? ""} onChange={(v) => setVar(t.key, v)} />)}
         </section>
       ))}
