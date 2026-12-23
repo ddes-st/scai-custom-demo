@@ -1,0 +1,31 @@
+﻿---
+ID: "3b614372-7bb8-465b-9262-ef11e730add8"
+Parent: "431ab7c5-4704-4e24-b59f-f17a98cf5c5b"
+Template: "48b29018-6c43-4953-a332-da092c4cf220"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/o-seu-parceiro-recusa-usar-aparelhos-auditivos-como-lidar/Data/Article_Clinic_Map_Local"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193410Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e0ea3020-0766-4c9e-a823-a72b6d5586c5"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T193410Z

@@ -1,0 +1,46 @@
+﻿---
+ID: "eaf8e21c-8ee1-4c91-a1ef-2fdb8601850b"
+Parent: "c21ae3b2-492e-43eb-adda-3e2aa51b631e"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/9-principais-sinais-de-surdez/Data/Comunicare_-_Article_Hero_-_9_Sinais_de_Surdez/Comunicare - Article Slide"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: Conheça os 9 principais sinais de surdez
+    - ID: "2441786d-3461-4129-870d-448832993247"
+      Hint: PrimaryLink
+      Value: |
+        <link text="Marque uma avaliação" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/centros-auditivos/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261208T101012Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/110109-eskvxdgysuaszzyh9n1n7q-original?v=8b00a9a6" dam-id="ESkvxdgySUaSZZyh9N1N7Q" width="5184" height="2916" alt="mulher-caminhando-na-cidade-com-aparelhos-auditivos" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/110109/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "418ea0e7-a084-4b06-aafb-9f6a0096708b"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T101157Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: |
+        <p>Entenda como identificar os primeiros sinais de perda auditiva e por que agir cedo pode fazer toda a diferença na sua qualidade de vida.</p><div class="article-meta"><div><span>Publicado</span><span>29/06/2026,</span></div><div><span>atualizado 30/09/2026</span></div><div><span>4 Minutos de leitura</span></div></div><div class="article-tags"><span>Saúde Auditiva</span><span>Perda Auditiva</span><span class="article-share">Partilhar artigo</span></div>

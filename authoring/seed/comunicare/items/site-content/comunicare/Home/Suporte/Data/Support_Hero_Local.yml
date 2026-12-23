@@ -1,0 +1,31 @@
+﻿---
+ID: "f7335a02-18c9-4e8e-bfc7-7c1a8d2d6e1f"
+Parent: "2e43ed81-eeec-4431-b0b5-fb997d3f2db8"
+Template: "91715b4f-d2ef-4748-ab3a-3653739f4c19"
+Path: /sitecore/content/WSA/comunicare/Home/Suporte/Data/Support_Hero_Local
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193221Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "6499f5ec-b843-4713-84e9-c428456a2846"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T193221Z

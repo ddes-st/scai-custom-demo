@@ -71,6 +71,8 @@ const sites = collections.flatMap((entry) => entry.sites.map((site) => ({
   host: site.host,
   renderingHost: site.renderingHost,
   pos: site.pos,
+  language: site.language || "en",
+  languages: site.languages?.length ? site.languages : [site.language || "en"],
   setup: site.setup ?? "",
 })));
 

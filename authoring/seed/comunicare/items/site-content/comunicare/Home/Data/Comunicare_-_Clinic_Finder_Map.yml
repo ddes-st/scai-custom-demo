@@ -1,0 +1,31 @@
+﻿---
+ID: "a30a12d3-94a8-41c8-bced-c7f5b5c78985"
+Parent: "61e27aba-8561-4597-b49f-b4daa8b6e4af"
+Template: "48b29018-6c43-4953-a332-da092c4cf220"
+Path: "/sitecore/content/WSA/comunicare/Home/Data/Comunicare_-_Clinic_Finder_Map"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T191043Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "0367ebbf-0f58-402b-8eaa-962f76f3c0af"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T191043Z

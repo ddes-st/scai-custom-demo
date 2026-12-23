@@ -1,0 +1,45 @@
+﻿---
+ID: "b6a194bb-6abc-4458-b1dc-a1f52e549b44"
+Parent: "1c788ace-9662-443e-97c7-b5d1bc9d9738"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Data/HeroBannerCarousels/Comunicare - Support Hero/Comunicare - Support Slide"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: "Aparelhos Auditivos: Suporte e Guias"
+    - ID: "2441786d-3461-4129-870d-448832993247"
+      Hint: PrimaryLink
+      Value: |
+        <link text="Obtenha ajuda" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/marcar-consulta/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193127Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109960-support-hero-signia?v=e1dc6803" dam-id="vPIOqaxbQ_yLSghpJ85Xfg" width="2000" height="1125" alt="Aparelho auditivo Signia" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109960/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "a029a309-e1bd-4aff-965b-7d037c9e2391"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T224200Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: <p>Dicas e melhores práticas para garantir a melhor experiência auditiva.</p>

@@ -1,0 +1,14 @@
+{
+  "namespace": "Core.Comunicare",
+  "dependsOn": ["Core.Wsa", "Core.WsaProject"],
+  "items": {
+    "includes": [
+      {
+        "name": "site-content",
+        "path": "/sitecore/content/WSA/comunicare",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+﻿---
+ID: "e109d01f-cec6-4bfc-abc9-389a96bfce48"
+Parent: "ed8f82b0-ee6a-4dd0-b931-113ae55672c4"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Data/HeroBannerCarousels/Comunicare - Hero Banner Carousel/Comunicare - Slide Unidades"
+SharedFields:
+- ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
+  Hint: __Sortorder
+  Value: 200
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "56654969-1250-4813-b0c7-b8eefe042059"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: More than 100 locations across Brazil
+    - ID: "2441786d-3461-4129-870d-448832993247"
+      Hint: PrimaryLink
+      Value: |
+        <link text="Find a location" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/centros-auditivos/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180600Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109460-brazil-map?v=d8266f24" dam-id="EJ9U2M3kQyaMT_7FAHATaQ" width="2000" height="1500" alt="Comunicare Brazil map" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109460/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "4a86ba10-54ec-486a-adce-09af57905a86"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T201149Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: <p>We are in more than 100 locations across Brazil to look after your hearing health.</p>
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: Mais de 100 unidades pelo Brasil
+    - ID: "2441786d-3461-4129-870d-448832993247"
+      Hint: PrimaryLink
+      Value: |
+        <link text="Encontre uma unidade" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/centros-auditivos/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180512Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109460-brazil-map?v=d8266f24" dam-id="EJ9U2M3kQyaMT_7FAHATaQ" width="2000" height="1500" alt="Mapa do Brasil Comunicare" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109460/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "d8c5af31-a50f-420e-a25e-1757d3e5dddb"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T201058Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: <p>Estamos presentes em mais de 100 unidades em todo o Brasil para cuidar da sua saúde auditiva.</p>

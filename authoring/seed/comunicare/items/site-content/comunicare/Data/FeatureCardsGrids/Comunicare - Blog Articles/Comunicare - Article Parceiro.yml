@@ -1,0 +1,46 @@
+﻿---
+ID: "c4fcfabe-5fa7-45c0-9b88-4c7da86aa404"
+Parent: "ef5e53c8-528b-4461-9d30-70061f12225c"
+Template: "e2014bdc-3af2-4add-a731-86e873ebf24c"
+Path: "/sitecore/content/WSA/comunicare/Data/FeatureCardsGrids/Comunicare - Blog Articles/Comunicare - Article Parceiro"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193147Z
+    - ID: "3d6a0f6b-523e-491a-8b4d-2b84f10855c2"
+      Hint: CardLink
+      Value: |
+        <link text="Ler artigo" anchor="" linktype="internal" class="" title="" target="" querystring="" id="{8D87F4E7-4184-48B1-85F8-228F4419BEDF}" />
+    - ID: "3f85410a-d1a3-426d-9908-777c3a0b7de0"
+      Hint: CardDescription
+      Value: |
+        <p class="blog-meta">04/12/2026 • 3 Minutos de leitura</p><div class="blog-tags"><span>Saúde Auditiva</span><span>Reabilitação Auditiva</span></div>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "cd747686-b396-41c8-80a3-8fa1635eaf19"
+    - ID: "ad732d62-2a3e-452a-b7d6-8f943b616f6d"
+      Hint: CardImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109329-article-couple?v=a3668a09" dam-id="yN6FG7szRlykY4nVLPsV5A" width="2000" height="1125" alt="Couple gazing at each other, one wearing hearing aids" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109329/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c0500111-9439-41c0-89e5-d44cf419ef50"
+      Hint: CardTitle
+      Value: "O seu parceiro se recusa a usar aparelhos auditivos? Como lidar e melhorar a comunicação no casal"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T223557Z

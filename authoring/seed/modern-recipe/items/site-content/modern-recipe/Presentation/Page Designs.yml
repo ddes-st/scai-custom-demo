@@ -1,0 +1,38 @@
+﻿---
+ID: "a9adbc9c-cb84-4d91-85f0-d92f1f875481"
+Parent: "8537f880-99d7-47ec-b2b3-da04ca70a471"
+Template: "e187c021-1120-44d3-a5e2-40f815504c28"
+Path: "/sitecore/content/group/modern-recipe/Presentation/Page Designs"
+SharedFields:
+- ID: "ba1f60d6-3deb-40cc-bb61-eec772279ee1"
+  Hint: TemplatesMapping
+  Value: "%7bF4DFF333-EA18-4310-B5A2-90D09FBEE543%7d%3d%257BB0D392BE-C460-49A8-B557-642A2EFC9C25%257D%26%7bCEBD0936-6B37-42B5-B169-369BB1C3C06A%7d%3d%257BB0D392BE-C460-49A8-B557-642A2EFC9C25%257D%26%7b74360AD2-D3DF-4FCE-834C-2F5420488677%7d%3d%257BB0D392BE-C460-49A8-B557-642A2EFC9C25%257D%26%7b61AA2FD9-3A69-4F7A-963D-BCFB98829EDF%7d%3d%257BB0D392BE-C460-49A8-B557-642A2EFC9C25%257D%26%7b50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE%7d%3d%257BB0D392BE-C460-49A8-B557-642A2EFC9C25%257D"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "95592336-a628-4a71-9e51-c5fb134d7712"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261002T094019Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "0b8e581e-137c-437c-b958-99f4903a6c95"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T202438Z

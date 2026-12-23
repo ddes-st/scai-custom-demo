@@ -1,0 +1,42 @@
+﻿---
+ID: "0658741e-d02f-4063-a8c4-8b35537ec7a7"
+Parent: "4d031e7d-eab3-4805-9846-aed4ea2ff492"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/como-proteger-os-seus-aparelhos-auditivos-em-todas-as-estacoes-do-ano/Data/Comunicare_-_Seasons_Hero/Comunicare - Seasons Slide"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: Como proteger os seus aparelhos auditivos em todas as estações do ano
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T223613Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109339-article-canoe?v=eb6647f6" dam-id="3vASaLSmT3Cv-hkibYprHg" width="2000" height="1125" alt="Casal a fazer canoagem" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109339/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "29fbc704-d417-465b-bf02-29ecc2f3dc08"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T223613Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: |
+        <p>As alterações do clima ao longo do ano podem influenciar o desempenho dos aparelhos auditivos. Neste artigo você encontrará estratégias simples e eficazes para proteger os seus dispositivos em qualquer estação do ano e manter uma qualidade de som consistente.</p><div class="article-meta"><div><span>Publicado</span><span>25/11/2026,</span></div><div><span>atualizado 25/11/2026</span></div><div><span>3 Minutos de leitura</span></div></div><div class="article-tags"><span>Manutenção de Aparelhos Auditivos</span><span>Dicas</span><span class="article-share">Partilhar artigo</span></div>

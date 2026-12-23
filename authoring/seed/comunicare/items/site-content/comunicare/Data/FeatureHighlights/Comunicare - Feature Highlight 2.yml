@@ -1,0 +1,88 @@
+﻿---
+ID: "676801de-d08b-402c-aa04-5b20c97849f8"
+Parent: "6e2e9529-dad8-4978-b9d2-1aa23bdd83ac"
+Template: "73a389ee-482a-4974-b4cf-76996b15a5f3"
+Path: "/sitecore/content/WSA/comunicare/Data/FeatureHighlights/Comunicare - Feature Highlight 2"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180551Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5f369cde-7169-4823-bb4a-8c68f68e0c82"
+      Hint: EyebrowText
+      Value: Change your hearing experience
+    - ID: "801e9d29-fa73-4b5a-8cde-04cde87dae6a"
+      Hint: Title
+      Value: Comunicare by your side, looking after your hearing
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "2a088fcd-b13b-4c8e-acec-a49415efe4ec"
+    - ID: "a6546f1c-d76a-4e24-990d-46e3d464c491"
+      Hint: Description
+      Value: <p>Change your hearing experience</p>
+    - ID: "aefd22cc-1d3e-4f53-a7f3-d30ccf7030af"
+      Hint: FeatureImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109505-feature-consultation?v=a52389a2" dam-id="XtxPzya6QMearkgZ3etl9Q" width="2000" height="1500" alt="Comunicare specialist consultation" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109505/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T084600Z
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180445Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5f369cde-7169-4823-bb4a-8c68f68e0c82"
+      Hint: EyebrowText
+      Value: O primeiro passo para uma reabilitação auditiva eficaz.
+    - ID: "801e9d29-fa73-4b5a-8cde-04cde87dae6a"
+      Hint: Title
+      Value: Avaliação Auditiva Completa
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "7d0077c7-d72f-4c97-9a02-a22247246684"
+    - ID: "a6546f1c-d76a-4e24-990d-46e3d464c491"
+      Hint: Description
+      Value: <p>Na Comunicare, acreditamos que uma boa audição começa com uma avaliação audiológica completa e precisa. Muito mais do que um teste rápido, a nossa avaliação é conduzida por um audiologista, que utiliza tecnologia de ponta para analisar em detalhe o seu perfil auditivo.</p><p>Durante esta consulta, realizamos uma série de exames que nos permitem identificar o tipo e o grau da sua perda auditiva, bem como possíveis causas associadas. O objetivo é fornecer um diagnóstico fiável e rigoroso, que sirva de base para um plano de reabilitação auditiva totalmente personalizado.</p><p>No final da avaliação, os resultados serão analisados consigo com total transparência e esclarecimento. A partir daí, poderá explorar, sem qualquer compromisso, as soluções auditivas mais adequadas às suas necessidades e ao seu estilo de vida. A sua saúde auditiva merece uma abordagem completa, profissional e centrada em você.</p>
+    - ID: "aefd22cc-1d3e-4f53-a7f3-d30ccf7030af"
+      Hint: FeatureImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/28aacca472ab40a6a733e4e801f4aa4f?v=83dcbdaf" dam-id="gm2BDKswQ7qUzTb6nEStaw" width="1243" height="1196" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/110021/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T101027Z

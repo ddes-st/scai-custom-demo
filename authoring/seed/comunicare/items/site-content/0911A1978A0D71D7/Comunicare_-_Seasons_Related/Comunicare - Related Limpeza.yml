@@ -1,0 +1,46 @@
+﻿---
+ID: "89ed5943-70b8-4b09-8c18-c882f7c0a9f5"
+Parent: "32893d29-1b48-4679-b799-2225becabc17"
+Template: "e2014bdc-3af2-4add-a731-86e873ebf24c"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/como-proteger-os-seus-aparelhos-auditivos-em-todas-as-estacoes-do-ano/Data/Comunicare_-_Seasons_Related/Comunicare - Related Limpeza"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T223646Z
+    - ID: "3d6a0f6b-523e-491a-8b4d-2b84f10855c2"
+      Hint: CardLink
+      Value: |
+        <link text="Ler artigo" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/blog/como-limpar-receptores-e-microfones-de-aparelhos-auditivos/" />
+    - ID: "3f85410a-d1a3-426d-9908-777c3a0b7de0"
+      Hint: CardDescription
+      Value: |
+        <p class="blog-meta">04/11/2025 • 2 Minutos de leitura</p><div class="blog-tags"><span>Aparelhos Auditivos</span><span>Manutenção de Aparelhos Auditivos</span></div>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "082e4b5a-3a17-48fc-a890-79427b75da3b"
+    - ID: "ad732d62-2a3e-452a-b7d6-8f943b616f6d"
+      Hint: CardImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/110030-related-cleaning?v=1ae7e76a" dam-id="lvpBEvX3RpiaEpXGK1CwGw" width="2000" height="1125" alt="Homem a segurar um aparelho auditivo" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/110030/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c0500111-9439-41c0-89e5-d44cf419ef50"
+      Hint: CardTitle
+      Value: O guia completo para a limpeza profunda de auscultadores e microfones de aparelhos auditivos
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T224202Z

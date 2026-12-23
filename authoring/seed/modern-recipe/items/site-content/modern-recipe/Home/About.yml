@@ -1,0 +1,123 @@
+﻿---
+ID: "0fcbf890-1ee0-46ac-95f7-a77c94f2189a"
+Parent: "c6bf86d5-7000-451b-af53-8e4668a4bfae"
+Template: "f4dff333-ea18-4310-b5a2-90d09fbee543"
+Path: "/sitecore/content/group/modern-recipe/Home/About"
+SharedFields:
+- ID: "24171bf1-c0e1-480e-be76-4c0a1876f916"
+  Hint: Page Design
+  Value: "{B0D392BE-C460-49A8-B557-642A2EFC9C25}"
+- ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
+  Hint: __Thumbnail
+  Value: |
+    <image mediaid="{6E70B539-FA58-473A-833D-D262128BF48C}" />
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "ebd08a8b-59f4-427a-81ea-043f96cce578"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{EF511B43-B09E-4199-86E7-F2A44F4E794C}"
+              p:before="*"
+              s:ds="local:/Data/About_hero"
+              s:id="{A41A47A5-D305-4ADC-BFC8-CCB0F301DDCF}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B24A1E4D0-EDB8-40A5-81E3-80D2ADB14D41%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=1&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{B360A81C-13E3-46ED-9BB8-D71612A75421}"
+              p:after="r[@uid='{EF511B43-B09E-4199-86E7-F2A44F4E794C}']"
+              s:ds="local:/Data/Good_food"
+              s:id="{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B700CA3F8-4D4B-48BF-A58A-42A36F900F08%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=2&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{7ECDE391-7F80-4FD1-BDE0-C8BF6BE3453D}"
+              p:after="r[@uid='{B360A81C-13E3-46ED-9BB8-D71612A75421}']"
+              s:ds="local:/Data/Chef_Brooke_Feature"
+              s:id="{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B700CA3F8-4D4B-48BF-A58A-42A36F900F08%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=4&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{2DB16048-62CD-4F8D-8C7D-06994932369C}"
+              p:after="r[@uid='{7ECDE391-7F80-4FD1-BDE0-C8BF6BE3453D}']"
+              s:ds="local:/Data/Feed_yourself"
+              s:id="{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B700CA3F8-4D4B-48BF-A58A-42A36F900F08%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=3&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{415782FD-92F7-4E92-9DE5-DC6BC8F843B5}"
+              p:after="r[@uid='{2DB16048-62CD-4F8D-8C7D-06994932369C}']"
+              s:ds="local:/Data/Your_way_all_day"
+              s:id="{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B700CA3F8-4D4B-48BF-A58A-42A36F900F08%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=5&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{66182FF0-1AF0-4E21-BBBB-EB364A3F58E5}"
+              p:after="r[@uid='{415782FD-92F7-4E92-9DE5-DC6BC8F843B5}']"
+              s:ds="local:/Data/Earth_friendly_food"
+              s:id="{85CC2A41-AC6F-4C10-9C2F-44308B48C453}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7B700CA3F8-4D4B-48BF-A58A-42A36F900F08%7D&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=6&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{4D770457-FE93-40BC-99D9-BE5AF513F4BA}"
+              p:after="r[@uid='{66182FF0-1AF0-4E21-BBBB-EB364A3F58E5}']"
+              s:ds="local:/Data/Solutions_tabs_layout"
+              s:id="{E194B962-0617-4A10-B4DB-2A4D19248C13}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=9&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{7CA5B2E9-E977-4852-B977-7DC090974000}"
+              p:after="r[@uid='{4D770457-FE93-40BC-99D9-BE5AF513F4BA}']"
+              s:ds="local:/Data/Read_our_latest"
+              s:id="{E194B962-0617-4A10-B4DB-2A4D19248C13}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=7&amp;Include in schema"
+              s:ph="headless-main" />
+            <r
+              uid="{2F7A5210-1CCB-4FE6-8EE9-648E4A2A9EFB}"
+              p:after="*[1=2]"
+              s:ds="local:/Data/Get_started_panel"
+              s:id="{E194B962-0617-4A10-B4DB-2A4D19248C13}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;DynamicPlaceholderId=8&amp;Include in schema"
+              s:ph="headless-main" />
+          </d>
+        </r>
+    - ID: "1cd91ae6-dbe5-40ef-b819-b1959a8a6903"
+      Hint: Title
+      Value: About us
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261002T094053Z
+    - ID: "4e0720e9-9d50-4ddc-87cf-ecd65e8e94c8"
+      Hint: NavigationTitle
+      Value: About us
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "d1dd698d-ebc5-4d5d-b8d6-856ff1b755a8"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T212021Z

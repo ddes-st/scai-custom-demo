@@ -10,6 +10,8 @@
  * The Sites API needs an environment automation client: XMC_CLIENT_ID and
  * XMC_CLIENT_SECRET. The interactive CLI login is used only to find the
  * environment and to read the content tree.
+ * Sites use catalog language and languages. Comunicare defaults to pt-BR and
+ * also supports en. Other sites stay on en.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -95,7 +97,31 @@ async function sitesApi(method, path, body) {
   return payload;
 }
 
-const list = (payload) => (Array.isArray(payload) ? payload : payload?.data ?? []);
+const list = (payload) => (Array.isArray(payload) ? payload : payload?.data ?? payload?.sites ?? payload?.collections ?? []);
+const compactId = (value) => String(value ?? "").replace(/[{}-]/g, "").toLowerCase();
+const sameId = (left, right) => compactId(left) !== "" && compactId(left) === compactId(right);
+const siteListed = (sites, site, collection) =>
+  sites.some((item) => String(item.name ?? "").toLowerCase() === site.site.toLowerCase() && sameId(item.collectionId, collection.id));
+const languageName = (value) => String(value ?? "").trim();
+const languageParts = (name) => {
+  const [languageCode, regionCode] = languageName(name).split("-");
+  return { languageCode, regionCode: regionCode || undefined, name: languageName(name) };
+};
+const sameLanguages = (left, right) => {
+  const a = [...new Set((left ?? []).map(languageName).filter(Boolean))].sort();
+  const b = [...new Set((right ?? []).map(languageName).filter(Boolean))].sort();
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+};
+
+async function loadSites() {
+  return list(await sitesApi("GET", "/api/v1/sites"));
+}
+
+async function findSite(sites, site, collection) {
+  if (siteListed(sites, site, collection)) return sites;
+  const named = list(await sitesApi("GET", `/api/v1/sites?name=${encodeURIComponent(site.site)}`));
+  return siteListed(named, site, collection) ? [...sites, ...named] : sites;
+}
 
 async function waitForJob(handle) {
   for (let attempt = 0; attempt < 60; attempt++) {
@@ -144,44 +170,88 @@ const template = templates.find((item) => /empty/i.test(item.name ?? "")) ?? tem
 if (!template?.id) throw new Error("No site template is available in this environment.");
 console.log(`Site template: ${template.name}`);
 
-let sites = list(await sitesApi("GET", "/api/v1/sites"));
+let environmentLanguages = list(await sitesApi("GET", "/api/v1/languages"));
+const environmentLanguageNames = () => environmentLanguages.map((item) => languageName(item.name ?? item.regionalIsoCode ?? item.iso)).filter(Boolean);
+for (const language of [...new Set(SITES.flatMap((site) => site.languages ?? [site.language || "en"]))]) {
+  if (environmentLanguageNames().some((name) => name.toLowerCase() === language.toLowerCase())) continue;
+  const parts = languageParts(language);
+  console.log(`+ language ${language}`);
+  await sitesApi("POST", "/api/v1/languages", {
+    languageCode: parts.languageCode,
+    ...(parts.regionCode ? { regionCode: parts.regionCode, name: parts.name } : {}),
+    fallbackLanguage: "en",
+  });
+  environmentLanguages = list(await sitesApi("GET", "/api/v1/languages"));
+}
+
+async function syncSiteLanguages(liveSite, site) {
+  const wanted = site.languages?.length ? site.languages : [site.language || "en"];
+  const current = liveSite.supportedLanguages ?? liveSite.languages ?? [];
+  if (!sameLanguages(current, wanted)) {
+    console.log(`  languages ${site.site}: ${wanted.join(", ")}`);
+    await sitesApi("PATCH", `/api/v1/sites/${liveSite.id}`, { supportedLanguages: wanted });
+  }
+  const hosts = list(await sitesApi("GET", `/api/v1/sites/${liveSite.id}/hosts`));
+  for (const host of hosts) {
+    const patch = {};
+    const currentHost = host.editingHost?.name ?? host.renderingHost?.name ?? "";
+    if (currentHost !== site.renderingHost) patch.editingHost = site.renderingHost;
+    if (languageName(host.languageSettings?.defaultLanguage) !== languageName(site.language || "en")) {
+      patch.languageSettings = {
+        ...(host.languageSettings ?? {}),
+        defaultLanguage: site.language || "en",
+        itemLanguageFallback: host.languageSettings?.itemLanguageFallback ?? true,
+        fieldLanguageFallback: host.languageSettings?.fieldLanguageFallback ?? true,
+      };
+    }
+    if (!Object.keys(patch).length) continue;
+    await sitesApi("PATCH", `/api/v1/sites/${liveSite.id}/hosts/${host.id}`, patch).catch((error) => {
+      console.log(`  ! host settings for ${site.site}: ${error.message}`);
+    });
+  }
+}
+
+let sites = await loadSites();
 for (const site of SITES) {
   if (blocked.includes(`/sitecore/content/${site.collection}`)) continue;
   const collection = collections.find((item) => item.name === site.collection);
   if (!collection) throw new Error(`Collection ${site.collection} was not created.`);
-  if (sites.some((item) => item.name === site.site && item.collectionId === collection.id)) {
+  sites = await findSite(sites, site, collection);
+  if (siteListed(sites, site, collection)) {
     console.log(`= site ${site.collection}/${site.site}`);
+    const liveSite = sites.find((item) => String(item.name ?? "").toLowerCase() === site.site.toLowerCase() && sameId(item.collectionId, collection.id));
+    if (liveSite) await syncSiteLanguages(liveSite, site);
     continue;
   }
   const contentPath = `/sitecore/content/${site.collection}/${site.site}`;
   if (await authoringItem(contentPath)) {
     blocked.push(contentPath);
     console.log(`! ${contentPath} is already in the content tree, so Channels cannot adopt it.`);
+    console.log(`  Channels sites: ${sites.map((item) => `${item.name}@${item.collectionId}`).join(", ") || "(none)"}`);
     continue;
   }
   console.log(`+ site ${site.collection}/${site.site}`);
+  const language = site.language || "en";
+  const languages = site.languages?.length ? site.languages : [language];
   const created = await sitesApi("POST", "/api/v1/sites", {
     siteName: site.site,
     displayName: site.display,
     templateId: template.id,
     collectionId: collection.id,
-    language: "en",
-    languages: ["en"],
+    language,
+    languages,
     hostName: site.host,
-    posMappings: [{ name: site.pos, language: "en" }],
+    posMappings: languages.map((name) => ({ name: site.pos, language: name })),
   });
   if (created.handle) await waitForJob(created.handle);
-  sites = list(await sitesApi("GET", "/api/v1/sites"));
-  const createdSite = sites.find((item) => item.name === site.site && item.collectionId === collection.id);
-  if (!createdSite) continue;
-  const hosts = list(await sitesApi("GET", `/api/v1/sites/${createdSite.id}/hosts`));
-  for (const host of hosts) {
-    const current = host.editingHost?.name ?? host.renderingHost?.name ?? "";
-    if (current === site.renderingHost) continue;
-    await sitesApi("PATCH", `/api/v1/sites/${createdSite.id}/hosts/${host.id}`, { editingHost: site.renderingHost }).catch((error) => {
-      console.log(`  ! rendering host for ${site.site}: ${error.message}`);
-    });
+  for (let attempt = 0; attempt < 12; attempt++) {
+    sites = await findSite(await loadSites(), site, collection);
+    if (siteListed(sites, site, collection)) break;
+    await new Promise((resolve) => setTimeout(resolve, 5000));
   }
+  const createdSite = sites.find((item) => String(item.name ?? "").toLowerCase() === site.site.toLowerCase() && sameId(item.collectionId, collection.id));
+  if (!createdSite) continue;
+  await syncSiteLanguages(createdSite, site);
 }
 
 if (blocked.length) {

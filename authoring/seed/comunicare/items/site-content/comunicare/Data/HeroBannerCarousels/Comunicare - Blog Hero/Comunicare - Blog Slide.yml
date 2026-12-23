@@ -1,0 +1,41 @@
+﻿---
+ID: "2d93d3f8-4da2-40f6-8250-51e89c703d3f"
+Parent: "cfd83ea4-3868-47a5-a041-3bcc54739910"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Data/HeroBannerCarousels/Comunicare - Blog Hero/Comunicare - Blog Slide"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: Notícias e artigos sobre audição
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193127Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109323-blog-hero-laughing?v=719a48d4" dam-id="R7iQ2yMnRMyDgjhaNGpiGA" width="2000" height="1125" alt="Man laughing while wearing hearing aids" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109323/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "782f764b-8c4d-444e-878b-e57efa68ebc2"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T194654Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: "<p>Mantenha-se atualizado sobre perda auditiva, aparelhos auditivos e dicas para uma melhor audição. Obtenha conselhos de especialistas, dicas de manutenção e muito mais.</p>"

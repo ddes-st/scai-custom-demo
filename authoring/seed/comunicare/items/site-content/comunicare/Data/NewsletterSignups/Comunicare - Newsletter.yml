@@ -1,0 +1,127 @@
+﻿---
+ID: "e7584e9a-067a-41ba-b412-d21888e02577"
+Parent: "af901af2-cb85-437a-a81b-5f88e76a83b8"
+Template: "a16caf37-8ef7-4fb1-a6d4-a85638f4eb15"
+Path: "/sitecore/content/WSA/comunicare/Data/NewsletterSignups/Comunicare - Newsletter"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180551Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "7e630b65-08c4-45db-900a-98f76e8365b0"
+      Hint: SuccessMessage
+      Value: You are signed up.
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "0d3738a1-4778-4107-949a-faa1bfed964a"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T180704Z
+    - ID: "d9ef8800-c008-4205-82bc-c6f7ffd8329f"
+      Hint: Description
+      Value: <p>Sign up for tips on how to protect and improve your hearing. We only send relevant content.</p>
+    - ID: "e2a5eaf9-edc2-464c-9cbb-2635fe5d6af0"
+      Hint: PlaceholderText
+      Value: Email
+    - ID: "f6a33cbc-2271-4f11-89d1-fca832a641a4"
+      Hint: Title
+      Value: Stay up to date
+  - Version: 2
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180446Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "7e630b65-08c4-45db-900a-98f76e8365b0"
+      Hint: SuccessMessage
+      Value: Subscription received.
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "5eb972a5-6af5-4a3d-a071-54cbbff36990"
+    - ID: "9857f526-390f-48df-b6d1-1a97cc328e8f"
+      Hint: __Version Name
+      Value: AI translated
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c8f93afe-bfd4-4e8f-9c61-152559854661"
+      Hint: __Valid from
+      Value: 20261208T100019Z
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T100033Z
+    - ID: "d9ef8800-c008-4205-82bc-c6f7ffd8329f"
+      Hint: Description
+      Value: <p>Sign up to receive tips on how to protect and improve your hearing. We will only send relevant content.</p>
+    - ID: "e2a5eaf9-edc2-464c-9cbb-2635fe5d6af0"
+      Hint: PlaceholderText
+      Value: Email
+    - ID: "e59c4d09-0b59-4053-bbae-a33e36163807"
+      Hint: ButtonText
+      Value: Sign up
+    - ID: "f6a33cbc-2271-4f11-89d1-fca832a641a4"
+      Hint: Title
+      Value: Stay up to date with the latest news
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180446Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "7e630b65-08c4-45db-900a-98f76e8365b0"
+      Hint: SuccessMessage
+      Value: Inscrição recebida.
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "9e4c74b3-0797-4871-9b0d-c135db1691f5"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T180446Z
+    - ID: "d9ef8800-c008-4205-82bc-c6f7ffd8329f"
+      Hint: Description
+      Value: "<p>Inscreva-se para receber dicas sobre como proteger e melhorar sua audição. Enviaremos apenas conteúdos relevantes.</p>"
+    - ID: "e2a5eaf9-edc2-464c-9cbb-2635fe5d6af0"
+      Hint: PlaceholderText
+      Value: "E-mail"
+    - ID: "e59c4d09-0b59-4053-bbae-a33e36163807"
+      Hint: ButtonText
+      Value: "Inscreva-se"
+    - ID: "f6a33cbc-2271-4f11-89d1-fca832a641a4"
+      Hint: Title
+      Value: Fique por dentro das novidades

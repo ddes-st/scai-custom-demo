@@ -1,0 +1,46 @@
+﻿---
+ID: "1b778264-5fea-4979-91c5-35abd35c5e9d"
+Parent: "8141999f-f1fb-46bc-8afc-bfe24e51d87d"
+Template: "4828b260-dc19-4c4f-bf0e-1dd5ae47edcc"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/o-que-e-reabilitacao-auditiva/Data/Comunicare_-_Article_Hero_-_Reabilitacao_Auditiva/Comunicare - Article Slide"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "1474d8b8-e0ec-4846-9710-6a81df7a519f"
+      Hint: SlideTitle
+      Value: "Reabilitação auditiva: O que é, como funciona e quem se beneficia"
+    - ID: "2441786d-3461-4129-870d-448832993247"
+      Hint: PrimaryLink
+      Value: |
+        <link text="Marque uma avaliação" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.comunicareaparelhosauditivos.com/centros-auditivos/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T232428Z
+    - ID: "25d25511-69d5-489b-8df0-ab9ae8f48964"
+      Hint: SlideImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/110061-obz30zvxrrinhxr4cgsdpw-original?v=7c29a30b" dam-id="ObZ30zvXRRiNHXR4Cgsdpw" width="1200" height="900" alt="homem-na-floresta-com-aparelhos-auditivos" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/110061/thumbnail" />
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "80fcd416-ab85-48c3-b6dd-524468b71db1"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T234904Z
+    - ID: "f3094864-2fa0-4bb4-b4a6-a773bf06b96f"
+      Hint: SlideSubtitle
+      Value: |
+        <p>A reabilitação auditiva ajuda o cérebro a se adaptar ao uso de aparelhos auditivos e melhora sua capacidade de comunicação. Descubra como esse treinamento personalizado melhora sua jornada auditiva e aumenta sua confiança para se comunicar no dia a dia.</p><div class="article-meta"><div><span>Publicado</span><span>03/11/2026,</span></div><div><span>atualizado 03/11/2026</span></div><div><span>4 Minutos de leitura</span></div></div><div class="article-tags"><span>Saúde Auditiva</span><span>Reabilitação Auditiva</span><span class="article-share">Partilhar artigo</span></div>

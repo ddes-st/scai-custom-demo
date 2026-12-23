@@ -1,0 +1,46 @@
+﻿---
+ID: "229fd00e-3ba8-497f-bacb-9d0b52e1254c"
+Parent: "ef5e53c8-528b-4461-9d30-70061f12225c"
+Template: "e2014bdc-3af2-4add-a731-86e873ebf24c"
+Path: "/sitecore/content/WSA/comunicare/Data/FeatureCardsGrids/Comunicare - Blog Articles/Comunicare - Article Estacoes"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193149Z
+    - ID: "3d6a0f6b-523e-491a-8b4d-2b84f10855c2"
+      Hint: CardLink
+      Value: |
+        <link text="Ler artigo" anchor="" linktype="internal" class="" title="" target="" querystring="" id="{1FFEDBB5-F6D8-4CAD-99E0-62CAFCCF6C8B}" />
+    - ID: "3f85410a-d1a3-426d-9908-777c3a0b7de0"
+      Hint: CardDescription
+      Value: |
+        <p class="blog-meta">25/11/2026 • 3 Minutos de leitura</p><div class="blog-tags"><span>Manutenção de Aparelhos Auditivos</span><span>Dicas</span></div>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "f78959ad-8cbf-498c-8bdf-b22e381d3ea6"
+    - ID: "ad732d62-2a3e-452a-b7d6-8f943b616f6d"
+      Hint: CardImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109339-article-canoe?v=eb6647f6" dam-id="3vASaLSmT3Cv-hkibYprHg" width="2000" height="1125" alt="Couple canoeing" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109339/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c0500111-9439-41c0-89e5-d44cf419ef50"
+      Hint: CardTitle
+      Value: Como proteger os seus aparelhos auditivos em todas as estações do ano
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T223606Z

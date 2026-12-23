@@ -1,0 +1,14 @@
+{
+  "namespace": "Core.WsaProject",
+  "dependsOn": ["Core.Project"],
+  "items": {
+    "includes": [
+      {
+        "name": "project-templates",
+        "path": "/sitecore/templates/Project/WSA",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

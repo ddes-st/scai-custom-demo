@@ -1,0 +1,20 @@
+{
+  "namespace": "Core.ModernRecipe",
+  "dependsOn": ["Core.Shared"],
+  "items": {
+    "includes": [
+      {
+        "name": "page-templates",
+        "path": "/sitecore/templates/Project/core/Page Types/Modern Recipe",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      },
+      {
+        "name": "site-content",
+        "path": "/sitecore/content/group/modern-recipe",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateOnly"
+      }
+    ]
+  }
+}

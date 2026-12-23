@@ -1,8 +1,8 @@
 {
   "naming": {
     "brand": "lowercase brand or organization id, for example sodexo, loreal, chanel, comexposium",
-    "collection": "Sitecore site collection. Sodexo keeps group and marketing. A new brand uses <brand>-<division>, for example loreal-marketing.",
-    "site": "site name under the collection, for example sodexo, shared, sodexo-brand-hub"
+    "collection": "Sitecore site collection. Sodexo keeps group and marketing. WSA keeps WSA. A new brand uses <brand>-<division>, for example loreal-marketing.",
+    "site": "site name under the collection, for example sodexo, shared, modern-recipe, sodexo-brand-hub, comunicare"
   },
   "brands": [
     {
@@ -32,6 +32,13 @@
               "reset": true,
               "pull": true,
               "requires": ["Core.Content", "Core.Shared"]
+            },
+            {
+              "name": "Core.ModernRecipe",
+              "file": "authoring/seed/modern-recipe/modern-recipe.module.json",
+              "reset": true,
+              "pull": true,
+              "requires": ["Core.Content", "Core.Shared"]
             }
           ],
           "sites": [
@@ -50,6 +57,14 @@
               "renderingHost": "basic-nextjs",
               "pos": "sodexo",
               "modules": ["Core.Content", "Core.Shared", "Core.Sodexo"]
+            },
+            {
+              "id": "modern-recipe",
+              "name": "Modern Recipe",
+              "host": "sodexo-group-modern-recipe.vercel.app",
+              "renderingHost": "basic-nextjs",
+              "pos": "modern-recipe",
+              "modules": ["Core.Content", "Core.Shared", "Core.ModernRecipe"]
             }
           ]
         },
@@ -73,6 +88,50 @@
               "pos": "sodexo-brand-hub",
               "modules": ["Core.Portal"],
               "setup": "tools/sodexo-brand-hub-setup.mjs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wsa",
+      "name": "WSA",
+      "collections": [
+        {
+          "id": "WSA",
+          "name": "WSA",
+          "modules": [
+            {
+              "name": "Core.Wsa",
+              "file": "authoring/seed/wsa/wsa.module.json",
+              "reset": false,
+              "pull": false
+            },
+            {
+              "name": "Core.WsaProject",
+              "file": "authoring/seed/wsa-project/wsa-project.module.json",
+              "reset": true,
+              "pull": true,
+              "requires": ["Core.Wsa"]
+            },
+            {
+              "name": "Core.Comunicare",
+              "file": "authoring/seed/comunicare/comunicare.module.json",
+              "reset": true,
+              "pull": true,
+              "requires": ["Core.Wsa", "Core.WsaProject"]
+            }
+          ],
+          "sites": [
+            {
+              "id": "comunicare",
+              "name": "Comunicare",
+              "host": "comunicare.localhost",
+              "renderingHost": "basic-nextjs",
+              "pos": "comunicare",
+              "language": "pt-BR",
+              "languages": ["en", "pt-BR"],
+              "modules": ["Core.Wsa", "Core.WsaProject", "Core.Comunicare"]
             }
           ]
         }

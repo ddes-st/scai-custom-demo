@@ -1,0 +1,63 @@
+﻿---
+ID: "9af321d3-abce-4a89-a037-ad0465e5dc0e"
+Parent: "ae040a4b-d09b-4fb8-9918-10ab1f86194f"
+Template: "e187c021-1120-44d3-a5e2-40f815504c28"
+Path: /sitecore/content/WSA/comunicare/Presentation/Page Designs
+SharedFields:
+- ID: "ba1f60d6-3deb-40cc-bb61-eec772279ee1"
+  Hint: TemplatesMapping
+  Value: "{CEBD0936-6B37-42B5-B169-369BB1C3C06A}={68B38677-A58B-49F4-961A-C7B36710024D}&{7191330A-80DB-478A-A266-539E702B8E88}={ADB296E3-0225-4E43-B81D-36303BF7595A}&{F6497574-000C-4E2E-8D5C-5EA16B4C269B}={F866251F-CDA1-4DB0-94BC-395C064E5DCB}&{83BADB83-BC66-4541-A768-B02271C23F73}={5EE5B92F-3A4A-4727-A1F5-2949E34139D8}&{E46DCEB2-3240-47E4-89DA-1D21569E7D23}={C79F8EFD-E521-44E3-9D03-78CE029D0718}"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "0d7141f8-bea2-4b8f-b21a-25b6a104acb8"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T171148Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "3f330802-965e-4a72-9e9a-f8457ac5aa18"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T204011Z
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T202403Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "b2d2b0f9-3acc-4779-bac5-40dc4af78305"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T202403Z

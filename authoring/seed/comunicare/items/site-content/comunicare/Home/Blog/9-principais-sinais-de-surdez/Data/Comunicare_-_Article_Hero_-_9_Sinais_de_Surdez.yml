@@ -1,0 +1,34 @@
+﻿---
+ID: "c21ae3b2-492e-43eb-adda-3e2aa51b631e"
+Parent: "da4d4006-8e53-4ab5-8fff-51339a34f394"
+Template: "91715b4f-d2ef-4748-ab3a-3653739f4c19"
+Path: "/sitecore/content/WSA/comunicare/Home/Blog/9-principais-sinais-de-surdez/Data/Comunicare_-_Article_Hero_-_9_Sinais_de_Surdez"
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261208T100853Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "26e89f82-e3c0-4209-9370-0f77fd6db19c"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c278227b-e06a-4f97-a1d8-1c0505ac4781"
+      Hint: Title
+      Value: Artigo
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261208T101013Z

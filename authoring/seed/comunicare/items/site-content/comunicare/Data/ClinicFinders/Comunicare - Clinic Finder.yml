@@ -1,0 +1,72 @@
+﻿---
+ID: "87ff24ff-a594-4404-a3e6-1b6cb0e21b54"
+Parent: "09c933f6-5354-437b-98fa-90ede7799f47"
+Template: "48b29018-6c43-4953-a332-da092c4cf220"
+Path: "/sitecore/content/WSA/comunicare/Data/ClinicFinders/Comunicare - Clinic Finder"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T181351Z
+    - ID: "5380bffb-16fe-4fa7-932c-60508c586578"
+      Hint: SubmitLabel
+      Value: Search
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "1886a12a-ef52-483e-9a5f-9343a50098da"
+    - ID: "98ec4086-9f67-4a05-8666-e74508616d6e"
+      Hint: LocationLabel
+      Value: use my location
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "cbc66bbb-f22d-404a-a9c8-463816284848"
+      Hint: Placeholder
+      Value: City or postcode
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T181407Z
+    - ID: "ffeb8209-455d-4327-815e-980b6b9c1bf8"
+      Hint: Title
+      Value: Find the Comunicare closest to you
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T181345Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5380bffb-16fe-4fa7-932c-60508c586578"
+      Hint: SubmitLabel
+      Value: Pesquisar
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "678da9f7-9154-4a73-bc0a-9e63af352c70"
+    - ID: "98ec4086-9f67-4a05-8666-e74508616d6e"
+      Hint: LocationLabel
+      Value: utilizar a minha localização
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "cbc66bbb-f22d-404a-a9c8-463816284848"
+      Hint: Placeholder
+      Value: Cidade ou CEP
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T181345Z
+    - ID: "ffeb8209-455d-4327-815e-980b6b9c1bf8"
+      Hint: Title
+      Value: Encontre a Comunicare mais perto de você

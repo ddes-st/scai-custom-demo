@@ -1,0 +1,42 @@
+﻿---
+ID: "15a4caa0-f1b3-49b7-a4eb-fb3e5f275b7b"
+Parent: "fbfff40a-dbba-4def-8949-bf613a3bae9c"
+Template: "9b720c4e-e7e7-4c12-bca1-e92270b476cc"
+Path: "/sitecore/content/group/modern-recipe/Data/NavigationHeaders/Modern Recipe - Navigation"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "02645f3b-a7da-4f88-a980-6c3f8fdee9a9"
+      Hint: CtaLabel
+      Value: Contact us
+    - ID: "0c40aa29-7c5e-405d-a252-371ca36bd422"
+      Hint: CtaLink
+      Value: |
+        <link text="Contact us" anchor="" linktype="external" class="" title="" target="" querystring="" url="https://www.modernrecipe.sodexo.com/contact-us" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261002T094643Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e401fe30-ba17-4f4a-95b8-0cca44fad314"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "be108bcc-b20f-49b5-8dd2-ee56f2a26023"
+      Hint: BrandLogo
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109831-MDR-162x42-dark?v=fe7b5521" dam-id="aZdk_jM2R9uOfx16V0Wddw" width="162" height="42" alt="Modern Recipe logo" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109831/thumbnail" />
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T203959Z

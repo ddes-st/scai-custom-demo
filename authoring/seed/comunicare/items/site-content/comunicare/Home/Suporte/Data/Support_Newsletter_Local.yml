@@ -1,0 +1,31 @@
+﻿---
+ID: "33db2fda-4378-4e6e-b179-67b7bd156a65"
+Parent: "2e43ed81-eeec-4431-b0b5-fb997d3f2db8"
+Template: "a16caf37-8ef7-4fb1-a6d4-a85638f4eb15"
+Path: /sitecore/content/WSA/comunicare/Home/Suporte/Data/Support_Newsletter_Local
+Languages:
+- Language: "pt-BR"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T193441Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "14d34dbf-7c0a-407f-b3e2-c69635fc83c8"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T193441Z

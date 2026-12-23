@@ -1,0 +1,41 @@
+﻿---
+ID: "d3069a7f-7067-4d14-8381-9a589a0aae8f"
+Parent: "6d7f7c5a-1a6e-40ec-b3ed-1938186c5e47"
+Template: "73a389ee-482a-4974-b4cf-76996b15a5f3"
+Path: "/sitecore/content/group/modern-recipe/Home/About/Data/Earth_friendly_food"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T201103Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "801e9d29-fa73-4b5a-8cde-04cde87dae6a"
+      Hint: Title
+      Value: "Earth-friendly food"
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "fccf4d2b-53fc-49ce-9c1a-39db3e4ec2bb"
+    - ID: "a6546f1c-d76a-4e24-990d-46e3d464c491"
+      Hint: Description
+      Value: "<p>No need to compromise. With plant-forward menus, higher animal welfare and local sourcing, food that's good for the planet, doesn't have to cost the earth.</p>"
+    - ID: "aefd22cc-1d3e-4f53-a7f3-d30ccf7030af"
+      Hint: FeatureImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/109603-mdr-about-bannercard-earth-friendly-503x503?v=771d2c49" dam-id="CZ5_gc5rRaWj1AMsjqAAkw" width="503" height="503" alt="Plates served with earth friendly ingredients" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/109603/thumbnail" />
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T201304Z

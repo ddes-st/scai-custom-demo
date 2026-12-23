@@ -58,7 +58,7 @@ dotnet sitecore cloud login
 dotnet sitecore cloud environment connect --environment-id <environment-id> --allow-write
 ```
 
-The YAML under `authoring/seed` is the `group` collection, the Sodexo and shared trees, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
+The YAML under `authoring/seed` is the `group` collection, the Sodexo, shared, and Modern Recipe trees, WSA / Comunicare, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
 
 ### Scripts
 

@@ -1,0 +1,38 @@
+﻿---
+ID: "57d36424-697d-4fc0-928e-bb3bbc306576"
+Parent: "942403b0-470f-4446-8890-db4ad784193c"
+Template: "c14bf746-030f-4e59-8594-395f6d299e61"
+Path: "/sitecore/content/group/modern-recipe/Settings/Shared Sites Settings"
+SharedFields:
+- ID: "d5e1cc0e-0d69-4a31-8321-13994d5accf6"
+  Hint: Delegated Areas
+  Value: "{31DDA067-62F0-4571-A969-F979C4F49DB3}"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "71c4d997-6970-4d12-9c63-59e39112f05f"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T224030Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "839786b4-1290-4230-9ba3-26238a28baa1"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T224038Z

@@ -1,0 +1,41 @@
+﻿---
+ID: "fbd524ea-4f9e-45ea-a105-26a0fa57bdae"
+Parent: "0710d4a3-1768-486e-ba3e-a6437a96c16b"
+Template: "ebb89bff-86ff-496d-b4f7-57fe722342b6"
+Path: "/sitecore/content/group/modern-recipe/Home/Data/HeroBanner"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261002T095018Z
+    - ID: "2c186372-9b86-4940-b496-6ae5b5bdac3a"
+      Hint: Subtitle
+      Value: <p>Modern Recipe brings together the ingredients that matter most in corporate food services – exciting and healthy food made with responsibly sourced ingredients, all served in comfortable settings with a taken care of feeling.</p>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "729698a6-1380-45b1-b348-a464e5f9825a"
+      Hint: HeroImage
+      Value: |
+        <Image src="https://ddes.sitecoresandbox.cloud/api/public/content/108493-mr-OG-preview?v=d7f459b9" dam-id="1T5MHTFIQLCOpOPwgwbvkw" width="1200" height="630" alt="All-day food for modern living" dam-content-type="Image" thumbnailsrc="https://ddes.sitecoresandbox.cloud/api/gateway/108493/thumbnail" />
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "b6f610a6-0ef1-42b0-97f2-415617d8a243"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\damien.despas@sitecore.com
+    - ID: "c61c7b75-21bd-4b9c-995e-671c9605de14"
+      Hint: Title
+      Value: All day food for modern living
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T200848Z

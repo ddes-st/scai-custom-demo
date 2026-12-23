@@ -1746,7 +1746,7 @@ components:
     category: "Forms"
     status: "complete"
     createdAt: "2026-12-07T19:20:00Z"
-    updatedAt: "2026-12-07T19:20:00Z"
+    updatedAt: "2026-12-23T16:20:00Z"
 
     react:
       filePath: "src/components/uiim/forms/ClinicFinder.tsx"
@@ -1840,6 +1840,7 @@ components:
 
     notes:
       - "2026-12-07: New component for the Comunicare clinic search. Datasource content lives only under WSA/comunicare."
+      - "2026-12-23: Factory Demo library now matches the source ClinicFinder items rewritten to Project/core paths. Data section 80559db2, params standard values 4c6a3c92, and datasource standard values have no Title=$name."
 
   - name: "IdentityCaptureForm"
     kind: "simple"

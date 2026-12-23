@@ -1,0 +1,14 @@
+{
+  "namespace": "Core.Wsa",
+  "dependsOn": ["Core.Project"],
+  "items": {
+    "includes": [
+      {
+        "name": "content-root",
+        "path": "/sitecore/content/WSA",
+        "scope": "SingleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}
