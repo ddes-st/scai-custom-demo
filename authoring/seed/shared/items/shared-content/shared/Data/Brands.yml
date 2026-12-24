@@ -2,7 +2,7 @@
 ID: "85396098-ecd1-4293-8e26-ca62a1a392a0"
 Parent: "31dda067-62f0-4571-a969-f979c4f49db3"
 Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
-Path: /sitecore/content/group/shared/Data/Brands
+Path: /sitecore/content/sodexo-group/shared/Data/Brands
 Languages:
 - Language: en
   Versions:

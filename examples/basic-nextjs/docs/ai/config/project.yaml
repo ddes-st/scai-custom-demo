@@ -4,10 +4,10 @@
 #
 # Required fields — agent will ask and create this file if it does not exist.
 
-# Default basic-nextjs site. Comunicare is WSA / comunicare. The portal is marketing / sodexo-brand-hub.
+# Default basic-nextjs site. Comunicare is WSA / comunicare. The portal is sodexo-marketing / brand-hub.
 # A new client demo sets its own siteName on its own branch.
-siteCollection: "group"
-siteName: "sodexo"
+siteCollection: "sodexo-group"
+siteName: "global"
 
 # Sitecore SDK used by this repo's React components
 sdk: "@sitecore-content-sdk/nextjs"

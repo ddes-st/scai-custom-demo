@@ -1,0 +1,20 @@
+---
+ID: "a1c0e001-0001-4a00-8000-000000000010"
+Parent: "0de95ae4-41ab-4d01-9eb0-67441b7c2450"
+Template: "7c8a9ebb-b6e5-4919-9c66-9300d9c01411"
+Path: /sitecore/content/sodexo-marketing
+SharedFields:
+- ID: "85a7501a-86d9-4243-9075-0b727c3a6db4"
+  Hint: Name
+  Value: Sodexo Marketing
+- ID: "9c596379-f8d4-45d1-a064-cdf1ede2e7c7"
+  Hint: Templates
+  Value: "{A1C0E001-0001-4A00-8000-000000000001}"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261218T140000Z

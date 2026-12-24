@@ -2,7 +2,7 @@
 ID: "fb1db545-a894-44b2-9b7d-385ae338969c"
 Parent: "fe65b99e-746e-4161-86c0-689ca299ebca"
 Template: "d2a6884c-04d5-4089-a64e-d27ca9d68d4c"
-Path: "/sitecore/content/group/modern-recipe/Presentation/Placeholder Settings/Partial Design/Header"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Presentation/Placeholder Settings/Partial Design/Header"
 SharedFields:
 - ID: "7256bdab-1fd2-49dd-b205-cb4873d2917c"
   Hint: Placeholder Key

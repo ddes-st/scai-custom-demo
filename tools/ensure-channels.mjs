@@ -31,13 +31,17 @@ if (!xm?.accessToken || !xm.refreshToken || !xm.clientId || !envEntry) {
 
 const cmHost = new URL(envEntry[1].host).host;
 const dotnetJson = (args) => JSON.parse(execFileSync("dotnet", ["sitecore", ...args, "--json"], { cwd: repo, encoding: "utf8" }));
+const cliField = (item, ...names) => names.map((name) => item?.[name]).find((value) => value != null && value !== "") ?? "";
 const projects = dotnetJson(["cloud", "project", "list"]);
 let environmentId = process.env.XMC_ENVIRONMENT_ID || "";
 if (!environmentId) {
   for (const project of projects) {
-    const environments = dotnetJson(["cloud", "environment", "list", "--project-id", project.id]);
-    const match = environments.find((environment) => environment.host === cmHost && environment.type === "cm") ?? environments.find((environment) => environment.host === cmHost);
-    if (match) { environmentId = match.id; break; }
+    const projectId = cliField(project, "id", "Id");
+    if (!projectId) continue;
+    const environments = dotnetJson(["cloud", "environment", "list", "--project-id", projectId]);
+    const match = environments.find((environment) => cliField(environment, "host", "Host") === cmHost && cliField(environment, "type", "Type") === "cm")
+      ?? environments.find((environment) => cliField(environment, "host", "Host") === cmHost);
+    if (match) { environmentId = cliField(match, "id", "Id"); break; }
   }
 }
 if (!environmentId) throw new Error(`No SitecoreAI environment matches ${cmHost}. Set XMC_ENVIRONMENT_ID.`);

@@ -2,7 +2,7 @@
 ID: "942403b0-470f-4446-8890-db4ad784193c"
 Parent: "bdd47210-a977-413c-9bb6-c09dcb56d6bc"
 Template: "a7efbafe-b6e4-45cc-a8a2-d5e27539449a"
-Path: "/sitecore/content/group/modern-recipe/Settings"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Settings"
 SharedFields:
 - ID: "0129da3f-8c86-4591-ae32-6ec923413923"
   Hint: DictionaryDomain

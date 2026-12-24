@@ -2,7 +2,7 @@
 ID: "57d36424-697d-4fc0-928e-bb3bbc306576"
 Parent: "942403b0-470f-4446-8890-db4ad784193c"
 Template: "c14bf746-030f-4e59-8594-395f6d299e61"
-Path: "/sitecore/content/group/modern-recipe/Settings/Shared Sites Settings"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Settings/Shared Sites Settings"
 SharedFields:
 - ID: "d5e1cc0e-0d69-4a31-8321-13994d5accf6"
   Hint: Delegated Areas

@@ -2,7 +2,7 @@
 ID: "41bb0885-2f56-4324-973c-44e257ff04aa"
 Parent: "7457644e-9875-46cb-948d-fcfd39db2563"
 Template: "bcb19cd2-c0a8-421c-9566-cde9491ee8ae"
-Path: /sitecore/content/group/shared/Data/Editorial/Stories/HeroBanners
+Path: /sitecore/content/sodexo-group/shared/Data/Editorial/Stories/HeroBanners
 Languages:
 - Language: en
   Versions:

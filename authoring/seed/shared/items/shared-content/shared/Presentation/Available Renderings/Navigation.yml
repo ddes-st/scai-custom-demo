@@ -2,7 +2,7 @@
 ID: "4ecf1f03-8fed-4d9e-87af-fa0f804959ee"
 Parent: "590dbec6-8a9b-4142-ac4f-90ed30fb734f"
 Template: "76da0a8d-fc7e-42b2-af1e-205b49e43f98"
-Path: /sitecore/content/group/shared/Presentation/Available Renderings/Navigation
+Path: /sitecore/content/sodexo-group/shared/Presentation/Available Renderings/Navigation
 SharedFields:
 - ID: "715ae6c0-71c8-4744-ab4f-65362d20ad65"
   Hint: Renderings

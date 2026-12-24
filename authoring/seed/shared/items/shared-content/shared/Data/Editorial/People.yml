@@ -2,7 +2,7 @@
 ID: "9132729f-4ab9-40fc-9f42-f1315ac745ac"
 Parent: "064a6bcd-0292-4c29-9d87-1682afcd9342"
 Template: "b3f8d738-07bf-4f8d-b4af-68a875d78ac6"
-Path: /sitecore/content/group/shared/Data/Editorial/People
+Path: /sitecore/content/sodexo-group/shared/Data/Editorial/People
 Languages:
 - Language: en
   Versions:

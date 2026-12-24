@@ -2,7 +2,7 @@
 ID: "a1518539-39e1-4b8c-b138-82a99dfcd217"
 Parent: "7288ce5b-dc31-4d1c-9006-9fc12bb840ad"
 Template: "2fef6352-04fc-434b-a550-a0eaf916f630"
-Path: /sitecore/content/group/shared/Data/Group/FeatureHighlights
+Path: /sitecore/content/sodexo-group/shared/Data/Group/FeatureHighlights
 Languages:
 - Language: en
   Versions:

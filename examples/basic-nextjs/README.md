@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is the demo builder rendering host. It is a Next.js App Router app with Sitecore Content SDK integration. In this repository it serves `group` / `sodexo` and client demo sites. The portal is `examples/portal`. Marketplace tools are `apps/portal-manager`.
+This is the demo builder rendering host. It is a Next.js App Router app with Sitecore Content SDK integration. In this repository it serves `sodexo-group` / `global` and client demo sites. The portal is `examples/portal`. Marketplace tools are `apps/portal-manager`.
 
 ## How to Run This Starter Locally
 
@@ -10,7 +10,7 @@ Local setup, environment variables, and serialization are in [Deploy](#deploy) b
 
 ## Deploy
 
-The full sequence for a fresh SitecoreAI environment is in the [root README](../../README.md#deploy-the-solution). This host is the enabled `basic-nextjs` rendering host. It serves the serialized `sodexo` site (`/sitecore/content/group/sodexo`).
+The full sequence for a fresh SitecoreAI environment is in the [root README](../../README.md#deploy-the-solution). This host is the enabled `basic-nextjs` rendering host. It serves the serialized `global` site (`/sitecore/content/sodexo-group/global`).
 
 ### Run locally
 
@@ -23,7 +23,7 @@ Set these in `.env.local` from the environment's Developer settings (use the Pre
 
 - `SITECORE_EDGE_CONTEXT_ID` and `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID`
 - `SITECORE_EDITING_SECRET`
-- `NEXT_PUBLIC_DEFAULT_SITE_NAME=sodexo`
+- `NEXT_PUBLIC_DEFAULT_SITE_NAME=global`
 - `NEXT_PUBLIC_DEFAULT_LANGUAGE=en`
 
 Then:
@@ -37,7 +37,7 @@ Open **http://localhost:3000**.
 
 ### Serialization
 
-Run these from the **repository root** (the folder that contains `sitecore.json` and `authoring/`). The deploy pushes the library. The seed creates the sites. On a fresh environment, do not create `/sitecore/templates/Project/core` or `/sitecore/content/group` in the UI first.
+Run these from the **repository root** (the folder that contains `sitecore.json` and `authoring/`). The deploy pushes the library. The seed creates the sites. On a fresh environment, do not create `/sitecore/templates/Project/core` or `/sitecore/content/sodexo-group` in the UI first.
 
 Install the CLI once:
 
@@ -58,7 +58,7 @@ dotnet sitecore cloud login
 dotnet sitecore cloud environment connect --environment-id <environment-id> --allow-write
 ```
 
-The YAML under `authoring/seed` is the `group` collection, the Sodexo, shared, and Modern Recipe trees, WSA / Comunicare, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
+The YAML under `authoring/seed` is the `sodexo-group` collection, the global, shared, and Modern Recipe trees, WSA / Comunicare, and the portal shell. `authoring/seed/seed-content.ps1` pushes and pulls those files. It does not contain the content itself. Keep the YAML.
 
 ### Scripts
 

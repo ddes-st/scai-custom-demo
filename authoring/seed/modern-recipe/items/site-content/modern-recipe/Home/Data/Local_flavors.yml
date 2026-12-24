@@ -2,7 +2,7 @@
 ID: "74b7c5f2-1ae0-4653-aaac-cfbb80f01314"
 Parent: "0710d4a3-1768-486e-ba3e-a6437a96c16b"
 Template: "73a389ee-482a-4974-b4cf-76996b15a5f3"
-Path: "/sitecore/content/group/modern-recipe/Home/Data/Local_flavors"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Home/Data/Local_flavors"
 Languages:
 - Language: en
   Versions:

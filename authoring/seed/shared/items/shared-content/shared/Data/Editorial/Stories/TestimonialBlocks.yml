@@ -2,7 +2,7 @@
 ID: "8c1287f6-fb43-4b81-b644-39d7d46f23f2"
 Parent: "7457644e-9875-46cb-948d-fcfd39db2563"
 Template: "15cd446d-4b70-44a4-b422-e746d4ee75a7"
-Path: /sitecore/content/group/shared/Data/Editorial/Stories/TestimonialBlocks
+Path: /sitecore/content/sodexo-group/shared/Data/Editorial/Stories/TestimonialBlocks
 Languages:
 - Language: en
   Versions:

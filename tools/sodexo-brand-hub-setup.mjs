@@ -20,7 +20,7 @@
  *
  * Environment options (all optional):
  *   XMC_ENV                     name of the connected environment to use (.sitecore/user.json), when several are connected
- *   XMC_COLLECTION / XMC_SITE   site collection and site names (default marketing / sodexo-brand-hub)
+ *   XMC_COLLECTION / XMC_SITE   site collection and site names (default sodexo-marketing / brand-hub)
  *   MARKETPLACE_APP_ID          Portal Manager's Marketplace app id → Source of Picks, ImagePick, HeroImagePick and LogoPick
  *                               (a copied snapshot still has the previous org's id, so Open app is missing until this is set)
  *   PORTAL_PUBLIC_HOST          public hostname of the live site (TargetHostName + https on the site definition)
@@ -54,10 +54,23 @@ if (!token || !envEntry) throw new Error("Run `dotnet sitecore cloud login` and 
 const API = envEntry[1].host.replace(/\/$/, "") + "/sitecore/api/authoring/graphql/v1";
 
 async function gql(query, variables = {}) {
-  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ query, variables }) });
-  const body = await r.json();
-  if (body.errors?.length) throw new Error(body.errors.map((e) => e.message).join("; "));
-  return body.data;
+  let lastError;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ query, variables }) });
+      const body = await r.json();
+      if (body.errors?.length) throw new Error(body.errors.map((e) => e.message).join("; "));
+      return body.data;
+    } catch (error) {
+      lastError = error;
+      const message = [error?.message, error?.cause?.message, error?.cause?.code].filter(Boolean).join(" ");
+      const retryable = /fetch failed|timed out|ECONNRESET|ECONNREFUSED|socket|network|Unexpected end of JSON/i.test(message);
+      if (!retryable || attempt === 6) throw error;
+      console.log(`  ! ${message || error} — trying again`);
+      await new Promise((resolve) => setTimeout(resolve, 3000 * attempt));
+    }
+  }
+  throw lastError;
 }
 
 function headEnv() {
@@ -101,8 +114,8 @@ async function main() {
     log: (line) => console.log(line),
     discovery,
     options: {
-      collection: process.env.XMC_COLLECTION || "marketing",
-      site: process.env.XMC_SITE || "sodexo-brand-hub",
+      collection: process.env.XMC_COLLECTION || "sodexo-marketing",
+      site: process.env.XMC_SITE || "brand-hub",
       languages: process.env.PORTAL_LANGUAGES ?? "en-US",
       force: process.env.PORTAL_SETUP_FORCE === "1",
       // the site's portal deployment (Portal Settings → PortalHead, read by the hub app)

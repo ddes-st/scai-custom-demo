@@ -2,7 +2,7 @@
 ID: "a071246a-4d1a-4eac-b0d3-3c1287a7459f"
 Parent: "ed7c0d5a-83e6-4fb0-835c-ea1ccaed7e5f"
 Template: "0a2847e6-9885-450b-b61e-f9e6528480ef"
-Path: /sitecore/content/group/shared/Dictionary
+Path: /sitecore/content/sodexo-group/shared/Dictionary
 Languages:
 - Language: en
   Versions:

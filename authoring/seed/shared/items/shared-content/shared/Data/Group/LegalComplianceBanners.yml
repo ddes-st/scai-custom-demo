@@ -2,7 +2,7 @@
 ID: "bb760132-fb08-4705-a211-3f6f3f2021fb"
 Parent: "7288ce5b-dc31-4d1c-9006-9fc12bb840ad"
 Template: "01e1e871-f228-46e6-817e-f5e9a0018be6"
-Path: /sitecore/content/group/shared/Data/Group/LegalComplianceBanners
+Path: /sitecore/content/sodexo-group/shared/Data/Group/LegalComplianceBanners
 Languages:
 - Language: en
   Versions:

@@ -2,7 +2,7 @@
 ID: "0696aea9-824a-4def-848a-bb7d07349770"
 Parent: "a7157ea9-912b-436f-856c-522468631527"
 Template: "cebd0936-6b37-42b5-b169-369bb1c3c06a"
-Path: /sitecore/content/group/shared/Home/Legal/Cookie Policy
+Path: /sitecore/content/sodexo-group/shared/Home/Legal/Cookie Policy
 SharedFields:
 - ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
   Hint: __Thumbnail

@@ -661,8 +661,8 @@ export async function runPortalSetup(args) {
 }
 
 async function runPortalSetupInner({ gql, log = (line) => { void line; }, options: opt = {}, discovery = {}, ctl = { release: null } }) {
-const COLLECTION = opt.collection || "marketing";
-const SITE = opt.site || "sodexo-brand-hub";
+const COLLECTION = opt.collection || "sodexo-marketing";
+const SITE = opt.site || "brand-hub";
 const LANG = "en";
 const PUBLISH = opt.publish !== false;
 // false: create missing items and leave existing field values. The CLI passes this unless -Reset.

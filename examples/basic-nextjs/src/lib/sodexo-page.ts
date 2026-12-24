@@ -13,13 +13,13 @@ function getSitecoreLayout(page?: Page): SitecoreLayout | undefined {
 export function isSodexoSite(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  return siteName === 'sodexo';
+  return siteName === 'global';
 }
 
 export function isSodexoAboutPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
   const routeName = String(sitecore?.route?.name || '');
@@ -29,7 +29,7 @@ export function isSodexoAboutPage(page?: Page): boolean {
 export function isSodexoArticlesPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
   const routeName = String(sitecore?.route?.name || '');
@@ -39,7 +39,7 @@ export function isSodexoArticlesPage(page?: Page): boolean {
 export function isSodexoHelpPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
   const routeName = String(sitecore?.route?.name || '');
@@ -49,7 +49,7 @@ export function isSodexoHelpPage(page?: Page): boolean {
 export function isSodexoBrandsPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '').replace(/\/+$/, '');
   const routeName = String(sitecore?.route?.name || '');
@@ -60,7 +60,7 @@ export function isSodexoBrandsPage(page?: Page): boolean {
 export function isSodexoBrandDetailPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '').replace(/\/+$/, '');
   return /\/Home\/Brands\/.+/i.test(itemPath) || /\/Brands\/.+/i.test(itemPath);
@@ -69,7 +69,7 @@ export function isSodexoBrandDetailPage(page?: Page): boolean {
 export function isSodexoSearchResultsPage(page?: Page): boolean {
   const sitecore = getSitecoreLayout(page);
   const siteName = String(sitecore?.context?.site?.name || '').toLowerCase();
-  if (siteName && siteName !== 'sodexo') return false;
+  if (siteName && siteName !== 'global') return false;
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
   const routeName = String(sitecore?.route?.name || '');

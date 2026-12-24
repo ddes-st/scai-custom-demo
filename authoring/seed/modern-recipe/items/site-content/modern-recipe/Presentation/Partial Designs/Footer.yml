@@ -2,7 +2,7 @@
 ID: "cb453c79-241e-45dc-a388-ac8cf9fb59d7"
 Parent: "af94a879-de2b-4e9b-b67b-0eb3ad5e0527"
 Template: "fd2059fd-6043-4dfe-8c04-e2437ce87634"
-Path: "/sitecore/content/group/modern-recipe/Presentation/Partial Designs/Footer"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Presentation/Partial Designs/Footer"
 SharedFields:
 - ID: "55faae90-3bba-4f7f-96fe-13c3f40055ff"
   Hint: Signature

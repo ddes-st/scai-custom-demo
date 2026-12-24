@@ -25,11 +25,11 @@ This skill embeds every reference the LLM needs. No `Read`, no `Grep`, no projec
 
 | Property | Value |
 |---|---|
-| Site collection | `group` |
-| Site name | `sodexo` |
+| Site collection | `sodexo-group` |
+| Site name | `global` |
 | Site language | `en` |
-| Content root | `/sitecore/content/group/sodexo` |
-| Landing Pages parent (`/Home/lp`) | path `/sitecore/content/group/sodexo/Home/lp` |
+| Content root | `/sitecore/content/sodexo-group/global` |
+| Landing Pages parent (`/Home/lp`) | path `/sitecore/content/sodexo-group/global/Home/lp` |
 | Landing Pages parent item ID | `{AF65681C-5C75-40D2-89A3-3779D5A47A27}` |
 | Landing Page template path | `/sitecore/templates/Project/core/Page Types/Landing Page` |
 | Landing Page template item ID | `{50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE}` |
@@ -37,7 +37,7 @@ This skill embeds every reference the LLM needs. No `Read`, no `Grep`, no projec
 **Safety check (Phase 0):** before creating, the executing LLM must call:
 
 ```
-mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/group/sodexo/Home/lp")
+mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/sodexo-group/global/Home/lp")
 mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/templates/Project/core/Page Types/Landing Page")
 ```
 
@@ -361,7 +361,7 @@ If any step fails, report what succeeded and what remains. Do not silently move 
 Created ABM landing page for <Organization>.
 
 Sitecore item
-  Path:    /sitecore/content/group/sodexo/Home/lp/<slug>
+  Path:    /sitecore/content/sodexo-group/global/Home/lp/<slug>
   Item ID: {GUID}
   Page URL: /lp/<slug>
 

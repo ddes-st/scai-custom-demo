@@ -2,7 +2,7 @@
 ID: "a7157ea9-912b-436f-856c-522468631527"
 Parent: "a855daa4-bbd3-4a88-abdc-c77b9a4ece21"
 Template: "cebd0936-6b37-42b5-b169-369bb1c3c06a"
-Path: /sitecore/content/group/shared/Home/Legal
+Path: /sitecore/content/sodexo-group/shared/Home/Legal
 SharedFields:
 - ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
   Hint: __Thumbnail

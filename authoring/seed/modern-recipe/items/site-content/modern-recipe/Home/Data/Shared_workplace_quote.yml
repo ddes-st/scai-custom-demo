@@ -2,7 +2,7 @@
 ID: "a319231d-2236-4015-869c-1ed7fff30120"
 Parent: "0710d4a3-1768-486e-ba3e-a6437a96c16b"
 Template: "6038cd05-3166-4a7c-b0fa-505deb204bd9"
-Path: "/sitecore/content/group/modern-recipe/Home/Data/Shared_workplace_quote"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Home/Data/Shared_workplace_quote"
 Languages:
 - Language: en
   Versions:

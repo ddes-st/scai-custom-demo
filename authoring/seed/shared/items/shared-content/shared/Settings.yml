@@ -2,7 +2,7 @@
 ID: "1c86daa1-d49f-40be-8375-e1852d91a739"
 Parent: "ed7c0d5a-83e6-4fb0-835c-ea1ccaed7e5f"
 Template: "a7efbafe-b6e4-45cc-a8a2-d5e27539449a"
-Path: /sitecore/content/group/shared/Settings
+Path: /sitecore/content/sodexo-group/shared/Settings
 SharedFields:
 - ID: "0129da3f-8c86-4591-ae32-6ec923413923"
   Hint: DictionaryDomain

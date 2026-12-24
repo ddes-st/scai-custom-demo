@@ -2,7 +2,7 @@
 ID: "668904a6-46f8-495c-947b-935397266d60"
 Parent: "1c86daa1-d49f-40be-8375-e1852d91a739"
 Template: "c14bf746-030f-4e59-8594-395f6d299e61"
-Path: /sitecore/content/group/shared/Settings/Shared Sites Settings
+Path: /sitecore/content/sodexo-group/shared/Settings/Shared Sites Settings
 Languages:
 - Language: en
   Versions:

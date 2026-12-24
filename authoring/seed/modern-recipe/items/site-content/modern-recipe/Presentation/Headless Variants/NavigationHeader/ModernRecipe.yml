@@ -2,7 +2,7 @@
 ID: "701b3c1f-f122-4149-8fe6-7804e1bc6bd5"
 Parent: "15c9f144-43df-47d5-a1b3-a26b68cb3675"
 Template: "4d50cdae-c2d9-4de8-b080-8f992bfb1b55"
-Path: "/sitecore/content/group/modern-recipe/Presentation/Headless Variants/NavigationHeader/ModernRecipe"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Presentation/Headless Variants/NavigationHeader/ModernRecipe"
 Languages:
 - Language: en
   Versions:

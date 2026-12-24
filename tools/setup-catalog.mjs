@@ -4,8 +4,8 @@
  *
  *   node tools/setup-catalog.mjs
  *   node tools/setup-catalog.mjs --brand sodexo
- *   node tools/setup-catalog.mjs --brand sodexo --collection marketing
- *   node tools/setup-catalog.mjs --brand sodexo --collection marketing --site sodexo-brand-hub
+ *   node tools/setup-catalog.mjs --brand sodexo --collection sodexo-marketing
+ *   node tools/setup-catalog.mjs --brand sodexo --collection sodexo-marketing --site brand-hub
  *
  * With no filter, every brand is included. --collection or --site without --brand
  * works when that id belongs to only one brand.

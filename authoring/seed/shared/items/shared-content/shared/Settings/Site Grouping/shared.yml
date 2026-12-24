@@ -2,7 +2,7 @@
 ID: "db9511e2-660d-420a-aec2-9c11d5fbd2dc"
 Parent: "d605a374-bedd-4a9e-9d0b-2d27bcfa6563"
 Template: "e46f3af2-39fa-4866-a157-7017c4b2a40c"
-Path: /sitecore/content/group/shared/Settings/Site Grouping/shared
+Path: /sitecore/content/sodexo-group/shared/Settings/Site Grouping/shared
 SharedFields:
 - ID: "1ee576af-ba8e-4312-9fbd-2ccf8395baa1"
   Hint: StartItem

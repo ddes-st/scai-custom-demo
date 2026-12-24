@@ -2,7 +2,7 @@
 ID: "eed38f49-7505-4fae-86e1-fce6b6a83481"
 Parent: "7288ce5b-dc31-4d1c-9006-9fc12bb840ad"
 Template: "505568e9-7842-4e74-aa8f-d31c529c7e47"
-Path: /sitecore/content/group/shared/Data/Group/AnnouncementBars
+Path: /sitecore/content/sodexo-group/shared/Data/Group/AnnouncementBars
 Languages:
 - Language: en
   Versions:

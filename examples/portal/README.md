@@ -4,9 +4,9 @@ Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub port
 
 ## Deploy
 
-`xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. The `marketing` / `sodexo-brand-hub` shell is in `authoring/seed/portal`, so a deploy does not create it. The content seed does.
+`xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. The `sodexo-marketing` / `brand-hub` shell is in `authoring/seed/portal`, so a deploy does not create it. The content seed does.
 
-After the host is running, run `authoring/setup/setup.ps1 -Publish` from the repository root. That creates the catalog brands, including `marketing` / `sodexo-brand-hub`, and then runs the portal setup. The portal setup can also be run alone with `node tools/sodexo-brand-hub-setup.mjs -Publish`. The seed creates the `marketing` collection and the `sodexo-brand-hub` site. The setup creates the missing items on that site and publishes them. A later run leaves items that already exist. `-Reset` writes the setup values back. It does not modify `/sitecore/content/group/sodexo` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
+After the host is running, run `authoring/setup/setup.ps1 -Publish` from the repository root. That creates the catalog brands, including `sodexo-marketing` / `brand-hub`, and then runs the portal setup. The portal setup can also be run alone with `node tools/sodexo-brand-hub-setup.mjs -Publish`. The seed creates the `sodexo-marketing` collection and the `brand-hub` site. The setup creates the missing items on that site and publishes them. A later run leaves items that already exist. `-Reset` writes the setup values back. It does not modify `/sitecore/content/sodexo-group/global` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
 
 ### Run locally
 
@@ -16,7 +16,7 @@ npm install
 npm run dev                          # http://localhost:3000
 ```
 
-Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `sodexo-brand-hub`. Content Hub credentials (`CH_HOST`, `CH_USER`, `CH_PASS`, `EDGE_TOKEN`) stay on this host. Portal Manager in hub mode calls this host's tools APIs and does not hold those secrets.
+Use the Preview context id and editing secret from the environment's Developer settings. The example file sets `NEXT_PUBLIC_DEFAULT_SITE_NAME` to `brand-hub`. Content Hub credentials (`CH_HOST`, `CH_USER`, `CH_PASS`, `EDGE_TOKEN`) stay on this host. Portal Manager in hub mode calls this host's tools APIs and does not hold those secrets.
 
 | Variable | Role |
 |---|---|
@@ -52,7 +52,7 @@ Run these from `examples/portal`.
 This rendering host serves the portal. Marketplace screens live in Portal Manager (`apps/portal-manager`). Copying the portal items does not connect them to that app in this organization. The picks field and the banner, hero and logo **Content Hub image** fields are Marketplace Plugin fields. **Open app** shows only when each field's **Source** is the Portal Manager app id installed here, with a custom-field extension point `/picker`. A snapshot from another org still carries that org's app id, so the Page builder shows the JSON and the help text and no button. Deploying this rendering host does not change Source.
 
 1. Deploy Portal Manager, register it in this org's App Studio with the **Custom field** extension point `/picker`, plus `/setup` and `/panel`, and install the app into this environment.
-2. Write that app id into Source. Run portal setup with `MARKETPLACE_APP_ID` set to the Portal Manager id, or open **Portal setup** in Portal Manager. For this project the collection is `marketing` and the site is `sodexo-brand-hub`.
+2. Write that app id into Source. Run portal setup with `MARKETPLACE_APP_ID` set to the Portal Manager id, or open **Portal setup** in Portal Manager. For this project the collection is `sodexo-marketing` and the site is `brand-hub`.
 3. Publish the Portal templates and reload the Page builder.
 
 This host keeps the tools APIs (`/api/picker/*`, `/api/theme`, `/api/ch-info`, `/api/portal-setup/*`, `/api/portal-health`, `/api/asset`) and ThemeLiveBridge. One portal deployment is one Content Hub connection. To point a site at another portal deployment, change that site's Portal Settings → `PortalHead` and list the new host on Portal Manager. See [Portal Manager connections](../../apps/portal-manager/docs/connections.md).
@@ -64,7 +64,7 @@ The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
 - `_Portal Texts/Portal/HeroImagePick`
 - `Portal Header/Header/LogoPick`
 
-Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/group/sodexo` or the templates and renderings under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`.
+Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/sodexo-group/global` or the templates and renderings under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`.
 
 ## Brand scope
 

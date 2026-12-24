@@ -84,7 +84,7 @@ export function buildLocaleHref(
       url.searchParams.set('sc_itemid', itemId);
     }
     if (!url.searchParams.has('sc_site')) {
-      url.searchParams.set('sc_site', 'sodexo');
+      url.searchParams.set('sc_site', 'global');
     }
     if (!isEditingRender) {
       url.pathname = buildLocalePath(url.pathname, targetLocale);

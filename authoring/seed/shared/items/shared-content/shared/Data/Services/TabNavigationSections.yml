@@ -2,7 +2,7 @@
 ID: "8b03b70b-9f2c-4f3e-955e-50aa1d5e73ff"
 Parent: "37e6d43e-fe46-4f97-80ca-dbafb4086179"
 Template: "7d48b2c0-af38-4868-b69f-d8f6cd41cb25"
-Path: /sitecore/content/group/shared/Data/Services/TabNavigationSections
+Path: /sitecore/content/sodexo-group/shared/Data/Services/TabNavigationSections
 Languages:
 - Language: en
   Versions:

@@ -15,7 +15,7 @@ pageTemplates:
     fields:
       - { name: "ArticleContent", type: "Rich Text", purpose: "article body text" }
       - { name: "ArticleImage", type: "Image", purpose: "hero/featured image" }
-      - { name: "ArticleAuthor", type: "Droptree", purpose: "reference to Person item", source: "/sitecore/content/group/sodexo/Data/People" }
+      - { name: "ArticleAuthor", type: "Droptree", purpose: "reference to Person item", source: "/sitecore/content/sodexo-group/global/Data/People" }
       - { name: "ArticlePublicationDate", type: "Date", purpose: "publication date" }
       - { name: "ArticleKeyTakeaways", type: "Rich Text", purpose: "highlights or bullet summary" }
       - { name: "ArticleReadTime", type: "Single-Line Text", purpose: "e.g. 5 min read" }
@@ -44,7 +44,7 @@ pageTemplates:
           - { name: "personLinkedIn", type: "General Link" }
         dataFolder:
           name: "People"
-          path: "/sitecore/content/group/sodexo/Data/People"
+          path: "/sitecore/content/sodexo-group/global/Data/People"
 
     contextComponents:
       - id: article-hero
@@ -295,7 +295,7 @@ pageTemplates:
     description: "Food brand detail page under Home > Brands. Same layout for every brand; page-level brandStyle plus optional per-component BrandStyle rendering param selects Modern Recipe, The Good Eating Company, or Kitchen Works tokens."
     templateSection: "Brand Style / Hero / Pillars / Story / Highlights / CTA / FAQ Data"
     fields:
-      - { name: "brandStyle", type: "Droplist", purpose: "page-level style token", source: "/sitecore/content/group/sodexo/Data/BrandStyles" }
+      - { name: "brandStyle", type: "Droplist", purpose: "page-level style token", source: "/sitecore/content/sodexo-group/global/Data/BrandStyles" }
       - { name: "brandHeroEyebrow", type: "Single-Line Text", purpose: "hero eyebrow" }
       - { name: "brandHeroTitle", type: "Single-Line Text", purpose: "hero title" }
       - { name: "brandHeroSubtitle", type: "Rich Text", purpose: "hero supporting copy" }

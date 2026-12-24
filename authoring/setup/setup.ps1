@@ -5,8 +5,8 @@
 #
 #   setup.ps1
 #   setup.ps1 -Brand sodexo
-#   setup.ps1 -Brand sodexo -Collection marketing
-#   setup.ps1 -Brand sodexo -Collection marketing -Site sodexo-brand-hub
+#   setup.ps1 -Brand sodexo -Collection sodexo-marketing
+#   setup.ps1 -Brand sodexo -Collection sodexo-marketing -Site brand-hub
 #   setup.ps1 -Publish
 #   setup.ps1 -Reset -Publish
 #   setup.ps1 -Pull

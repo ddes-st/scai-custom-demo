@@ -1,8 +1,8 @@
 {
   "naming": {
     "brand": "lowercase brand or organization id, for example sodexo, loreal, chanel, comexposium",
-    "collection": "Sitecore site collection. Sodexo keeps group and marketing. WSA keeps WSA. A new brand uses <brand>-<division>, for example loreal-marketing.",
-    "site": "site name under the collection, for example sodexo, shared, modern-recipe, sodexo-brand-hub, comunicare"
+    "collection": "Sitecore site collection. Sodexo uses sodexo-group and sodexo-marketing. WSA keeps WSA. A new brand uses <brand>-<division>, for example loreal-marketing.",
+    "site": "site name under the collection, for example global, shared, modern-recipe, brand-hub, comunicare"
   },
   "brands": [
     {
@@ -10,8 +10,8 @@
       "name": "Sodexo",
       "collections": [
         {
-          "id": "group",
-          "name": "Group",
+          "id": "sodexo-group",
+          "name": "Sodexo Group",
           "modules": [
             {
               "name": "Core.Content",
@@ -51,11 +51,11 @@
               "modules": ["Core.Content", "Core.Shared"]
             },
             {
-              "id": "sodexo",
+              "id": "global",
               "name": "Sodexo.com",
               "host": "sodexo-group.vercel.app",
               "renderingHost": "basic-nextjs",
-              "pos": "sodexo",
+              "pos": "global",
               "modules": ["Core.Content", "Core.Shared", "Core.Sodexo"]
             },
             {
@@ -69,8 +69,8 @@
           ]
         },
         {
-          "id": "marketing",
-          "name": "Marketing",
+          "id": "sodexo-marketing",
+          "name": "Sodexo Marketing",
           "modules": [
             {
               "name": "Core.Portal",
@@ -81,11 +81,11 @@
           ],
           "sites": [
             {
-              "id": "sodexo-brand-hub",
+              "id": "brand-hub",
               "name": "Sodexo Brand Hub",
               "host": "sodexo-brand-hub.internal",
               "renderingHost": "portal",
-              "pos": "sodexo-brand-hub",
+              "pos": "brand-hub",
               "modules": ["Core.Portal"],
               "setup": "tools/sodexo-brand-hub-setup.mjs"
             }

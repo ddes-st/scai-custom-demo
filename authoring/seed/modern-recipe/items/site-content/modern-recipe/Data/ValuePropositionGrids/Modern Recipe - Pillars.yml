@@ -2,7 +2,7 @@
 ID: "ea14ff49-32e8-4b69-a09c-cf3b330531e7"
 Parent: "76ebaf5d-1db2-4dbb-aa7b-c9d3a16cdbcc"
 Template: "c0e69319-ce82-4a4a-b23c-f291a306f7be"
-Path: "/sitecore/content/group/modern-recipe/Data/ValuePropositionGrids/Modern Recipe - Pillars"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Data/ValuePropositionGrids/Modern Recipe - Pillars"
 Languages:
 - Language: en
   Versions:

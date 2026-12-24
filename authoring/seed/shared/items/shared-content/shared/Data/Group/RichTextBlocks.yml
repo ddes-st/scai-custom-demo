@@ -2,7 +2,7 @@
 ID: "b85e4634-bacb-4c1a-977e-07e9b9625781"
 Parent: "7288ce5b-dc31-4d1c-9006-9fc12bb840ad"
 Template: "95048e8f-2500-4046-a1a3-385bd346d67e"
-Path: /sitecore/content/group/shared/Data/Group/RichTextBlocks
+Path: /sitecore/content/sodexo-group/shared/Data/Group/RichTextBlocks
 Languages:
 - Language: en
   Versions:

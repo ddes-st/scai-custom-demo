@@ -1,0 +1,17 @@
+---
+ID: "a1c0e001-0001-4a00-8000-000000000011"
+Parent: "a1c0e001-0001-4a00-8000-000000000010"
+Template: "7e3f4b08-3bed-4d25-9e00-642975d479c2"
+Path: /sitecore/content/sodexo-marketing/brand-hub
+SharedFields:
+- ID: "85a7501a-86d9-4243-9075-0b727c3a6db4"
+  Hint: Name
+  Value: Sodexo Brand Hub
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261218T140000Z

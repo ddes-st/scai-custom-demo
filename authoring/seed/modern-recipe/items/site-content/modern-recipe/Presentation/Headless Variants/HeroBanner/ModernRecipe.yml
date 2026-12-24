@@ -2,7 +2,7 @@
 ID: "24a1e4d0-edb8-40a5-81e3-80d2adb14d41"
 Parent: "3b3c1efa-4de7-46b2-9dfe-b6fdbd967079"
 Template: "4d50cdae-c2d9-4de8-b080-8f992bfb1b55"
-Path: "/sitecore/content/group/modern-recipe/Presentation/Headless Variants/HeroBanner/ModernRecipe"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Presentation/Headless Variants/HeroBanner/ModernRecipe"
 Languages:
 - Language: en
   Versions:

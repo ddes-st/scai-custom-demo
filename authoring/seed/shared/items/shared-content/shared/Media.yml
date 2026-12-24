@@ -2,7 +2,7 @@
 ID: "8115f150-4d38-489b-8508-c37a7c9874e4"
 Parent: "ed7c0d5a-83e6-4fb0-835c-ea1ccaed7e5f"
 Template: "e8e8c94f-4248-43c3-a79f-99fbb49d78e6"
-Path: /sitecore/content/group/shared/Media
+Path: /sitecore/content/sodexo-group/shared/Media
 SharedFields:
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision

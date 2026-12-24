@@ -563,7 +563,7 @@ jobs:
           NEXT_PUBLIC_ENABLE_AIMARKDOWN: 'true'
         run: |
           echo "Running GEO endpoint tests (site must be running)..."
-          echo "Per-host site names: sodexo | sodexo-brand-hub (must match the site that host serves)"
+          echo "Per-host site names: global | brand-hub (must match the site that host serves)"
 
           # Each host maps to its Sitecore site name. A single NEXT_PUBLIC_DEFAULT_SITE_NAME
           # would point the portal build at the demo site. Update the case arms when a site name changes.
@@ -603,10 +603,10 @@ jobs:
 
                   case "$starter" in
                     examples/basic-nextjs)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="sodexo"
+                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="global"
                       ;;
                     examples/portal)
-                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="sodexo-brand-hub"
+                      export NEXT_PUBLIC_DEFAULT_SITE_NAME="brand-hub"
                       ;;
                     *)
                       export NEXT_PUBLIC_DEFAULT_SITE_NAME="${NEXT_PUBLIC_DEFAULT_SITE_NAME:-basic}"

@@ -2,7 +2,7 @@
 ID: "5c3e7cea-ed4a-4d9a-94bd-e4c925a0df66"
 Parent: "7457644e-9875-46cb-948d-fcfd39db2563"
 Template: "d78f8fc7-d951-4771-a3e7-f2709984d4ed"
-Path: /sitecore/content/group/shared/Data/Editorial/Stories/FeatureCardsGrids
+Path: /sitecore/content/sodexo-group/shared/Data/Editorial/Stories/FeatureCardsGrids
 Languages:
 - Language: en
   Versions:

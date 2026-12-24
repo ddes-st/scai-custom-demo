@@ -5,19 +5,19 @@
     "includes": [
       {
         "name": "project-templates",
-        "path": "/sitecore/templates/Project/marketing",
+        "path": "/sitecore/templates/Project/sodexo-marketing",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       },
       {
         "name": "project-renderings",
-        "path": "/sitecore/layout/Renderings/Project/marketing",
+        "path": "/sitecore/layout/Renderings/Project/sodexo-marketing",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       },
       {
         "name": "site-content",
-        "path": "/sitecore/content/marketing",
+        "path": "/sitecore/content/sodexo-marketing",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       }

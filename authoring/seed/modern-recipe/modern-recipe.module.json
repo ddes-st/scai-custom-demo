@@ -11,7 +11,7 @@
       },
       {
         "name": "site-content",
-        "path": "/sitecore/content/group/modern-recipe",
+        "path": "/sitecore/content/sodexo-group/modern-recipe",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       }

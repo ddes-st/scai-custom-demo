@@ -53,7 +53,7 @@ Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
    - Every SLT field with `validation` gets its validation regex set
    - `__Standard Values` created and populated with the v1 defaults from the registry's `standardValuesDefaults` block
 
-2. **Content tree** — `lp` parent page at `/sitecore/content/group/sodexo/Home/lp` with insert options for Landing Page template only
+2. **Content tree** — `lp` parent page at `/sitecore/content/sodexo-group/global/Home/lp` with insert options for Landing Page template only
 
 3. **Layout.tsx** — extend `RouteFields` with all 40 new fields (optional). Field type mapping:
    - Single-Line Text → `Field<string>`
@@ -94,7 +94,7 @@ Lean v1 scope — only the Hero gets multiple variants. All other components shi
 Follow `docs/ai/skills/sitecore-add-variants.md` for each component:
 
 #### LandingHero variants
-Create Headless Variants container at `/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingHero` and 3 Variant Definition items:
+Create Headless Variants container at `/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingHero` and 3 Variant Definition items:
 - `Default` — centered eyebrow + headline + subhead + dual CTAs above hero image/video
 - `SplitImage` — two-column: text left, hero image/video right (preferred for known-account ABM)
 - `Minimal` — text-only, no media (preferred for retargeting visitors)
@@ -108,7 +108,7 @@ Each variant = a named export in the TSX file matching the Variant Definition it
 
 Create a Partial Design for the landing page layout:
 
-1. Navigate to `/sitecore/content/group/sodexo/Presentation/Partial Designs/`
+1. Navigate to `/sitecore/content/sodexo-group/global/Presentation/Partial Designs/`
 2. Create new Partial Design item named "Landing Page Layout"
 3. Add components to `headless-main` placeholder **in this order**:
    1. LandingHero
@@ -199,9 +199,9 @@ Follow the existing naming pattern in the file.
 | Page template | `projectTemplatesRoot/Page Types/Landing Page` (`/sitecore/templates/Project/core/Page Types/Landing Page`) |
 | RP templates | `renderingParamsRoot/Landing/<Component>` (`/sitecore/templates/Project/core/Rendering Parameters/Landing/<Component>`) |
 | Renderings | `renderingsRoot/Landing/<Component>` (`/sitecore/layout/Renderings/Project/core/Landing/<Component>`) |
-| Headless Variants | `/sitecore/content/group/sodexo/Presentation/Headless Variants/<Component>` |
-| Partial Design | `/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout` |
-| Content tree parent | `/sitecore/content/group/sodexo/Home/lp` |
+| Headless Variants | `/sitecore/content/sodexo-group/global/Presentation/Headless Variants/<Component>` |
+| Partial Design | `/sitecore/content/sodexo-group/global/Presentation/Partial Designs/Landing Page Layout` |
+| Content tree parent | `/sitecore/content/sodexo-group/global/Home/lp` |
 
 Page templates, rendering parameters, and renderings all live under the `core` roots in `project.yaml`. `renderingParamsRoot` is `projectTemplatesRoot/Rendering Parameters`.
 

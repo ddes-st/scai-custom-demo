@@ -2,7 +2,7 @@
 ID: "7e3ce092-119d-41cd-9c74-1ea377def57e"
 Parent: "bdd47210-a977-413c-9bb6-c09dcb56d6bc"
 Template: "0a2847e6-9885-450b-b61e-f9e6528480ef"
-Path: "/sitecore/content/group/modern-recipe/Dictionary"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Dictionary"
 Languages:
 - Language: en
   Versions:

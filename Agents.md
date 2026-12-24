@@ -57,8 +57,8 @@ Details: **[CONTRIBUTING.md – What we do not accept](CONTRIBUTING.md#what-we-d
 
 | Starter | Purpose | Use Case | Key Features |
 |---------|---------|----------|--------------|
-| **basic-nextjs** | Demo builder | `group` / `sodexo` and client demos | App Router, component library, content seed |
-| **portal** | Portal | `marketing` / `sodexo-brand-hub` | App Router, content seed, Content Hub, tools APIs |
+| **basic-nextjs** | Demo builder | `sodexo-group` / `global` and client demos | App Router, component library, content seed |
+| **portal** | Portal | `sodexo-marketing` / `brand-hub` | App Router, content seed, Content Hub, tools APIs |
 | **portal-manager** | Portal Manager | SitecoreAI Marketplace tools | Picker, setup, theme panel, feed info |
 
 ### Which host to change

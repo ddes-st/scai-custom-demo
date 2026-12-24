@@ -2,7 +2,7 @@
 ID: "e1b8fcd1-d3d0-4fa7-bcf7-ce2ffd9c5140"
 Parent: "bdd47210-a977-413c-9bb6-c09dcb56d6bc"
 Template: "e8e8c94f-4248-43c3-a79f-99fbb49d78e6"
-Path: "/sitecore/content/group/modern-recipe/Media"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Media"
 SharedFields:
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision

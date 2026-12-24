@@ -20,8 +20,8 @@ Repository Structure:
 ## Starter Applications
 
 Rendering hosts:
-- `basic-nextjs` - Demo builder (App Router). Serves `group` / `sodexo`.
-- `portal` - Portal (App Router). Serves `marketing` / `sodexo-brand-hub`.
+- `basic-nextjs` - Demo builder (App Router). Serves `sodexo-group` / `global`.
+- `portal` - Portal (App Router). Serves `sodexo-marketing` / `brand-hub`.
 
 Marketplace app:
 - `portal-manager` - Portal Manager. Picker, setup, theme panel, and feed info. Production calls the portal head.

@@ -15,7 +15,7 @@ SharedFields:
   Value: "{8D097502-7D90-4690-822E-A1C9D3432F91}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
-  Value: "/sitecore/content/group/sodexo/Data/Search Experiences V2"
+  Value: "/sitecore/content/sodexo-group/global/Data/Search Experiences V2"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "59b4253e-ba16-4b8f-bf89-110525c77c11"

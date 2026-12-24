@@ -2,7 +2,7 @@
 ID: "10527829-a992-49ef-b99d-5c731b1d68a4"
 Parent: "85396098-ecd1-4293-8e26-ca62a1a392a0"
 Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
-Path: /sitecore/content/group/shared/Data/Brands/Modern Recipe
+Path: /sitecore/content/sodexo-group/shared/Data/Brands/Modern Recipe
 SharedFields:
 - ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
   Hint: __Masters

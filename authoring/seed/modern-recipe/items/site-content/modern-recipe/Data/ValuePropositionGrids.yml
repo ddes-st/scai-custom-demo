@@ -2,7 +2,7 @@
 ID: "76ebaf5d-1db2-4dbb-aa7b-c9d3a16cdbcc"
 Parent: "7d969952-2ae6-4f2e-9f0b-fa438beb5647"
 Template: "1c4155d9-9038-4372-8d50-df5230cc3d5f"
-Path: "/sitecore/content/group/modern-recipe/Data/ValuePropositionGrids"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Data/ValuePropositionGrids"
 Languages:
 - Language: en
   Versions:

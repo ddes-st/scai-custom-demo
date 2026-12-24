@@ -3,15 +3,15 @@ lastUpdatedAt: "2026-12-08T01:05:00+01:00"
 lastUpdatedBy: "cursor-agent"
 
 project:
-  siteCollection: "group"
-  siteName: "sodexo"
+  siteCollection: "sodexo-group"
+  siteName: "global"
   sdk: "@sitecore-content-sdk/nextjs"
   renderingsRoot: "/sitecore/layout/Renderings/Project/core"
   projectTemplatesRoot: "/sitecore/templates/Project/core"
-  dataRoot: "/sitecore/content/group/sodexo/Data"
+  dataRoot: "/sitecore/content/sodexo-group/global/Data"
   projectFoldersRoot: "/sitecore/templates/Project/core/Folders"
   renderingParamsRoot: "/sitecore/templates/Project/core/Rendering Parameters"
-  headlessVariantsRoot: "/sitecore/content/group/sodexo/Presentation/Headless Variants"
+  headlessVariantsRoot: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants"
 
 availableRenderings:
   itemId: "{2BF7E311-E3A5-4290-A043-AB97EA1DFB15}"
@@ -126,7 +126,7 @@ components:
 
     datasourceFolder:
       name: "AnnouncementBars"
-      path: "/sitecore/content/group/sodexo/Data/AnnouncementBars"
+      path: "/sitecore/content/sodexo-group/global/Data/AnnouncementBars"
       itemId: "{93B0A4DC-4E8A-42DB-85A4-D54E7A64D737}"
       insertOptionsSet: true
       exampleItem:
@@ -146,7 +146,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/AnnouncementBar"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/AnnouncementBar"
       containerId: "{6F2C4B0A-5592-4E3C-A1D1-DDA54BD90CC0}"
       variants:
         - { name: "Default", itemId: "{C443BF0E-5B40-4F84-98A2-F0825E83E345}" }
@@ -248,7 +248,7 @@ components:
 
     datasourceFolder:
       name: "NavigationHeaders"
-      path: "/sitecore/content/group/sodexo/Data/NavigationHeaders"
+      path: "/sitecore/content/sodexo-group/global/Data/NavigationHeaders"
       itemId: "{A1055559-2113-4BAF-B3C3-05C38404DED2}"
       insertOptionsSet: true
       exampleItem:
@@ -272,7 +272,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/NavigationHeader"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/NavigationHeader"
       containerId: "{C215D8ED-461E-4AE4-8D57-94CC5CDEC8DF}"
       variants:
         - { name: "Default", itemId: "{150B9AFE-2B9F-48AD-8F01-036666057814}" }
@@ -352,7 +352,7 @@ components:
 
     datasourceFolder:
       name: "HeroBanners"
-      path: "/sitecore/content/group/sodexo/Data/HeroBanners"
+      path: "/sitecore/content/sodexo-group/global/Data/HeroBanners"
       itemId: "{79A9DFE3-D529-4ED3-8105-DCA4C0A3B25C}"
       insertOptionsSet: true
       exampleItem:
@@ -372,7 +372,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/HeroBanner"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/HeroBanner"
       containerId: "{D28D8B6E-3030-4D49-9558-44B7EED789B8}"
       variants:
         - { name: "Default", itemId: "{51E32CC6-C761-4E8D-A9EB-03A11D358DC4}" }
@@ -469,7 +469,7 @@ components:
 
     datasourceFolder:
       name: "TabNavigationSections"
-      path: "/sitecore/content/group/sodexo/Data/TabNavigationSections"
+      path: "/sitecore/content/sodexo-group/global/Data/TabNavigationSections"
       itemId: "{62A76B57-53E0-4F57-A793-E5CF0CC8ADA5}"
       insertOptionsSet: true
       exampleItem:
@@ -493,7 +493,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TabNavigationSection"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/TabNavigationSection"
       containerId: "{5DF30ECF-56D0-4599-BB2A-C6737C30C333}"
       variants:
         - { name: "Default", itemId: "{37CD0AB0-A6F4-4F5B-9032-666FA10925D4}" }
@@ -598,7 +598,7 @@ components:
 
     datasourceFolder:
       name: "ProductPricingCards"
-      path: "/sitecore/content/group/sodexo/Data/ProductPricingCards"
+      path: "/sitecore/content/sodexo-group/global/Data/ProductPricingCards"
       itemId: "{B5C8AA4C-5B7D-4008-8945-68F7D909134F}"
       insertOptionsSet: true
       exampleItem:
@@ -623,7 +623,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ProductPricingCards"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/ProductPricingCards"
       containerId: "{2D0654D5-0BFB-4ABB-9B42-83278B8AEC42}"
       variants:
         - { name: "Default", itemId: "{8059925F-0667-437B-AD6F-450BAF663C08}" }
@@ -708,7 +708,7 @@ components:
 
     datasourceFolder:
       name: "LegalComplianceBanners"
-      path: "/sitecore/content/group/sodexo/Data/LegalComplianceBanners"
+      path: "/sitecore/content/sodexo-group/global/Data/LegalComplianceBanners"
       itemId: "{6565D16E-5989-481B-AF40-CFFA4D58DF12}"
       insertOptionsSet: true
       exampleItem:
@@ -728,7 +728,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LegalComplianceBanner"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LegalComplianceBanner"
       containerId: "{A5368715-1C3A-49CC-88A7-1FFB98645A93}"
       variants:
         - { name: "Default", itemId: "{E3E57B11-8697-4BC7-B56F-352091BDC6BC}" }
@@ -825,7 +825,7 @@ components:
 
     datasourceFolder:
       name: "ValuePropositionGrids"
-      path: "/sitecore/content/group/sodexo/Data/ValuePropositionGrids"
+      path: "/sitecore/content/sodexo-group/global/Data/ValuePropositionGrids"
       itemId: "{BE69F95D-9D08-4C4B-ADF3-59007B2E0BB4}"
       insertOptionsSet: true
       exampleItem:
@@ -850,7 +850,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ValuePropositionGrid"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/ValuePropositionGrid"
       containerId: "{24A8E37E-7102-407A-9899-8CD940160F39}"
       variants:
         - { name: "Default", itemId: "{B2D75BE0-CE27-431F-BF59-9F49EEC5DF31}" }
@@ -947,7 +947,7 @@ components:
 
     datasourceFolder:
       name: "TrustStatsRows"
-      path: "/sitecore/content/group/sodexo/Data/TrustStatsRows"
+      path: "/sitecore/content/sodexo-group/global/Data/TrustStatsRows"
       itemId: "{6A826E8E-4AB2-4F62-8605-40430028C64C}"
       insertOptionsSet: true
       exampleItem:
@@ -973,7 +973,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TrustStatsRow"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/TrustStatsRow"
       containerId: "{7AE37D15-B227-4274-809B-27023796BACD}"
       variants:
         - { name: "Default", itemId: "{71BDCB75-6061-460C-98BE-86C4E5E79B3A}" }
@@ -1068,7 +1068,7 @@ components:
 
     datasourceFolder:
       name: "TestimonialBlocks"
-      path: "/sitecore/content/group/sodexo/Data/TestimonialBlocks"
+      path: "/sitecore/content/sodexo-group/global/Data/TestimonialBlocks"
       itemId: "{E5004E14-EA49-43B7-A093-006648A14A60}"
       insertOptionsSet: true
       exampleItem:
@@ -1092,7 +1092,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/TestimonialBlock"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/TestimonialBlock"
       containerId: "{77FA9798-E911-41DC-804F-5A3649087CB4}"
       variants:
         - { name: "Default", itemId: "{7C588A0F-5720-4CA7-A50A-4AD02E272B62}" }
@@ -1173,7 +1173,7 @@ components:
 
     datasourceFolder:
       name: "CTABanners"
-      path: "/sitecore/content/group/sodexo/Data/CTABanners"
+      path: "/sitecore/content/sodexo-group/global/Data/CTABanners"
       itemId: "{F86BE13D-2F5E-4D7E-B2E5-EF4C9637FC4C}"
       insertOptionsSet: true
       exampleItem:
@@ -1193,7 +1193,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/CTABanner"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/CTABanner"
       containerId: "{A739A883-D5E1-4CAD-A8EE-5D3287D6B238}"
       variants:
         - { name: "Default", itemId: "{B526E0D8-C4F9-4A21-AFA9-B828119FA988}" }
@@ -1288,7 +1288,7 @@ components:
 
     datasourceFolder:
       name: "FeatureCardsGrids"
-      path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids"
+      path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids"
       itemId: "{BAB76C01-9A6E-49D5-9F44-22D7EDBE13FE}"
       insertOptionsSet: true
       exampleItem:
@@ -1313,7 +1313,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FeatureCardsGrid"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/FeatureCardsGrid"
       containerId: "{72669095-6581-4595-9C9E-2F650BCA4404}"
       variants:
         - { name: "Default", itemId: "{495EF058-D306-4328-ABE4-261E7CFE8E9E}" }
@@ -1390,7 +1390,7 @@ components:
 
     datasourceFolder:
       name: "ImageGalleries"
-      path: "/sitecore/content/group/sodexo/Data/ImageGalleries"
+      path: "/sitecore/content/sodexo-group/global/Data/ImageGalleries"
       itemId: "{98392731-3CBC-498C-888B-9669BA639B96}"
       insertOptionsSet: true
       exampleItem:
@@ -1410,7 +1410,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ImageGallery"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/ImageGallery"
       containerId: "{C022A2B3-EF0B-4035-9103-F752D98E0C6A}"
       variants:
         - { name: "Default", itemId: "{36325627-294D-44ED-BD63-2E622F782684}" }
@@ -1499,7 +1499,7 @@ components:
 
     datasourceFolder:
       name: "LogoClouds"
-      path: "/sitecore/content/group/sodexo/Data/LogoClouds"
+      path: "/sitecore/content/sodexo-group/global/Data/LogoClouds"
       itemId: "{A0F83F36-4BFB-4C6A-9079-A01EC54A5276}"
       insertOptionsSet: true
       exampleItem:
@@ -1524,7 +1524,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LogoCloud"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LogoCloud"
       containerId: "{0D58C38F-2601-444C-8981-6FB3DCA202EC}"
       variants:
         - { name: "Default", itemId: "{125C1A27-2F29-4A84-B45A-DD43279C23CE}" }
@@ -1600,7 +1600,7 @@ components:
 
     datasourceFolder:
       name: "SiteFooters"
-      path: "/sitecore/content/group/sodexo/Data/SiteFooters"
+      path: "/sitecore/content/sodexo-group/global/Data/SiteFooters"
       itemId: "{79F4A73C-71D2-4959-8FDE-C7D9C8748990}"
       insertOptionsSet: true
       exampleItem:
@@ -1620,7 +1620,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/SiteFooter"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/SiteFooter"
       containerId: "{613FAEEA-7FDC-453E-96DC-9B52337AC257}"
       variants:
         - { name: "Default", itemId: "{143CFE84-1E77-4961-975C-38564DC43DB9}" }
@@ -1693,7 +1693,7 @@ components:
 
     datasourceFolder:
       name: "NewsletterSignups"
-      path: "/sitecore/content/group/sodexo/Data/NewsletterSignups"
+      path: "/sitecore/content/sodexo-group/global/Data/NewsletterSignups"
       itemId: "{4046B0A4-5F07-4F4B-8D6F-E04EDE1E1204}"
       insertOptionsSet: true
       exampleItem:
@@ -1713,7 +1713,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/NewsletterSignup"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/NewsletterSignup"
       containerId: "{3DC77ED9-7155-4AE9-A658-D884E35D949A}"
       variants:
         - { name: "Default", itemId: "{F0F09912-52F5-4429-8CBF-F6FAA8AD2453}" }
@@ -1894,7 +1894,7 @@ components:
 
     datasourceFolder:
       name: "IdentityCaptureForms"
-      path: "/sitecore/content/group/sodexo/Data/IdentityCaptureForms"
+      path: "/sitecore/content/sodexo-group/global/Data/IdentityCaptureForms"
       itemId: "{826BD609-C026-458D-901A-C3503DAEF853}"
       insertOptionsSet: true   # silent-write — verify in Content Editor
       exampleItem:
@@ -1914,7 +1914,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/IdentityCaptureForm"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/IdentityCaptureForm"
       containerId: "{24632B0B-55E2-4F2C-8D98-875972209B99}"
       variants:
         - { name: "Default", itemId: "{27234935-C791-404E-84D9-8E83ADD0A60D}" }
@@ -1973,7 +1973,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/IdentityEventDevForm"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/IdentityEventDevForm"
       containerId: "{DF35E4E7-28AF-49F7-AB9B-037DABBB5F5F}"
       variants:
         - { name: "Default", itemId: "{216D0EE6-3A08-429E-A34B-C1AA1CD7E493}" }
@@ -2055,7 +2055,7 @@ components:
 
     datasourceFolder:
       name: "FAQAccordions"
-      path: "/sitecore/content/group/sodexo/Data/FAQAccordions"
+      path: "/sitecore/content/sodexo-group/global/Data/FAQAccordions"
       itemId: "{547BF25D-1445-4C45-9C04-66FCB3FD339B}"
       insertOptionsSet: true
       exampleItem:
@@ -2080,7 +2080,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FAQAccordion"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/FAQAccordion"
       containerId: "{55FB6F57-5566-4CAF-ADDD-18BFB0152893}"
       variants:
         - { name: "Default", itemId: "{3D01B4ED-75E0-4AD3-A6F4-FA47606082CB}" }
@@ -2157,7 +2157,7 @@ components:
 
     datasourceFolder:
       name: "RichTextBlocks"
-      path: "/sitecore/content/group/sodexo/Data/RichTextBlocks"
+      path: "/sitecore/content/sodexo-group/global/Data/RichTextBlocks"
       itemId: "{E94DA9F2-19A0-4EEB-9F1C-C5B53DF8D8ED}"
       insertOptionsSet: true
       exampleItem:
@@ -2177,7 +2177,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/RichTextBlock"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/RichTextBlock"
       containerId: "{F11626A1-AE7B-46F7-AB3A-F9EB9779C5EC}"
       variants:
         - { name: "Default", itemId: "{68885D4E-9808-421D-AB93-30E9FF27D8F1}" }
@@ -2257,7 +2257,7 @@ components:
 
     datasourceFolder:
       name: "FeatureHighlights"
-      path: "/sitecore/content/group/sodexo/Data/FeatureHighlights"
+      path: "/sitecore/content/sodexo-group/global/Data/FeatureHighlights"
       itemId: "{0A212E28-4EDE-45DE-8A8F-E1004E8AAD25}"
       insertOptionsSet: true
       exampleItem:
@@ -2277,7 +2277,7 @@ components:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/FeatureHighlight"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/FeatureHighlight"
       containerId: "{D3E5415A-9247-4572-B146-73E4AEF78195}"
       variants:
         - { name: "Default", itemId: "{0FDFE204-724E-4850-8891-ECC443607643}" }
@@ -2365,7 +2365,7 @@ components:
 
     datasourceFolder:
       name: "HeroBannerCarousels"
-      path: "/sitecore/content/group/sodexo/Data/HeroBannerCarousels"
+      path: "/sitecore/content/sodexo-group/global/Data/HeroBannerCarousels"
       itemId: "{E4703202-A87E-4387-987C-6B69E67ACADC}"
       insertOptionsSet: true
       exampleItem:
@@ -2450,7 +2450,7 @@ components:
 
     headlessVariants:
       containerId: "{9894746a-f336-4856-bd1f-c1663374703c}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ArticleHero"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/ArticleHero"
       definitions:
         - { name: "Default", itemId: "{71d4165d-543e-4b4f-8c88-da9d8d395163}" }
         - { name: "Minimal", itemId: "{fc567658-54d2-465e-80f4-85feb79c8598}" }
@@ -2506,7 +2506,7 @@ components:
 
     headlessVariants:
       containerId: "{2e05330b-e438-4006-9096-165a2c36e425}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/ArticleBody"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/ArticleBody"
       definitions:
         - { name: "Default", itemId: "{4ffc7bca-050e-4867-838d-f3bd19238f8c}" }
         - { name: "WithSidebar", itemId: "{bae365fb-8958-4b03-b494-1beccfd5d897}" }
@@ -2542,7 +2542,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{2571BE88-7763-4827-B661-1C6792B95847}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingHero"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingHero"
       definitions:
         - { name: "Default", itemId: "{D1B9E599-F9C5-416F-A204-16F8EBC1E10C}" }
         - { name: "SplitImage", itemId: "{E000909A-01DA-498C-BAB3-54EAC6E2C89F}" }
@@ -2588,7 +2588,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{5ADEF5CB-11B4-4743-AA96-4D7EFEE55C5D}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingFeatures"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingFeatures"
       definitions:
         - { name: "Default", itemId: "{31A214D5-7824-476C-8C63-4FB5F942DD28}" }
         - { name: "Sodexo", itemId: "{04DA4E8E-55F4-46D4-A666-7E81CE401895}" }
@@ -2629,7 +2629,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{5619F2D9-B432-4A47-AA8A-911937AB991B}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingStats"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingStats"
       definitions:
         - { name: "Default", itemId: "{2623EBAE-BF3D-471A-8E7D-176BCF6E4BE6}" }
         - { name: "Sodexo", itemId: "{8BBF81F8-AB37-409C-B009-CC6C0BA84041}" }
@@ -2670,7 +2670,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{1077B0D2-420D-48E4-ADA2-853C6C0E880A}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingSocialProof"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingSocialProof"
       definitions:
         - { name: "Default", itemId: "{8ED8A4F7-10C3-4867-AC0E-B3F79BECC356}" }
         - { name: "Sodexo", itemId: "{DAAA83E3-23E5-4B92-84CC-58E6565778DD}" }
@@ -2712,7 +2712,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{4FC4C30A-8A86-43CD-AFF9-4D6C53CB0594}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingFAQ"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingFAQ"
       definitions:
         - { name: "Default", itemId: "{DCA2DB12-8D54-4AD6-8D43-082683AFA518}" }
         - { name: "Sodexo", itemId: "{D005B25F-08A9-46F8-909E-28212582AC63}" }
@@ -2753,7 +2753,7 @@ components:
       registeredInAvailableRenderings: pendingManual
     headlessVariants:
       containerId: "{C27474AD-EC5C-421E-AAAE-1DE43C9FC0D4}"
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/LandingFinalCTA"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/LandingFinalCTA"
       definitions:
         - { name: "Default", itemId: "{2FFE0507-9D6D-4D93-BFFE-43504C63D10C}" }
         - { name: "Sodexo", itemId: "{AB60F2B9-CA71-4249-B5B5-68C9E56F64C1}" }
@@ -2807,7 +2807,7 @@ sharedDataTemplates:
 
     datasourceFolder:
       name: "People"
-      path: "/sitecore/content/group/sodexo/Data/People"
+      path: "/sitecore/content/sodexo-group/global/Data/People"
       itemId: "{b4a7e448-2620-458e-9108-e6123c433660}"
       insertOptionsSet: true
       exampleItem:
@@ -2853,7 +2853,7 @@ pageTemplates:
         fields:
           - { name: "ArticleContent", type: "Rich Text", itemId: "{63471bba-943c-4d82-b7bf-d7ec82babbf7}" }
           - { name: "ArticleImage", type: "Image", itemId: "{bb96e156-f355-4cc6-894b-5e70a45d8f30}" }
-          - { name: "ArticleAuthor", type: "Droptree", itemId: "{068d4fa8-7b15-4b86-b38a-9e40a58c548b}", source: "/sitecore/content/group/sodexo/Data/People" }
+          - { name: "ArticleAuthor", type: "Droptree", itemId: "{068d4fa8-7b15-4b86-b38a-9e40a58c548b}", source: "/sitecore/content/sodexo-group/global/Data/People" }
           - { name: "ArticlePublicationDate", type: "Date", itemId: "{2fecdae7-6f5d-46a8-a9c9-c128dc4f4d0c}" }
           - { name: "ArticleKeyTakeaways", type: "Rich Text", itemId: "{bfa05db5-8ccf-4ba2-b312-21194a8a5d75}" }
           - { name: "ArticleReadTime", type: "Single-Line Text", itemId: "{76c93dec-a8a6-4185-9fd9-8247ebfb2dd0}" }
@@ -2865,7 +2865,7 @@ pageTemplates:
     contentTree:
       articlesParent:
         name: "Articles"
-        path: "/sitecore/content/group/sodexo/Home/Articles"
+        path: "/sitecore/content/sodexo-group/global/Home/Articles"
         itemId: "{d8b01498-2838-4388-a68f-86665d9c1c80}"
         insertOptionsSet: true
 
@@ -2886,14 +2886,14 @@ pageTemplates:
 
     partialDesign:
       name: "Article Layout"
-      path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Article Layout"
+      path: "/sitecore/content/sodexo-group/global/Presentation/Partial Designs/Article Layout"
       itemId: "{4e09b734-6f98-4599-bc8d-9b15b07b291c}"
       components: ["ArticleHero", "ArticleBody"]
       placeholder: "headless-main"
 
     pageDesign:
       name: "Article"
-      path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Article"
+      path: "/sitecore/content/sodexo-group/global/Presentation/Page Designs/Article"
       itemId: "{ea8b44fc-b855-40ea-b8e5-b210119c9aab}"
 
     notes:
@@ -2981,7 +2981,7 @@ pageTemplates:
     contentTree:
       lpParent:
         name: "lp"
-        path: "/sitecore/content/group/sodexo/Home/lp"
+        path: "/sitecore/content/sodexo-group/global/Home/lp"
         itemId: "{AF65681C-5C75-40D2-89A3-3779D5A47A27}"
         insertOptionsSet: pendingManual
 
@@ -3007,7 +3007,7 @@ pageTemplates:
 
     partialDesign:
       name: "Landing Page Layout"
-      path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout"
+      path: "/sitecore/content/sodexo-group/global/Presentation/Partial Designs/Landing Page Layout"
       itemId: "{BEF9B1FC-E7F6-4296-B60B-780728B557C0}"
       components: ["LandingHero", "LandingFeatures", "LandingStats", "LandingSocialProof", "LandingFAQ", "LandingFinalCTA"]
       placeholder: "headless-main"
@@ -3015,7 +3015,7 @@ pageTemplates:
 
     pageDesign:
       name: "Landing Page"
-      path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Landing Page"
+      path: "/sitecore/content/sodexo-group/global/Presentation/Page Designs/Landing Page"
       itemId: "{E38ABC20-C7EA-43C8-AAAF-22CA71342814}"
       partialDesignsLinked: pendingManual
       linkedToStandardValues: pendingManual
@@ -3068,7 +3068,7 @@ pageTemplates:
 
     datasourceFolder:
       name: "Search Experiences"
-      path: "/sitecore/content/group/sodexo/Data/Search Experiences"
+      path: "/sitecore/content/sodexo-group/global/Data/Search Experiences"
       itemId: "{1E320CFC-62AD-4378-97F7-6BFF5875BB3A}"
 
     rendering:
@@ -3110,7 +3110,7 @@ pageTemplates:
 
     datasourceFolder:
       name: "PreviewSearches"
-      path: "/sitecore/content/group/sodexo/Data/PreviewSearches"
+      path: "/sitecore/content/sodexo-group/global/Data/PreviewSearches"
       itemId: "{047DA76C-BF7A-4B53-A5EA-3A356A45B6F1}"
 
     rendering:
@@ -3150,7 +3150,7 @@ pageTemplates:
 
     datasourceFolder:
       name: "SearchResults"
-      path: "/sitecore/content/group/sodexo/Data/SearchResults"
+      path: "/sitecore/content/sodexo-group/global/Data/SearchResults"
       itemId: "{A03B9129-4D08-435E-B038-29802CE6A603}"
 
     rendering:
@@ -3217,7 +3217,7 @@ pageTemplates:
 
     datasourceFolder:
       name: "Search Experiences V2"
-      path: "/sitecore/content/group/sodexo/Data/Search Experiences V2"
+      path: "/sitecore/content/sodexo-group/global/Data/Search Experiences V2"
       itemId: "{D5C6A76F-1A01-4B05-8B62-337B1B684D45}"
       insertOptionsSet: true
       exampleItem:
@@ -3230,7 +3230,7 @@ pageTemplates:
       itemId: "{505B6BB0-DEEA-46F9-9AB2-7020E386F4F0}"
       componentName: "SearchExperienceV2"
       datasourceTemplate: "/sitecore/templates/Project/core/Components/Search/Search Experience V2"
-      datasourceLocation: "/sitecore/content/group/sodexo/Data/Search Experiences V2"
+      datasourceLocation: "/sitecore/content/sodexo-group/global/Data/Search Experiences V2"
       parametersTemplate: "{8D097502-7D90-4690-822E-A1C9D3432F91}"
       addFieldEditorButton: true
       registeredInAvailableRenderings: true
@@ -3255,18 +3255,18 @@ pageTemplates:
       - "2026-05-20: All 3 pendingManual items verified via get_component and get_allowed_comps_by_ph — datasource template, datasource location, and available renderings all confirmed."
 
 lookups:
-  - path: "/sitecore/content/group"
+  - path: "/sitecore/content/sodexo-group"
     itemId: "{30AB9C26-F4C2-480C-B8CA-7FF500C8FAF7}"
     lastReadAt: "2026-12-07T23:50:00+01:00"
     note: "Group collection tenant. SharedSites is the shared content site."
-  - path: "/sitecore/content/group/shared"
+  - path: "/sitecore/content/sodexo-group/shared"
     itemId: "{ED7C0D5A-83E6-4FB0-835C-EA1CCAED7E5F}"
     lastReadAt: "2026-12-07T23:50:00+01:00"
     note: "Author-only shared content site for sodexo and modern-recipe. Host group-shared.internal."
-  - path: "/sitecore/content/group/shared/Data"
+  - path: "/sitecore/content/sodexo-group/shared/Data"
     itemId: "{31DDA067-62F0-4571-A969-F979C4F49DB3}"
     lastReadAt: "2026-12-07T23:50:00+01:00"
-  - path: "/sitecore/content/group/sodexo/Data"
+  - path: "/sitecore/content/sodexo-group/global/Data"
     itemId: "{E6C852B5-B70D-412C-B5C6-E6502842F74E}"
     lastReadAt: "2026-03-25T12:00:00Z"
   - path: "/sitecore/templates/Project/core/Components/Search"
@@ -3290,10 +3290,10 @@ lookups:
   - path: "/sitecore/templates/Project/core/Rendering Parameters"
     itemId: "{BEC41516-9F60-48E0-8E80-D515482B6BCC}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Headless Variants"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants"
     itemId: "{7BC665DC-D7DA-418E-AEC6-124D6291E93F}"
     lastReadAt: "2026-03-25T12:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Available Renderings/Page Content"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Available Renderings/Page Content"
     itemId: "{2BF7E311-E3A5-4290-A043-AB97EA1DFB15}"
     lastReadAt: "2026-03-25T12:00:00Z"
     note: "Available Renderings — NEVER replace, always concatenate"
@@ -3370,7 +3370,7 @@ lookups:
   - path: "/sitecore/templates/Project/core/Data/Person"
     itemId: "{513c2b76-7415-48b7-84a5-e663d3bb9129}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Data/People"
+  - path: "/sitecore/content/sodexo-group/global/Data/People"
     itemId: "{b4a7e448-2620-458e-9108-e6123c433660}"
     lastReadAt: "2026-05-18T12:00:00Z"
   - path: "/sitecore/templates/Project/core/Page Types"
@@ -3379,10 +3379,10 @@ lookups:
   - path: "/sitecore/templates/Project/core/Page Types/Article Page"
     itemId: "{74360ad2-d3df-4fce-834c-2f5420488677}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Home/Articles"
+  - path: "/sitecore/content/sodexo-group/global/Home/Articles"
     itemId: "{d8b01498-2838-4388-a68f-86665d9c1c80}"
     lastReadAt: "2026-05-18T12:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Home"
+  - path: "/sitecore/content/sodexo-group/global/Home"
     itemId: "{e2124310-f817-4644-8671-bff8e72b66d7}"
     lastReadAt: "2026-05-18T12:00:00Z"
   - path: "/sitecore/templates/Project/core/Rendering Parameters/Article"
@@ -3402,19 +3402,19 @@ lookups:
   - path: "/sitecore/layout/Renderings/Project/core/Landing"
     itemId: "{142E3FB6-A1D0-4D7A-8AF3-F0E7DD155024}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Home/lp"
+  - path: "/sitecore/content/sodexo-group/global/Home/lp"
     itemId: "{AF65681C-5C75-40D2-89A3-3779D5A47A27}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Partial Designs"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Partial Designs"
     itemId: "{B9355266-E4F8-4352-8F64-2700D071D46A}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Page Designs"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Page Designs"
     itemId: "{0E863278-EA75-48C0-82C0-762B566CC40E}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Partial Designs/Landing Page Layout"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Partial Designs/Landing Page Layout"
     itemId: "{BEF9B1FC-E7F6-4296-B60B-780728B557C0}"
     lastReadAt: "2026-06-09T00:00:00Z"
-  - path: "/sitecore/content/group/sodexo/Presentation/Page Designs/Landing Page"
+  - path: "/sitecore/content/sodexo-group/global/Presentation/Page Designs/Landing Page"
     itemId: "{E38ABC20-C7EA-43C8-AAAF-22CA71342814}"
     lastReadAt: "2026-06-09T00:00:00Z"
 
@@ -3465,7 +3465,7 @@ lookups:
 
     datasourceFolder:
       name: "Quotes"
-      path: "/sitecore/content/group/sodexo/Data/Quotes"
+      path: "/sitecore/content/sodexo-group/global/Data/Quotes"
       itemId: "{CDF138B6-15D9-4158-BA71-3DFB633603D7}"
       insertOptionsSet: true
       exampleItem:
@@ -3485,7 +3485,7 @@ lookups:
       registeredInAvailableRenderings: true
 
     headlessVariants:
-      containerPath: "/sitecore/content/group/sodexo/Presentation/Headless Variants/Quote"
+      containerPath: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/Quote"
       containerId: "{2534F39D-A5CD-407F-B19F-B1EEC602A27B}"
       variants:
         - { name: "Default", itemId: "{9EAABB67-B3EA-406B-93B6-8657332E0D94}" }
@@ -3592,7 +3592,7 @@ lookups:
     datasource:
       name: "Sodexo - Blog Listing"
       itemId: "8f1ba186-60f2-4602-965c-cdef8c41c3bb"
-      path: "/sitecore/content/group/sodexo/Data/RichTextBlocks/Sodexo - Blog Listing"
+      path: "/sitecore/content/sodexo-group/global/Data/RichTextBlocks/Sodexo - Blog Listing"
     articlesPage:
       pageId: "d8b01498-2838-4388-a68f-86665d9c1c80"
       componentInstanceId: "ce2cae69-f880-4652-a2dc-db2635a3e3aa"
@@ -3617,7 +3617,7 @@ lookups:
     page:
       name: Articles
       itemId: "d8b01498-2838-4388-a68f-86665d9c1c80"
-      path: "/sitecore/content/group/sodexo/Home/Articles"
+      path: "/sitecore/content/sodexo-group/global/Home/Articles"
       route: "/Articles"
     variants:
       - { component: "HeroBanner", name: "SodexoArticles", itemId: "063a53a5-f5c8-40e6-8ea9-f74609ae0feb" }
@@ -3626,11 +3626,11 @@ lookups:
       - { component: "LogoCloud", name: "SodexoArticles", itemId: "10b42854-dfc9-4232-8c0a-a13e977efdb3" }
       - { component: "FeatureCardsGrid", name: "SodexoArticles", itemId: "b9e9557d-ebd1-407d-ad97-319ee8cc75d7" }
     datasources:
-      - { name: "Sodexo Articles - Title", itemId: "72ea31b2-b2c5-46c7-b6ae-377fe681adeb", path: "/sitecore/content/group/sodexo/Data/HeroBanners/Sodexo Articles - Title" }
-      - { name: "Sodexo Articles - Featured", itemId: "8c8f0f7d-fbc1-4182-89dd-2a4e33a3362c", path: "/sitecore/content/group/sodexo/Data/HeroBannerCarousels/Sodexo Articles - Featured" }
-      - { name: "Sodexo Articles - Social", itemId: "e2d8d94e-faea-4b41-8928-8c39dd32edbb", path: "/sitecore/content/group/sodexo/Data/LogoClouds/Sodexo Articles - Social" }
-      - { name: "Sodexo Articles - Stories", itemId: "b83af41c-6028-440c-8f6c-1284b5971639", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/Sodexo Articles - Stories" }
-      - { name: "01 Strategic Insight", itemId: "64f9db31-b8dd-46c8-b429-8de1002cb036", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/Sodexo Articles - Stories/01 Strategic Insight" }
+      - { name: "Sodexo Articles - Title", itemId: "72ea31b2-b2c5-46c7-b6ae-377fe681adeb", path: "/sitecore/content/sodexo-group/global/Data/HeroBanners/Sodexo Articles - Title" }
+      - { name: "Sodexo Articles - Featured", itemId: "8c8f0f7d-fbc1-4182-89dd-2a4e33a3362c", path: "/sitecore/content/sodexo-group/global/Data/HeroBannerCarousels/Sodexo Articles - Featured" }
+      - { name: "Sodexo Articles - Social", itemId: "e2d8d94e-faea-4b41-8928-8c39dd32edbb", path: "/sitecore/content/sodexo-group/global/Data/LogoClouds/Sodexo Articles - Social" }
+      - { name: "Sodexo Articles - Stories", itemId: "b83af41c-6028-440c-8f6c-1284b5971639", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/Sodexo Articles - Stories" }
+      - { name: "01 Strategic Insight", itemId: "64f9db31-b8dd-46c8-b429-8de1002cb036", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/Sodexo Articles - Stories/01 Strategic Insight" }
     pageComponents:
       - { name: "HeroBanner", instanceId: "59958d81-1f11-464e-8057-c734a507dcf7", datasource: "72ea31b2" }
       - { name: "HeroBannerCarousel", instanceId: "13e3abe6-f88d-4323-85eb-8d5d296e5dd9", datasource: "8c8f0f7d" }
@@ -3659,12 +3659,12 @@ lookups:
     helpPage:
       name: Search
       itemId: "4de1fea1-0ad7-46c0-83bd-553173084d59"
-      path: "/sitecore/content/group/sodexo/Home/Search"
+      path: "/sitecore/content/sodexo-group/global/Home/Search"
       route: "/Search"
     resultsPage:
       name: SearchResults
       itemId: "c471b17d-d2e2-4b21-a246-37816b1da444"
-      path: "/sitecore/content/group/sodexo/Home/SearchResults"
+      path: "/sitecore/content/sodexo-group/global/Home/SearchResults"
       route: "/SearchResults"
     variants:
       - { component: "HeroBanner", name: "SodexoSearch", itemId: "01e9402f-7a4f-40f2-9f13-d96a7ab003bf" }
@@ -3706,7 +3706,7 @@ lookups:
     page:
       name: About
       itemId: "4c60b186-2f64-4502-a9fb-892204f3216d"
-      path: "/sitecore/content/group/sodexo/Home/About"
+      path: "/sitecore/content/sodexo-group/global/Home/About"
       route: "/About"
     variants:
       - { component: "HeroBanner", name: "SodexoAbout", itemId: "f48712e1-4da9-42af-aa7a-2c505826e64f" }
@@ -3716,12 +3716,12 @@ lookups:
       - { component: "FeatureHighlight", name: "SodexoAbout", itemId: "af9c796a-6ec6-4180-8387-d15b64daa049" }
       - { component: "RelatedContent", name: "SodexoAbout", itemId: "07512c98-3c31-4a74-ad3c-30dc68e1c6bf" }
     datasources:
-      - { name: "Sodexo About - Hero", itemId: "251cb9b0-38f3-4dad-b001-58d45ca8950c", path: "/sitecore/content/group/sodexo/Data/HeroBanners/Sodexo About - Hero" }
-      - { name: "Sodexo About - Stats", itemId: "5b92c5bc-396e-4747-91ab-7653f9a94747", path: "/sitecore/content/group/sodexo/Data/TrustStatsRows/Sodexo About - Stats" }
-      - { name: "Sodexo About - Topics", itemId: "2d90f68d-dea7-4deb-aec5-9d717d846759", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/Sodexo About - Topics" }
-      - { name: "Sodexo About - Leadership CTAs", itemId: "b48d8e0a-bd6d-4bd2-ba88-92a81296efb8", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/Sodexo About - Leadership CTAs" }
-      - { name: "Sodexo About - Tech Innovation AI", itemId: "4a55b646-63c5-4825-b470-c64e6c2568f5", path: "/sitecore/content/group/sodexo/Data/FeatureHighlights/Sodexo About - Tech Innovation AI" }
-      - { name: "Sodexo About - Latest News", itemId: "a3422c34-f793-419f-b226-2ae9db3ad19c", path: "/sitecore/content/group/sodexo/Data/RichTextBlocks/Sodexo About - Latest News" }
+      - { name: "Sodexo About - Hero", itemId: "251cb9b0-38f3-4dad-b001-58d45ca8950c", path: "/sitecore/content/sodexo-group/global/Data/HeroBanners/Sodexo About - Hero" }
+      - { name: "Sodexo About - Stats", itemId: "5b92c5bc-396e-4747-91ab-7653f9a94747", path: "/sitecore/content/sodexo-group/global/Data/TrustStatsRows/Sodexo About - Stats" }
+      - { name: "Sodexo About - Topics", itemId: "2d90f68d-dea7-4deb-aec5-9d717d846759", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/Sodexo About - Topics" }
+      - { name: "Sodexo About - Leadership CTAs", itemId: "b48d8e0a-bd6d-4bd2-ba88-92a81296efb8", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/Sodexo About - Leadership CTAs" }
+      - { name: "Sodexo About - Tech Innovation AI", itemId: "4a55b646-63c5-4825-b470-c64e6c2568f5", path: "/sitecore/content/sodexo-group/global/Data/FeatureHighlights/Sodexo About - Tech Innovation AI" }
+      - { name: "Sodexo About - Latest News", itemId: "a3422c34-f793-419f-b226-2ae9db3ad19c", path: "/sitecore/content/sodexo-group/global/Data/RichTextBlocks/Sodexo About - Latest News" }
     pageComponents:
       - { name: "HeroBanner", instanceId: "b68306db-0548-451d-b38d-28a662920d4b", datasource: "local HeroBanner e19fc487" }
       - { name: "TrustStatsRow", instanceId: "e979507b-847c-4abd-bea2-d0cfdae2ac6b", datasource: "5b92c5bc" }
@@ -3759,7 +3759,7 @@ lookups:
     page:
       name: Brands
       itemId: "1dbeb7d5-f877-4d5f-b7c8-5e8572c1b053"
-      path: "/sitecore/content/group/sodexo/Home/Brands"
+      path: "/sitecore/content/sodexo-group/global/Home/Brands"
       route: "/Brands"
       templateId: "cebd0936-6b37-42b5-b169-369bb1c3c06a"
     variants:
@@ -3772,14 +3772,14 @@ lookups:
       - { component: "TabNavigationSection", name: "SodexoBrandsTabs", itemId: "" }
       - { component: "CTABanner", name: "SodexoBrandsMarket", itemId: "" }
     datasources:
-      - { name: "Hero", itemId: "ff09b439-4441-49a1-afc3-003623b5a174", path: "/sitecore/content/group/sodexo/Data/HeroBanners/HeroBanner_a8e63b0ad2fc4766918033e0a836678c" }
-      - { name: "Expertise FeatureHighlight", itemId: "44df055b-f35c-441b-9a1c-aee5fc4039d8", path: "/sitecore/content/group/sodexo/Data/FeatureHighlights/FeatureHighlight_78bf538a36904e809a6d8bd37f364564" }
-      - { name: "Brands grid (local)", itemId: "8e814be5-c9b3-4090-aada-983401a42889", path: "/sitecore/content/group/sodexo/Home/Brands/Data/FeatureCardsGrid-Brands" }
-      - { name: "Formats tabs", itemId: "3ccdd9a5-f9ba-4844-baea-5588e28350d9", path: "/sitecore/content/group/sodexo/Data/TabNavigationSections/TabNavigationSection_1c2eb2ec5987468e9271696611e0ac1b" }
-      - { name: "Restaurants FeatureHighlight (local)", itemId: "7ea9fd3d-1761-4852-a2ca-69261a64968d", path: "/sitecore/content/group/sodexo/Home/Brands/Data/FeatureHighlight-Restaurants-3" }
-      - { name: "Market CTA (local)", itemId: "a3718371-b5d3-4d71-a380-a17bd2652bcf", path: "/sitecore/content/group/sodexo/Home/Brands/Data/CTABanner-Market" }
-      - { name: "Related insights", itemId: "dfe2aa02-708a-4009-9abb-e29346054212", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/FeatureCardsGrid_ea67c95dc83d4a4d90c136a66514bf27" }
-      - { name: "Get started", itemId: "dcc6381f-50be-4433-8126-bfd3e5aa4f31", path: "/sitecore/content/group/sodexo/Data/FeatureCardsGrids/FeatureCardsGrid_df88ca997c9649ed955ccaf7d0a92ea3" }
+      - { name: "Hero", itemId: "ff09b439-4441-49a1-afc3-003623b5a174", path: "/sitecore/content/sodexo-group/global/Data/HeroBanners/HeroBanner_a8e63b0ad2fc4766918033e0a836678c" }
+      - { name: "Expertise FeatureHighlight", itemId: "44df055b-f35c-441b-9a1c-aee5fc4039d8", path: "/sitecore/content/sodexo-group/global/Data/FeatureHighlights/FeatureHighlight_78bf538a36904e809a6d8bd37f364564" }
+      - { name: "Brands grid (local)", itemId: "8e814be5-c9b3-4090-aada-983401a42889", path: "/sitecore/content/sodexo-group/global/Home/Brands/Data/FeatureCardsGrid-Brands" }
+      - { name: "Formats tabs", itemId: "3ccdd9a5-f9ba-4844-baea-5588e28350d9", path: "/sitecore/content/sodexo-group/global/Data/TabNavigationSections/TabNavigationSection_1c2eb2ec5987468e9271696611e0ac1b" }
+      - { name: "Restaurants FeatureHighlight (local)", itemId: "7ea9fd3d-1761-4852-a2ca-69261a64968d", path: "/sitecore/content/sodexo-group/global/Home/Brands/Data/FeatureHighlight-Restaurants-3" }
+      - { name: "Market CTA (local)", itemId: "a3718371-b5d3-4d71-a380-a17bd2652bcf", path: "/sitecore/content/sodexo-group/global/Home/Brands/Data/CTABanner-Market" }
+      - { name: "Related insights", itemId: "dfe2aa02-708a-4009-9abb-e29346054212", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/FeatureCardsGrid_ea67c95dc83d4a4d90c136a66514bf27" }
+      - { name: "Get started", itemId: "dcc6381f-50be-4433-8126-bfd3e5aa4f31", path: "/sitecore/content/sodexo-group/global/Data/FeatureCardsGrids/FeatureCardsGrid_df88ca997c9649ed955ccaf7d0a92ea3" }
       - { name: "Shared brands grid unused bind", itemId: "6911193a-5dbb-45fe-a452-e2516b8317f7", note: "Created; page uses local 8e814be5 because set_component_datasource did not stick" }
       - { name: "Shared restaurants unused bind", itemId: "37988b88-edc5-4315-993a-ca8e51173b7d", note: "Created; page uses local 7ea9fd3d" }
       - { name: "Shared market CTA unused bind", itemId: "faf90ca8-723e-4d98-8aed-75e9eba6668d", note: "Created; page uses local a3718371" }
@@ -3932,7 +3932,7 @@ components-searchv3:
 
     datasourceFolder:
       name: "SearchResults"
-      path: "/sitecore/content/group/sodexo/Data/SearchResults"
+      path: "/sitecore/content/sodexo-group/global/Data/SearchResults"
       itemId: "{A03B9129-4D08-435E-B038-29802CE6A603}"
       preExisting: true
       items:
@@ -4031,7 +4031,7 @@ components-searchv3:
 
     datasourceFolder:
       name: "SearchCollections"
-      path: "/sitecore/content/group/sodexo/Data/SearchCollections"
+      path: "/sitecore/content/sodexo-group/global/Data/SearchCollections"
       itemId: "{7A7EE0AB-BD25-4CC1-A827-AD88F8C4E75B}"
       insertOptionsVerified: true  # list_avail_insertopts returns SearchCollection
       items:
@@ -4093,7 +4093,7 @@ components-searchv3:
       tests: "src/__tests__/components/search-typeahead/SearchTypeahead.test.tsx (11 passing, SDK-mock seam)"
 
     headlessVariants:
-      container: { path: "/sitecore/content/group/sodexo/Presentation/Headless Variants/SearchTypeahead", itemId: "{5F220220-DC16-49D1-8D9E-6C5BAEB51F78}" }
+      container: { path: "/sitecore/content/sodexo-group/global/Presentation/Headless Variants/SearchTypeahead", itemId: "{5F220220-DC16-49D1-8D9E-6C5BAEB51F78}" }
       definitions:
         - { name: "Default", itemId: "{9E3E0253-FFF5-42B4-8425-9F8DF87689E4}" }
         - { name: "Header", itemId: "{7A5E68E3-BEDE-4E83-B453-4A2298BBA3BD}" }
@@ -4155,7 +4155,7 @@ components-searchv3:
 
     datasourceFolder:
       name: "SearchTypeaheads"
-      path: "/sitecore/content/group/sodexo/Data/SearchTypeaheads"
+      path: "/sitecore/content/sodexo-group/global/Data/SearchTypeaheads"
       itemId: "{C9A981B0-4852-4036-BEFA-656E95D6ED7D}"
       insertOptionsVerified: true  # list_avail_insertopts returns SearchTypeahead
       items:
@@ -4211,7 +4211,7 @@ demoContent:
   - name: "Articles corpus 2026-08-18 (10 items, unpublished)"
     kind: "pages"
     template: "Article Page Template"
-    parentPath: "/sitecore/content/group/sodexo/Home/Articles/"
+    parentPath: "/sitecore/content/sodexo-group/global/Home/Articles/"
     items:
       - { name: "Feature Flags Beyond On And Off", itemId: "{6C2F724D-85B8-4FC0-8F75-F1853C5AF539}", date: "2026-01-13", author: "Marcus Webb" }
       - { name: "Planning And Designing For Personalization", itemId: "{8BD20E7D-ED8D-4EC6-BD7E-0CBAE3F7F844}", date: "2026-02-05", author: "Jane Smith" }
@@ -4272,7 +4272,7 @@ demoContent:
   - name: "Canary Releases Explained"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/group/sodexo/Home/Articles/Canary Releases Explained"
+    path: "/sitecore/content/sodexo-group/global/Home/Articles/Canary Releases Explained"
     itemId: "{2652AE38-3F8E-484A-B45C-DBBA192DEC9F}"
     probeKeyword: "canary"
     author: "Marcus Webb"
@@ -4285,7 +4285,7 @@ demoContent:
   - name: "Zero Downtime Database Migrations"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/group/sodexo/Home/Articles/Zero Downtime Database Migrations"
+    path: "/sitecore/content/sodexo-group/global/Home/Articles/Zero Downtime Database Migrations"
     itemId: "{4377E7CA-9CC2-47BE-8996-1A40F717D613}"
     probeKeyword: "migrations"
     author: "Jane Smith"
@@ -4296,7 +4296,7 @@ demoContent:
   - name: "Observability Beyond Dashboards"
     kind: "page"
     template: "Article Page Template"
-    path: "/sitecore/content/group/sodexo/Home/Articles/Observability Beyond Dashboards"
+    path: "/sitecore/content/sodexo-group/global/Home/Articles/Observability Beyond Dashboards"
     itemId: "{35035763-61D1-4ADA-A25E-A8FBDB1E659B}"
     probeKeyword: "observability"
     author: "Marcus Webb"
@@ -4307,7 +4307,7 @@ demoContent:
   - name: "SearchExperience dictionary entries"
     kind: "dictionary"
     template: "Dictionary entry ({6D1CD897-1936-4A3A-A511-289A94C2A7B1})"
-    path: "/sitecore/content/group/sodexo/Dictionary/"
+    path: "/sitecore/content/sodexo-group/global/Dictionary/"
     createdAt: "2026-08-06"
     notes:
       - "11 entries for all DICTIONARY_KEYS in src/lib/search/search-components/constants.ts. Fixes MISSING_MESSAGE next-intl errors on pages hosting SearchExperienceV2 — the component's t() || fallback pattern is dead code with next-intl (missing key throws, does not return falsy). Component-side fix on improvement backlog."
@@ -4328,7 +4328,7 @@ demoContent:
   - name: "Articles Search (SearchExperienceV2 datasource)"
     kind: "dataItem"
     template: "Search Experience V2"
-    path: "/sitecore/content/group/sodexo/Data/Search Experiences V2/Articles Search"
+    path: "/sitecore/content/sodexo-group/global/Data/Search Experiences V2/Articles Search"
     itemId: "{638071B9-9241-4096-911B-F5208C30791E}"
     createdAt: "2026-08-06"
     fields:
@@ -4344,7 +4344,7 @@ demoContent:
   - name: "Marcus Webb"
     kind: "dataItem"
     template: "Person"
-    path: "/sitecore/content/group/sodexo/Data/People/Marcus Webb"
+    path: "/sitecore/content/sodexo-group/global/Data/People/Marcus Webb"
     itemId: "{EB2E25A6-F68D-4E9F-845F-C7A9B1625A55}"
     createdAt: "2026-08-05"
     notes:
@@ -4361,7 +4361,7 @@ demoContent:
 
   - name: "Modern Recipe home and about"
     kind: "pageContent"
-    path: "/sitecore/content/group/modern-recipe/Home"
+    path: "/sitecore/content/sodexo-group/modern-recipe/Home"
     itemId: "c6bf86d5-7000-451b-af53-8e4668a4bfae"
     updatedAt: "2026-12-07"
     status: "partial"
@@ -4418,7 +4418,7 @@ demoContent:
 
   - name: "Group shared content site"
     kind: "siteSetup"
-    path: "/sitecore/content/group/shared"
+    path: "/sitecore/content/sodexo-group/shared"
     itemId: "{ED7C0D5A-83E6-4FB0-835C-EA1CCAED7E5F}"
     createdAt: "2026-12-07"
     updatedAt: "2026-12-07"
@@ -4432,7 +4432,7 @@ demoContent:
 
   - name: "Shared Modern Recipe workplace quote"
     kind: "dataItem"
-    path: "/sitecore/content/group/shared/Data/Brands/Modern Recipe/Quotes/Lunch became the reason people came in"
+    path: "/sitecore/content/sodexo-group/shared/Data/Brands/Modern Recipe/Quotes/Lunch became the reason people came in"
     itemId: "{7C9F0B07-18C2-4954-A5B5-50AA4B4A2A95}"
     createdAt: "2026-12-07"
     updatedAt: "2026-12-07"
@@ -4445,7 +4445,7 @@ demoContent:
 
   - name: "Shared cookie policy page"
     kind: "pageContent"
-    path: "/sitecore/content/group/shared/Home/Legal/Cookie Policy"
+    path: "/sitecore/content/sodexo-group/shared/Home/Legal/Cookie Policy"
     itemId: "{0696AEA9-824A-4DEF-848A-BB7D07349770}"
     createdAt: "2026-12-08"
     updatedAt: "2026-12-08"
@@ -4461,7 +4461,7 @@ demoContent:
 
   - name: "Shared terms and conditions page"
     kind: "pageContent"
-    path: "/sitecore/content/group/shared/Home/Legal/Legal Privacy"
+    path: "/sitecore/content/sodexo-group/shared/Home/Legal/Legal Privacy"
     itemId: "{FBADA6EF-6172-4C0F-9822-6E542DBD28F9}"
     createdAt: "2026-12-08"
     updatedAt: "2026-12-08"

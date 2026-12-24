@@ -2,7 +2,7 @@
 ID: "60c8ec2f-6c09-4754-873a-45161803d543"
 Parent: "3ccdd9a5-f9ba-4844-baea-5588e28350d9"
 Template: "7f966a80-ea45-48bb-af11-a9416836739a"
-Path: /sitecore/content/group/sodexo/Data/TabNavigationSections/TabNavigationSection_1c2eb2ec5987468e9271696611e0ac1b/Catering and events
+Path: /sitecore/content/sodexo-group/global/Data/TabNavigationSections/TabNavigationSection_1c2eb2ec5987468e9271696611e0ac1b/Catering and events
 SharedFields:
 - ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
   Hint: __Sortorder

@@ -2,7 +2,7 @@
 ID: "d3069a7f-7067-4d14-8381-9a589a0aae8f"
 Parent: "6d7f7c5a-1a6e-40ec-b3ed-1938186c5e47"
 Template: "73a389ee-482a-4974-b4cf-76996b15a5f3"
-Path: "/sitecore/content/group/modern-recipe/Home/About/Data/Earth_friendly_food"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Home/About/Data/Earth_friendly_food"
 Languages:
 - Language: en
   Versions:

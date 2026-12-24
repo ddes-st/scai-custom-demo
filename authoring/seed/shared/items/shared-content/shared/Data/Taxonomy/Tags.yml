@@ -2,7 +2,7 @@
 ID: "8915bcee-9a2f-4939-989d-600bf6b8f769"
 Parent: "21e2c0f1-dced-4cb4-9c67-81b1ef96cb64"
 Template: "25a6b824-672f-4c15-9b98-0b231c80f81c"
-Path: /sitecore/content/group/shared/Data/Taxonomy/Tags
+Path: /sitecore/content/sodexo-group/shared/Data/Taxonomy/Tags
 Languages:
 - Language: en
   Versions:

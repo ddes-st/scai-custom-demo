@@ -3,8 +3,8 @@
 #
 #   seed-content.ps1                         every brand: register Channels, then push the seed
 #   seed-content.ps1 -Brand sodexo           one brand
-#   seed-content.ps1 -Brand sodexo -Collection marketing
-#   seed-content.ps1 -Publish                same, then publish the items the push touched
+#   seed-content.ps1 -Brand sodexo -Collection sodexo-marketing
+#   seed-content.ps1 -Publish                same, then publish each module path and its subitems
 #   seed-content.ps1 -Reset                  write YAML field values onto existing seed items
 #   seed-content.ps1 -Reset -Publish         reset, then publish
 #   seed-content.ps1 -Pull                   rewrite pullable site YAML from Sitecore
@@ -52,6 +52,44 @@ function Restore-SeedState {
   & node (Join-Path $repo "tools\align-seed-ids.mjs") restore
   if ($LASTEXITCODE -ne 0) {
     Write-Warning "Seed id restore failed. Run: node tools/align-seed-ids.mjs restore"
+  }
+}
+
+function Get-SeedModuleFile([string]$Name) {
+  $catalog = Get-Content (Join-Path $repo "authoring\setup\catalog.json") -Raw | ConvertFrom-Json
+  foreach ($brand in @($catalog.brands)) {
+    foreach ($collection in @($brand.collections)) {
+      foreach ($module in @($collection.modules)) {
+        if ($module.name -eq $Name) { return [string]$module.file }
+      }
+    }
+  }
+  throw "Catalog module $Name is missing."
+}
+
+function Publish-SeedPath([string]$Path, [string]$Scope) {
+  for ($attempt = 1; $attempt -le 3; $attempt++) {
+    Write-Host "Publishing $Path"
+    if ($Scope -eq "SingleItem") {
+      & dotnet sitecore publish item -n $Environment -p $Path
+    } else {
+      & dotnet sitecore publish item -n $Environment -p $Path -sub
+    }
+    if ($LASTEXITCODE -eq 0) { return }
+    if ($attempt -lt 3) {
+      Write-Host "Publish retry $attempt for $Path"
+      Start-Sleep -Seconds 10
+    }
+  }
+  throw "Publish failed for $Path."
+}
+
+function Publish-SeedModule([string]$Name) {
+  $moduleFile = Join-Path $repo ((Get-SeedModuleFile $Name) -replace "/", "\")
+  $module = Get-Content $moduleFile -Raw | ConvertFrom-Json
+  foreach ($include in @($module.items.includes)) {
+    if (-not $include.path) { continue }
+    Publish-SeedPath -Path $include.path -Scope $include.scope
   }
 }
 
@@ -122,7 +160,6 @@ try {
   $modules = if ($Pull) { @($selection.pullModules) } else { @($selection.modules) }
   if ($Pull -and -not $modules.Count) { throw "This selection has no module to pull." }
   $pushArgs = @("sitecore", "ser", $command, "-n", $Environment)
-  if ($Publish -and -not $Pull) { $pushArgs += "-p" }
 
   foreach ($module in $modules) {
     $suffix = ""
@@ -133,6 +170,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
       throw "dotnet sitecore ser $command -i $module failed with exit code $LASTEXITCODE."
     }
+    if ($Publish -and -not $Pull) { Publish-SeedModule $module }
   }
 }
 finally {

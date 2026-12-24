@@ -5,7 +5,7 @@
     "includes": [
       {
         "name": "site-content",
-        "path": "/sitecore/content/group/sodexo",
+        "path": "/sitecore/content/sodexo-group/global",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       }

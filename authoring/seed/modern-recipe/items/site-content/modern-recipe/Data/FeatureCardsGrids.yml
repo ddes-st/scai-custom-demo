@@ -2,7 +2,7 @@
 ID: "c40fd0ec-7c1e-426a-9822-ab8dbece47e1"
 Parent: "7d969952-2ae6-4f2e-9f0b-fa438beb5647"
 Template: "d78f8fc7-d951-4771-a3e7-f2709984d4ed"
-Path: "/sitecore/content/group/modern-recipe/Data/FeatureCardsGrids"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Data/FeatureCardsGrids"
 Languages:
 - Language: en
   Versions:

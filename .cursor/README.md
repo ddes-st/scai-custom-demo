@@ -27,8 +27,8 @@ When using AI coding assistants like Cursor:
 ## XM Cloud Starter Context
 
 This repository contains two rendering hosts:
-- **basic-nextjs** - Demo builder for `group` / `sodexo` and client demos
-- **portal** - Portal for `marketing` / `sodexo-brand-hub`
+- **basic-nextjs** - Demo builder for `sodexo-group` / `global` and client demos
+- **portal** - Portal for `sodexo-marketing` / `brand-hub`
 
 Both follow the patterns in these rules.
 

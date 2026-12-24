@@ -2,7 +2,7 @@
 ID: "61679089-be8f-49d4-b83e-7034aacec395"
 Parent: "9a1ca35f-f934-49e5-a877-11cb07564fd6"
 Template: "7f966a80-ea45-48bb-af11-a9416836739a"
-Path: "/sitecore/content/group/modern-recipe/Home/Data/TabNavigationSection/Restaurant"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Home/Data/TabNavigationSection/Restaurant"
 Languages:
 - Language: en
   Versions:

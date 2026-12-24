@@ -2,7 +2,7 @@
 ID: "3d6be16a-c929-4bca-918c-877ad0b624a3"
 Parent: "7d969952-2ae6-4f2e-9f0b-fa438beb5647"
 Template: "fc43c070-0f25-4c89-84b4-6b3bd4867d2d"
-Path: "/sitecore/content/group/modern-recipe/Data/CTABanners"
+Path: "/sitecore/content/sodexo-group/modern-recipe/Data/CTABanners"
 Languages:
 - Language: en
   Versions:
