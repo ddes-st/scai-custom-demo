@@ -96,7 +96,7 @@ describe("setup runs (in-memory Authoring API)", () => {
   });
   test("the portal's default page layout stays the portal's after a full microsite run", async () => {
     const { x } = await portalThen({ joint: true, appId: "app-2" });
-    const sv = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page/__Standard Values`);
+    const sv = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Section Page/__Standard Values`);
     const header = x.byPath(`sitecore/content/${COL}/portal-veltrane/Data/Portal Header/Header`);
     const partial = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Header`);
     assert.ok(sv?.shared.get("__Renderings")?.includes("headless-main"), "section standard values keep the compact hero");
@@ -142,7 +142,7 @@ describe("setup runs (in-memory Authoring API)", () => {
     const footer = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Partial Designs/Footer`);
     const design = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Page Designs/Default`);
     const mapping = x.byPath(`sitecore/content/${COL}/portal-veltrane/Presentation/Page Designs`)!.shared.get("TemplatesMapping") ?? "";
-    const homeTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page`)!;
+    const homeTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Home Page`)!;
     assert.equal(header?.shared.get("Signature"), "header");
     assert.equal(footer?.shared.get("Signature"), "footer");
     assert.ok(header?.shared.get("__Renderings")?.includes("headless-header"));
@@ -150,23 +150,23 @@ describe("setup runs (in-memory Authoring API)", () => {
     assert.equal(design?.shared.get("PartialDesigns"), `{${header!.id}}|{${footer!.id}}`);
     assert.ok(mapping.toUpperCase().includes(homeTpl.id.toUpperCase()));
     assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("Page Design"), `{${design!.id}}`);
-    const pageTpl = x.byPath(`sitecore/templates/Project/${COL}/Page`)!;
-    const sectionTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page`)!;
-    const detailTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page`)!;
+    const pageTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Page`)!;
+    const sectionTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Section Page`)!;
+    const detailTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Detail Page`)!;
     assert.ok(mapping.toUpperCase().includes(pageTpl.id.toUpperCase()));
-    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Home Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}`);
-    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
-    assert.equal(x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page/__Standard Values`)!.shared.get("__Masters") ?? "", "");
+    assert.equal(x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Home Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}`);
+    assert.equal(x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Section Page/__Standard Values`)!.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
+    assert.equal(x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Detail Page/__Standard Values`)!.shared.get("__Masters") ?? "", "");
     assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home`)!.shared.get("__Masters"), `{${sectionTpl.id}}`);
     assert.equal(x.byPath(`sitecore/content/${COL}/portal-veltrane/Home/sales`)!.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
   });
   test("standard values without an English version still get the page design layout and insert options", async () => {
     const x = fakeXmc(COL, "portal-veltrane");
-    x.byPath(`sitecore/templates/Project/${COL}/Page/__Standard Values`)!.langs.delete("en");
+    x.byPath(`sitecore/templates/Project/core/Brand Hub/Page/__Standard Values`)!.langs.delete("en");
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
-    const pageSv = x.byPath(`sitecore/templates/Project/${COL}/Page/__Standard Values`)!;
-    const sectionTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Section Page`)!;
-    const detailTpl = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Detail Page`)!;
+    const pageSv = x.byPath(`sitecore/templates/Project/core/Brand Hub/Page/__Standard Values`)!;
+    const sectionTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Section Page`)!;
+    const detailTpl = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Detail Page`)!;
     assert.ok(pageSv.langs.has("en"));
     assert.equal(pageSv.shared.get("__Masters"), `{${sectionTpl.id}}|{${detailTpl.id}}`);
     assert.match(pageSv.shared.get("__Renderings") ?? "", /\bl="\{[0-9A-F-]+\}"/i);
@@ -174,7 +174,7 @@ describe("setup runs (in-memory Authoring API)", () => {
   test("create-only leaves an existing rendering; reset writes the setup value back", async () => {
     const x = fakeXmc(COL, "portal-veltrane");
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false } });
-    const header = x.byPath(`sitecore/layout/Renderings/Project/${COL}/Portal/PortalHeader`)!;
+    const header = x.byPath(`sitecore/layout/Renderings/Project/core/Brand Hub/Portal/PortalHeader`)!;
     header.shared.set("__Display name", "Author header");
     await runPortalSetup({ gql: x.gql, log: () => {}, discovery: { ...base, siteKind: "portal" }, options: { ...opts("portal-veltrane"), reset: false, publish: false } });
     assert.equal(header.shared.get("__Display name"), "Author header");

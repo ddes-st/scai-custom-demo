@@ -1,8 +1,8 @@
 ---
 ID: "a1c0e001-0001-4a00-8000-000000000001"
-Parent: "825b30b4-b40b-422e-9920-23a1b6bda89c"
+Parent: "9cad33de-63b0-46a0-9ef0-b5b0f1c81630"
 Template: "0437fee2-44c9-46a6-abe9-28858d9fee8c"
-Path: /sitecore/templates/Project/sodexo-marketing
+Path: /sitecore/templates/Project/core/Brand Hub
 Languages:
 - Language: en
   Versions:

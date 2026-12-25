@@ -44,7 +44,7 @@ describe("a setup run on a new collection where making a field shared times out 
     await runPortalSetup({ gql: slow, log: (l: string) => lines.push(l), discovery: base, options: { collection: COL, site: "portal-sodexo", languages: [], publish: true, marketplaceAppId: "app-1", headUrl: "https://sodexo.example", publicHost: "sodexo.example" } });
     assert.equal(failed, true);
     assert.ok(lines.includes("  ! slow answer — trying again"));
-    const field = x.byPath(`sitecore/templates/Project/${COL}/Portal/Portal Settings/Portal/BrandScope`);
+    const field = x.byPath(`sitecore/templates/Project/core/Brand Hub/Portal/Portal Settings/Portal/BrandScope`);
     assert.equal(field?.shared.get("Shared"), "1");
     assert.ok(x.byPath(`sitecore/content/${COL}/portal-sodexo/Home`), "the run got to the page tree");
   });

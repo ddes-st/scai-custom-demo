@@ -5,13 +5,13 @@
     "includes": [
       {
         "name": "project-templates",
-        "path": "/sitecore/templates/Project/sodexo-marketing",
+        "path": "/sitecore/templates/Project/core/Brand Hub",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       },
       {
         "name": "project-renderings",
-        "path": "/sitecore/layout/Renderings/Project/sodexo-marketing",
+        "path": "/sitecore/layout/Renderings/Project/core/Brand Hub",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateOnly"
       },

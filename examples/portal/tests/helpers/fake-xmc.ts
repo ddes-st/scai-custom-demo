@@ -47,8 +47,8 @@ export function fakeXmc(collection: string, site: string) {
   ensurePath("sitecore/system/Languages");
   ensurePath("sitecore/templates/System/Dictionary/Dictionary folder");
   ensurePath("sitecore/templates/System/Dictionary/Dictionary entry");
-  ensurePath(`sitecore/templates/Project/${collection}/Page/__Standard Values`, undefined, { __Renderings: '<r><d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{96E5F4BA-A2CF-4A4C-A4E7-64DA88226362}" /></r>' });
-  ensurePath(`sitecore/layout/Renderings/Project/${collection}`);
+  ensurePath("sitecore/templates/Project/core/Brand Hub/Page/__Standard Values", undefined, { __Renderings: '<r><d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{96E5F4BA-A2CF-4A4C-A4E7-64DA88226362}" /></r>' });
+  ensurePath("sitecore/layout/Renderings/Project/core/Brand Hub");
   const addSite = (name: string) => {
     for (const p of ["Home", "Settings", `Settings/Site Grouping/${name}`, "Data", "Presentation/Available Renderings", "Presentation/Partial Designs", "Presentation/Page Designs", "Dictionary"]) ensurePath(`sitecore/content/${collection}/${name}/${p}`);
     // a Home made by the site template: the setup recreates it as a Portal Home Page

@@ -6,7 +6,7 @@ Next.js 16 (App Router) + Sitecore Content SDK 2.x head for the Content Hub port
 
 `xmcloud.build.json` enables the `portal` rendering host (`examples/portal`, Node 24.22.1). A SitecoreAI deploy builds it. The `sodexo-marketing` / `brand-hub` shell is in `authoring/seed/portal`, so a deploy does not create it. The content seed does.
 
-After the host is running, run `authoring/setup/setup.ps1 -Publish` from the repository root. That creates the catalog brands, including `sodexo-marketing` / `brand-hub`, and then runs the portal setup. The portal setup can also be run alone with `node tools/sodexo-brand-hub-setup.mjs -Publish`. The seed creates the `sodexo-marketing` collection and the `brand-hub` site. The setup creates the missing items on that site and publishes them. A later run leaves items that already exist. `-Reset` writes the setup values back. It does not modify `/sitecore/content/sodexo-group/global` or anything under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`. Those commands are in the [root README](../../README.md#commands).
+After the host is running, run `authoring/setup/setup.ps1 -Publish` from the repository root. That creates the catalog brands, including `sodexo-marketing` / `brand-hub`, and then runs the portal setup. The portal setup can also be run alone with `node tools/sodexo-brand-hub-setup.mjs -Publish`. The seed creates the `sodexo-marketing` collection and the `brand-hub` site. Basic sites use the core scaffolding under `/sitecore/templates/Project/core`. Brand-hub uses that same site scaffolding, plus the portal scaffolding under `/sitecore/templates/Project/core/Brand Hub` and `/sitecore/layout/Renderings/Project/core/Brand Hub`. The setup creates the missing items on that site and publishes them. A later run leaves items that already exist. `-Reset` writes the setup values back. It does not modify `/sitecore/content/sodexo-group/global`. Those commands are in the [root README](../../README.md#commands).
 
 ### Run locally
 
@@ -57,14 +57,14 @@ This rendering host serves the portal. Marketplace screens live in Portal Manage
 
 This host keeps the tools APIs (`/api/picker/*`, `/api/theme`, `/api/ch-info`, `/api/portal-setup/*`, `/api/portal-health`, `/api/asset`) and ThemeLiveBridge. One portal deployment is one Content Hub connection. To point a site at another portal deployment, change that site's Portal Settings → `PortalHead` and list the new host on Portal Manager. See [Portal Manager connections](../../apps/portal-manager/docs/connections.md).
 
-The template fields are under `/sitecore/templates/Project/<collection>/Portal`:
+The template fields are under `/sitecore/templates/Project/core/Brand Hub/Portal`:
 
 - `Portal Banner/Banner/ImagePick` — the banner's Content Hub image
 - `Portal Picks/Picks/Picks`
 - `_Portal Texts/Portal/HeroImagePick`
 - `Portal Header/Header/LogoPick`
 
-Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/sodexo-group/global` or the templates and renderings under `/sitecore/templates/Project/core` and `/sitecore/layout/Renderings/Project/core`.
+Do not edit the datasource items under the site (for example `Data/Portal Banners`). Those hold the picked JSON, not the app link. This does not touch `/sitecore/content/sodexo-group/global`.
 
 ## Brand scope
 

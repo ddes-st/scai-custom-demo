@@ -2,7 +2,7 @@
 ID: "a1c0e001-0001-4a00-8000-00000000001a"
 Parent: "a1c0e001-0001-4a00-8000-000000000002"
 Template: "a1c0e001-0001-4a00-8000-000000000002"
-Path: /sitecore/templates/Project/sodexo-marketing/Page/__Standard Values
+Path: /sitecore/templates/Project/core/Brand Hub/Page/__Standard Values
 SharedFields:
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings

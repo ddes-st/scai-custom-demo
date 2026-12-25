@@ -107,7 +107,7 @@ describe("banner call to action", () => {
 
 describe("collection fast path", () => {
   // what a microsite run skips in an up-to-date collection: phases [1]–[3] and [5] of the setup core
-  const RECORDED = { version: "8", hash: "2976a4b41258ef2f1e4937b4b24a1f66db3b7638324d26b68cf49d16f107a097" };
+  const RECORDED = { version: "9", hash: "86c844da63e841fba747a65a2426fdec7d46b5f1e1a2d874fb657722ea316788" };
   test("the collection phases change only together with COLLECTION_VERSION", async () => {
     const { readFileSync } = await import("node:fs");
     const { createHash } = await import("node:crypto");

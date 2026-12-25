@@ -627,7 +627,7 @@ export const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
  * whenever they change; tests/setup-core.test.ts fails until the version and the recorded hash
  * of those parts are updated together.
  */
-export const COLLECTION_VERSION = "8";
+export const COLLECTION_VERSION = "9";
 
 /** A slow answer, not a refusal: the app's client gave up waiting ("Request timed out"). */
 const isTimeout = (e) => /timed out/i.test(String(e?.message ?? e ?? ""));
@@ -689,7 +689,7 @@ const T = {
   pageDesign: "{1105B8F8-1E00-426B-BF1F-C840742D827B}",
   commonFolder: "{A87A00B1-E6DB-45AB-8B54-636FEC3B5523}",
   language: "{F68F13A6-3395-426A-B9A1-FA2DC60D94EB}", // /sitecore/templates/System/Language
-  projectPage: "", // resolved at runtime: /sitecore/templates/Project/<collection>/Page (its id differs per environment)
+  projectPage: "", // resolved at runtime: /sitecore/templates/Project/core/Brand Hub/Page
   templateField: "{455A3E98-A627-4B40-8035-E683A0331AC7}",
   templateSection: "{E269FBB5-3750-427A-9149-7AA950B49301}",
   // base templates of the OOTB rendering parameter templates (Page Content / Promo)
@@ -697,8 +697,8 @@ const T = {
 };
 const DEVICE = "{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}";
 const P = {
-  templates: `/sitecore/templates/Project/${COLLECTION}`,
-  renderings: `/sitecore/layout/Renderings/Project/${COLLECTION}`,
+  templates: "/sitecore/templates/Project/core/Brand Hub",
+  renderings: "/sitecore/layout/Renderings/Project/core/Brand Hub",
   site: `/sitecore/content/${COLLECTION}/${SITE}`,
 };
 
@@ -819,7 +819,7 @@ function layoutXml(entries, afterUid = null) {
   if (!(await getByPath(P.site))) throw new Error(`Site ${P.site} does not exist — run authoring/seed/seed-content.ps1 before this setup.`);
 
   const projectPage = await getByPath(`${P.templates}/Page`);
-  if (!projectPage) throw new Error(`Project page template not found: ${P.templates}/Page — run authoring/seed/seed-content.ps1 before this setup.`);
+  if (!projectPage) throw new Error(`Brand Hub page template not found: ${P.templates}/Page — run authoring/seed/seed-content.ps1 before this setup.`);
   T.projectPage = projectPage.itemId;
   log(`  project Page template ${T.projectPage}`);
   // Languages are checked before anything is written: "german" or "de_DE" would otherwise become a
@@ -860,7 +860,9 @@ function layoutXml(entries, afterUid = null) {
     }
   }
 
-log("\n[1] folders");
+  log("\n[1] folders");
+  await ensureItem("/sitecore/templates/Project/core", "Brand Hub", T.templateFolder);
+  await ensureItem("/sitecore/layout/Renderings/Project/core", "Brand Hub", T.renderingFolder);
   const tplFolder = await ensureItem(P.templates, "Portal", T.templateFolder);
   await ensureItem(`${P.templates}/Portal`, "Rendering Parameters", T.templateFolder);
   await ensureItem(P.renderings, "Portal", T.renderingFolder);
@@ -1893,7 +1895,7 @@ async function blankedChrome(gql, sitePath, tplPath, languages) {
  */
 export async function checkSite({ gql: rawGql }, { collection, site, appId = "", publicHost = "", languages = [], partnerKits = [], editingUrl = "" }) {
   const gql = retryOnTimeout(rawGql);
-  const SITE_PATH = `/sitecore/content/${collection}/${site}`, TPL = `/sitecore/templates/Project/${collection}/Portal`;
+  const SITE_PATH = `/sitecore/content/${collection}/${site}`, TPL = "/sitecore/templates/Project/core/Brand Hub/Portal";
   const read = async (path, language = "en") => {
     const d = await gql(`query($p:String!,$l:String!){ item(where:{path:$p, language:$l}){ itemId version fields(ownFields:false, excludeStandardFields:false, first:500){ nodes { name value } } } }`, { p: path, l: language });
     return d?.item ? { id: d.item.itemId, version: d.item.version, f: new Map((d.item.fields?.nodes ?? []).map((n) => [n.name, n.value ?? ""])) } : null;
@@ -1983,7 +1985,7 @@ export async function checkSite({ gql: rawGql }, { collection, site, appId = "",
  */
 export async function fixSite({ gql: rawGql, log = (line) => { void line; } }, fixId, { collection, site, appId = "", publicHost = "", partnerKits = [], editingUrl = "", languages = [] }) {
   const gql = retryOnTimeout(rawGql, log);
-  const SITE_PATH = `/sitecore/content/${collection}/${site}`, TPL = `/sitecore/templates/Project/${collection}/Portal`;
+  const SITE_PATH = `/sitecore/content/${collection}/${site}`, TPL = "/sitecore/templates/Project/core/Brand Hub/Portal";
   const idOf = async (path) => (await gql(`query($p:String!){ item(where:{path:$p, language:"en"}){ itemId } }`, { p: path }))?.item?.itemId ?? null;
   const update = (itemId, fields) => gql(`mutation($i:UpdateItemInput!){ updateItem(input:$i){ item { itemId } } }`, { i: { itemId, language: "en", fields: Object.entries(fields).map(([name, value]) => ({ name, value: String(value) })) } });
   const publish = async (root, subItems = true) => {
@@ -2041,6 +2043,6 @@ export async function fixSite({ gql: rawGql, log = (line) => { void line; } }, f
       await publish(b.path, false);
     }
   } else if (fixId === "publish") {
-    for (const root of [TPL, `/sitecore/layout/Renderings/Project/${collection}/Portal`, SITE_PATH]) await publish(root);
+    for (const root of [TPL, "/sitecore/layout/Renderings/Project/core/Brand Hub/Portal", SITE_PATH]) await publish(root);
   } else throw new Error(`Unknown fix: ${fixId}`);
 }

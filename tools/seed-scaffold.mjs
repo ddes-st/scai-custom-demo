@@ -78,33 +78,59 @@ async function liveItem(path) {
 const modules = new Set();
 const reasons = [];
 
+function mark(site, reason) {
+  reasons.push(reason);
+  for (const name of siteModules.get(`${site.collection}/${site.site}`) ?? []) modules.add(name);
+}
+
+async function checkTemplate(site, path) {
+  const yaml = yamlByPath.get(path.toLowerCase());
+  if (!yaml?.template) return;
+  const live = await liveItem(path);
+  const liveTemplate = guid(live?.template?.templateId);
+  if (liveTemplate && liveTemplate !== yaml.template) {
+    mark(site, `${path} still uses the Channels template`);
+  }
+}
+
 for (const site of selection.sites) {
-  const root = `/sitecore/content/${site.collection}/${site.site}`;
+  const collectionRoot = `/sitecore/content/${site.collection}`;
+  const root = `${collectionRoot}/${site.site}`;
   const homeYaml = yamlByPath.get(`${root}/home`.toLowerCase());
   const liveHome = await liveItem(`${root}/Home`);
-  const names = siteModules.get(`${site.collection}/${site.site}`) ?? [];
   if (!homeYaml || !liveHome) continue;
 
   const liveTemplate = guid(liveHome.template?.templateId);
   if (site.setup) {
     if (API_HOME_TEMPLATES.has(liveTemplate)) {
-      reasons.push(`${site.collection}/${site.site} Home is still the Channels site template`);
-      for (const name of names) modules.add(name);
+      mark(site, `${site.collection}/${site.site} Home is still the Channels site template`);
+      await checkTemplate(site, collectionRoot);
+      await checkTemplate(site, root);
+      await checkTemplate(site, `${root}/Settings`);
+      await checkTemplate(site, `${root}/Presentation`);
+      await checkTemplate(site, `${root}/Presentation/Page Designs`);
+      await checkTemplate(site, `${root}/Presentation/Partial Designs`);
     }
     continue;
   }
 
+  await checkTemplate(site, collectionRoot);
+  await checkTemplate(site, root);
+  await checkTemplate(site, `${root}/Settings`);
+  await checkTemplate(site, `${root}/Presentation`);
+  await checkTemplate(site, `${root}/Presentation/Page Designs`);
+  await checkTemplate(site, `${root}/Presentation/Partial Designs`);
+
+
   if (liveTemplate && liveTemplate !== homeYaml.template) {
-    reasons.push(`${site.collection}/${site.site} Home still uses the Channels template`);
-    for (const name of names) modules.add(name);
+    mark(site, `${site.collection}/${site.site} Home still uses the Channels template`);
   }
 
   const designsYaml = yamlByPath.get(`${root}/presentation/page designs`);
   if (!designsYaml?.mapping) continue;
   const liveDesigns = await liveItem(`${root}/Presentation/Page Designs`);
   if (liveDesigns && !String(liveDesigns.mapping?.value ?? "").trim()) {
-    reasons.push(`${site.collection}/${site.site} Page Designs has no template mapping`);
-    for (const name of names) modules.add(name);
+    mark(site, `${site.collection}/${site.site} Page Designs has no template mapping`);
   }
 }
 

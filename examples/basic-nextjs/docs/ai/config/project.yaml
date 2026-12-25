@@ -13,6 +13,7 @@ siteName: "global"
 sdk: "@sitecore-content-sdk/nextjs"
 
 # Library roots. This repository uses Project/core for every site.
+# Brand-hub portal scaffolding lives under Project/core/Brand Hub.
 # Keep both values set. Do not derive them from siteCollection.
 renderingsRoot: "/sitecore/layout/Renderings/Project/core"
 projectTemplatesRoot: "/sitecore/templates/Project/core"

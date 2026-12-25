@@ -5,12 +5,24 @@
       {
         "name": "templates",
         "path": "/sitecore/templates/Project/core",
-        "scope": "ItemAndDescendants"
+        "scope": "ItemAndDescendants",
+        "rules": [
+          {
+            "path": "/Brand Hub",
+            "scope": "Ignored"
+          }
+        ]
       },
       {
         "name": "renderings",
         "path": "/sitecore/layout/Renderings/Project/core",
-        "scope": "ItemAndDescendants"
+        "scope": "ItemAndDescendants",
+        "rules": [
+          {
+            "path": "/Brand Hub",
+            "scope": "Ignored"
+          }
+        ]
       }
     ]
   }
