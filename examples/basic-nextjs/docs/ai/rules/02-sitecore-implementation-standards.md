@@ -7,6 +7,7 @@ Apply these rules to all Sitecore XM Cloud component work.
 - `docs/ai/skills/shared/react-uiim-guidelines.md`
 - `docs/ai/templates/sitecore-component-spec.template.yaml`
 - `docs/ai/reference/sitecore-marketer-mcp-reference.md`
+- `docs/ai/catalog/page-architecture.yaml`
 
 ## Sitecore item change rules
 - Use the **Sitecore marketer MCP** whenever Sitecore items must be created or updated.
@@ -45,6 +46,19 @@ Apply these rules to all Sitecore XM Cloud component work.
   - `datasource: item(path: $datasource, language: $language)`
   - `children { results { ... } }`
   - `jsonValue` for authorable fields
+
+## Page template rules
+- Read `docs/ai/catalog/page-architecture.yaml` before creating a page type or page instance.
+- New page types inherit Site Page (`Blank Page Template`, `cebd0936-6b37-42b5-b169-369bb1c3c06a`). Do not resolve the base template from Home.
+- Create a page type only when it adds route fields or a listing contract.
+- A site may insert only the page types in its `capabilityPacks`.
+- Home pages use the area Home type. Category pages use the Listing type. Detail pages use the Detail type.
+- Canonical SEO fields stay the live JSS names: `baseMetadataTitle`, `baseMetadataDescription`, `baseMetadataKeywords`, `baseMetadataAuthor`, `baseOgTitle`, `baseOgDescription`, `baseOgImage`, `baseOgType`.
+- TemplatesMapping is the source of truth for Page Design. Shared standard values do not store a site Page Design ID.
+- Search Results, Error 404, and Error 500 use their dedicated templates.
+- Redirect Page owns one URL. Settings Redirects maps stay for bulk and pattern redirects.
+- Public product and service pages carry no cart, checkout, payment, or inventory fields.
+- On `sodexo-group` / `global`, the product-catalog area is Services at `/Home/Services`, and Investors is at `/Home/Investors`.
 
 ## Template rules
 - Every created custom template must have `__Standard Values`.

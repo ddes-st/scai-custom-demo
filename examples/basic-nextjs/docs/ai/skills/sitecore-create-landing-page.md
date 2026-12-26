@@ -1,6 +1,6 @@
 # Sitecore create landing page
 
-Orchestrator skill that creates a complete Landing Page type: page template (with 40 route fields across 6 sections, fixed-shape no datasources), 6 context components, variants, partial design, and `/Home/lp/` content tree setup.
+Orchestrator skill that creates a complete Landing Page type: page template (with 40 route fields across 6 sections, fixed-shape no datasources), 6 context components, variants, partial design, and `/Home/Landing Pages/` content tree setup.
 
 Designed for **agent-driven authoring (Agentic Studio)** and **ABM campaigns** — every field is filled by an agent from a marketer brief; per-section variants let one ABM account get a SplitImage hero while another gets Minimal.
 
@@ -20,7 +20,9 @@ Use this skill when:
 
 ## Load first
 - `docs/ai/config/project.yaml`
-- `docs/ai/catalog/page-template-registry.yaml` (Landing entry — the source of truth for schema, variants, components)
+- `docs/ai/catalog/page-architecture.yaml`
+- `docs/ai/catalog/page-template-registry.yaml` (Landing Home, Landing Listing Page, Landing Page — schema, variants, components)
+- `authoring/setup/catalog.json`
 - `docs/ai/manifests/sitecore-manifest.yaml`
 - `docs/ai/skills/sitecore-maintain-manifest.md`
 - `docs/ai/reference/sitecore-rules.md`
@@ -44,18 +46,21 @@ This skill orchestrates multiple sub-skills in sequence. Each phase depends on t
 
 Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
 
-1. **Landing Page template** — inherits from base page template
-   - Path: `projectTemplatesRoot/Page Types/Landing Page` (`/sitecore/templates/Project/core/Page Types/Landing Page`)
-   - Base template: same Page template Article inherits from (resolve via MCP from Home or from existing manifest entry)
+1. **Landing Home** and **Landing Listing Page** — inherit from Site Page. Landing Listing Page also inherits `_ListingData`.
+   - Paths: `pageTemplatesRoot/Landing Home`, `pageTemplatesRoot/Landing Listing Page`
+
+2. **Landing Page template** — inherits from Site Page
+   - Path: `pageTemplatesRoot/Landing Page` (`/sitecore/templates/Project/core/Page Types/Landing Page`)
+   - Base template: Site Page (`/sitecore/templates/Project/core/Blank Page Template`, `cebd0936-6b37-42b5-b169-369bb1c3c06a`)
    - **6 template sections** in render order: Hero Data, Features Data, Stats Data, Social Proof Data, FAQ Data, Final CTA Data
    - **40 fields total** — see `page-template-registry.yaml` → `landing.templateSections` for the canonical list with types, validation regexes, and help text
    - Every field gets `__Short description` populated from the registry's `help` value (agent contract)
    - Every SLT field with `validation` gets its validation regex set
    - `__Standard Values` created and populated with the v1 defaults from the registry's `standardValuesDefaults` block
 
-2. **Content tree** — `lp` parent page at `/sitecore/content/sodexo-group/global/Home/lp` with insert options for Landing Page template only
+3. **Content tree** — Landing Home at `/sitecore/content/sodexo-group/global/Home/Landing Pages` with insert options for Landing Listing Page and Landing Page
 
-3. **Layout.tsx** — extend `RouteFields` with all 40 new fields (optional). Field type mapping:
+4. **Layout.tsx** — extend `RouteFields` with all 40 new fields (optional). Field type mapping:
    - Single-Line Text → `Field<string>`
    - Rich Text → `RichTextField` (or `Field<string>` if existing convention uses that)
    - General Link → `LinkField`
@@ -117,8 +122,11 @@ Create a Partial Design for the landing page layout:
    4. LandingSocialProof
    5. LandingFAQ
    6. LandingFinalCTA
-4. Associate the partial design with the Landing Page Template's `__Standard Values`:
-   - Set the `Partial Designs` field on `__Standard Values` to reference "Landing Page Layout"
+4. Wire presentation with `sitecore-create-site-presentation`:
+   - Create or reuse Page Design for Landing Page
+   - Include Header, Landing Page Layout, and Footer
+   - Map Landing Page through TemplatesMapping
+   - Do not store a site Page Design ID on shared standard values
 
 ### Phase 5 — Verification and manifest
 
@@ -130,7 +138,7 @@ Verify all items from Phases 1-4. Update manifest with:
 - 8 Variant Definition IDs (LandingHero: 3, others: 1)
 - Partial design ID
 - `lp` parent page ID
-- New lookups: Page Types parent (likely already cached from Article), `/Home/lp`, Landing RP folder, Landing rendering folder
+- New lookups: Page Types parent (likely already cached from Article), `/Home/Landing Pages`, Landing RP folder, Landing rendering folder
 - Component status: `complete` (each of the 6 components + the page template entry) or `failed` with notes
 
 ---
@@ -201,7 +209,7 @@ Follow the existing naming pattern in the file.
 | Renderings | `renderingsRoot/Landing/<Component>` (`/sitecore/layout/Renderings/Project/core/Landing/<Component>`) |
 | Headless Variants | `/sitecore/content/sodexo-group/global/Presentation/Headless Variants/<Component>` |
 | Partial Design | `/sitecore/content/sodexo-group/global/Presentation/Partial Designs/Landing Page Layout` |
-| Content tree parent | `/sitecore/content/sodexo-group/global/Home/lp` |
+| Content tree parent | `/sitecore/content/sodexo-group/global/Home/Landing Pages` |
 
 Page templates, rendering parameters, and renderings all live under the `core` roots in `project.yaml`. `renderingParamsRoot` is `projectTemplatesRoot/Rendering Parameters`.
 
@@ -224,11 +232,12 @@ A future Agentic Studio Brief Type can be added as a separate task that maps 1:1
 ## Completion rule
 
 The task is only complete when ALL phases succeed:
-- [ ] Landing Page template created inheriting from Page base
+- [ ] Landing Home and Landing Listing Page templates created inheriting from Site Page
+- [ ] Landing Page template created inheriting from Site Page
 - [ ] All 6 sections created with the correct names
 - [ ] All 40 fields created with correct Types, validation regexes, and `__Short description` help text
 - [ ] `__Standard Values` created and linked, populated with v1 defaults
-- [ ] `lp` parent page created at `/Home/lp` with insert options
+- [ ] Landing Home created at `/Home/Landing Pages` with insert options for Landing Listing Page and Landing Page
 - [ ] `Layout.tsx` RouteFields updated with 40 new optional fields
 - [ ] 6 Rendering Parameters templates created
 - [ ] 6 JSON Renderings created with correct Component Name (PascalCase matching TSX) and Parameters Template GUID
@@ -237,7 +246,8 @@ The task is only complete when ALL phases succeed:
 - [ ] 6 React component files created with 8 named exports total
 - [ ] `.sitecore/component-map.ts` updated with 6 entries
 - [ ] Partial Design "Landing Page Layout" created with all 6 components placed on `headless-main` in render order
-- [ ] Landing Page `__Standard Values` references the partial design
+- [ ] TemplatesMapping maps Landing Page to its Page Design
+- [ ] Shared standard values do not store a site Page Design ID
 - [ ] Manifest fully updated with all item IDs and status
 
 If any phase fails, set status to `partial`, record what succeeded, and report what remains.

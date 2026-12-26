@@ -4,9 +4,6 @@ Parent: "50af6ec7-85fd-4b9b-adf7-1fde9d9136fe"
 Template: "50af6ec7-85fd-4b9b-adf7-1fde9d9136fe"
 Path: /sitecore/templates/Project/core/Page Types/Landing Page/__Standard Values
 SharedFields:
-- ID: "24171bf1-c0e1-480e-be76-4c0a1876f916"
-  Hint: Page Design
-  Value: "{E38ABC20-C7EA-43C8-AAAF-22CA71342814}"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "483619f4-c917-4deb-b5f5-5c617e30e911"

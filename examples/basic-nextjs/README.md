@@ -4,6 +4,8 @@
 
 This is the demo builder rendering host. It is a Next.js App Router app with Sitecore Content SDK integration. In this repository it serves `sodexo-group` / `global` and client demo sites. The portal is `examples/portal`. Marketplace tools are `apps/portal-manager`.
 
+Page architecture lives in `docs/ai/catalog/page-architecture.yaml`. Each site in `authoring/setup/catalog.json` has a `propertyKind` and `capabilityPacks`. `global` is a corporate site and includes Services at `/Home/Services` and Investors at `/Home/Investors`.
+
 ## How to Run This Starter Locally
 
 Local setup, environment variables, and serialization are in [Deploy](#deploy) below. Optional: for stable absolute URLs when the request has no `Host` header, set `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_BASE_URL` (see [`.env.remote.example`](.env.remote.example)).

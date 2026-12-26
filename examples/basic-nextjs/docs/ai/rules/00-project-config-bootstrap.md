@@ -16,20 +16,25 @@ Read and extract all fields. Then derive the following:
 | `projectFoldersRoot` | `projectTemplatesRoot` + `/Folders` |
 | `renderingParamsRoot` | `projectTemplatesRoot` + `/Rendering Parameters` |
 
-The fields `renderingsRoot` and `projectTemplatesRoot` are read directly from the file.
-If either is missing from the file, fall back to the defaults:
+The fields `renderingsRoot`, `projectTemplatesRoot`, `pageTemplatesRoot`, `portalTemplatesRoot`, `pageArchitecture`, `siteKind`, and `market` are read directly from the file.
+If a root is missing from the file, fall back to the defaults:
 
 - `renderingsRoot` default: `/sitecore/layout/Renderings/Project/<siteCollection>`
 - `projectTemplatesRoot` default: `/sitecore/templates/Project/<siteCollection>`
 
-In this repository the library folder is `core`, not the site collection name. `project.yaml` must set both roots explicitly:
+In this repository the library folder is `core`, not the site collection name. `project.yaml` must set the roots explicitly:
 
 - `renderingsRoot`: `/sitecore/layout/Renderings/Project/core`
 - `projectTemplatesRoot`: `/sitecore/templates/Project/core`
+- `pageTemplatesRoot`: `/sitecore/templates/Project/core/Page Types`
+- `portalTemplatesRoot`: `/sitecore/templates/Project/core/Brand Hub`
+- `pageArchitecture`: `docs/ai/catalog/page-architecture.yaml`
 
-Page types live at `projectTemplatesRoot/Page Types`. Do not derive those two roots from `siteCollection`.
+Do not derive those roots from `siteCollection`.
 
-`siteCollection` and `siteName` are the default `basic-nextjs` site: `sodexo-group` / `global`. Content paths such as `dataRoot` derive from that pair. Comunicare is `WSA` / `comunicare`. The portal is `sodexo-marketing` / `brand-hub`. A new client demo sets its own `siteName` on its own branch.
+`siteCollection` and `siteName` are the default `basic-nextjs` site: `sodexo-group` / `global`. `siteKind` is `corporate`. Content paths such as `dataRoot` derive from that pair. Comunicare is `WSA` / `comunicare` (`localized`). The portal is `sodexo-marketing` / `brand-hub` (`portal-brand`). A new client demo sets its own `siteName` and `siteKind` on its own branch.
+
+After loading `project.yaml`, read `docs/ai/catalog/page-architecture.yaml` and `authoring/setup/catalog.json` for the current site's `propertyKind` and `capabilityPacks`. A site may insert only the page types in its capability packs.
 
 The SDK is always `@sitecore-content-sdk/nextjs` — use this directly for all React component imports.
 
@@ -39,9 +44,10 @@ The project has not been configured yet. Ask the user the following questions be
 
 1. **siteCollection** — the XM Cloud site collection name (e.g. `new`)
 2. **siteName** — the site name within the collection (e.g. `fmc`)
-3. **sdk** — always `@sitecore-content-sdk/nextjs` (this project does not use the legacy JSS SDK)
-4. **renderingsRoot** — renderings path if non-standard (press Enter to use default)
-5. **projectTemplatesRoot** — templates path if non-standard (press Enter to use default)
+3. **siteKind** — property profile (`corporate`, `brand`, `campaign`, `localized`, `brochure`, `portal-brand`, …)
+4. **sdk** — always `@sitecore-content-sdk/nextjs` (this project does not use the legacy JSS SDK)
+5. **renderingsRoot** — renderings path if non-standard (press Enter to use default)
+6. **projectTemplatesRoot** — templates path if non-standard (press Enter to use default)
 
 Then create `docs/ai/config/project.yaml` with those values and proceed with the task.
 
@@ -72,6 +78,6 @@ This file is optional — if the user declines to provide credentials, images fa
 
 ## Do not skip this step
 
-Never assume `siteCollection`, `siteName`, `sdk`, `renderingsRoot`, or `projectTemplatesRoot` from memory, from example files, or from other components in the repo.
+Never assume `siteCollection`, `siteName`, `siteKind`, `sdk`, `renderingsRoot`, `projectTemplatesRoot`, `pageTemplatesRoot`, or `pageArchitecture` from memory, from example files, or from other components in the repo.
 
-Always read `docs/ai/config/project.yaml` first, then the manifest.
+Always read `docs/ai/config/project.yaml` first, then `docs/ai/catalog/page-architecture.yaml`, then the manifest.

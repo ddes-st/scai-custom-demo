@@ -1,5 +1,5 @@
 import { isDesignLibraryPreviewData } from "@sitecore-content-sdk/nextjs/editing";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { draftMode, headers as nextHeaders } from "next/headers";
 import { SiteInfo } from "@sitecore-content-sdk/nextjs";
 import sites from ".sitecore/sites.json";
@@ -12,6 +12,11 @@ import Providers from "src/Providers";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getBaseUrl } from "lib/utils";
+import { PageAnalytics } from "@/lib/analytics/PageAnalytics";
+import { buildPageMetadata } from "@/lib/page-metadata";
+import { resolveRedirectPage } from "@/lib/redirect-page";
+import { getSiteMetadata } from "@/lib/site-metadata";
+import type { AuthoredFields } from "@/lib/page-fields";
 
 type PageProps = {
   params: Promise<{
@@ -20,9 +25,10 @@ type PageProps = {
     path?: string[];
     [key: string]: string | string[] | undefined;
   }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   const { site, locale, path } = await params;
   const draft = await draftMode();
 
@@ -48,6 +54,18 @@ export default async function Page({ params }: PageProps) {
     notFound();
   }
 
+  const route = page.layout.sitecore.route;
+  const redirectPage = resolveRedirectPage(route ?? undefined, {
+    isEditing: Boolean(page.mode?.isEditing || page.mode?.isDesignLibrary || draft.isEnabled),
+    searchParams: await searchParams,
+  });
+  if (redirectPage) {
+    if (redirectPage.permanent) {
+      permanentRedirect(redirectPage.href);
+    }
+    redirect(redirectPage.href);
+  }
+
   // Fetch the component data from Sitecore (Likely will be deprecated)
   const componentProps = await client.getComponentData(
     page.layout,
@@ -57,6 +75,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <NextIntlClientProvider>
+      <PageAnalytics site={site} fields={route?.fields as AuthoredFields} />
       <Providers page={page} componentProps={componentProps}>
         <Layout page={page} />
       </Providers>
@@ -97,33 +116,15 @@ export const generateMetadata = async ({ params }: PageProps) => {
   // The same call as for rendering the page. Should be cached by default react behavior
   const page = await client.getPage(path ?? [], { site, locale });
   const fields = page?.layout.sitecore.route?.fields as RouteFields;
+  const siteMetadata = await getSiteMetadata(site);
 
-  // Parse keywords from comma-separated string to array
-  const keywordsString = fields?.metadataKeywords?.value?.toString() || "";
-  const keywords = keywordsString
-    ? keywordsString.split(",").map((k: string) => k.trim())
-    : [];
-
-  return {
-    title: fields?.Title?.value?.toString() || "Page",
-    description:
-      fields?.ogDescription?.value?.toString() ||
-      fields?.metadataDescription?.value?.toString() ||
-      "Sitecore Next.js Basic Example",
-    keywords,
-    ...(canonicalUrl && {
-      alternates: {
-        canonical: canonicalUrl,
-      },
-    }),
-    openGraph: {
-      title: fields?.ogTitle?.value?.toString() || "Page",
-      description:
-        fields?.ogDescription?.value?.toString() ||
-        fields?.metadataDescription?.value?.toString() ||
-        "Sitecore Next.js Basic Example",
-      url: canonicalUrl,
-      images: fields?.ogImage?.value?.src || fields?.thumbnailImage?.value?.src,
-    },
-  };
+  return buildPageMetadata({
+    fields: fields as AuthoredFields,
+    site: siteMetadata,
+    canonicalFallback: canonicalUrl,
+    baseUrl,
+    locales: routing.locales.slice(),
+    defaultLocale: routing.defaultLocale,
+    pathSegment,
+  });
 };

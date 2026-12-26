@@ -5,6 +5,8 @@ import client from 'lib/sitecore-client';
 import scConfig from 'sitecore.config';
 import Layout from 'src/Layout';
 import Providers from 'src/Providers';
+import { PageAnalytics } from 'lib/analytics/PageAnalytics';
+import type { AuthoredFields } from 'lib/page-fields';
 
 // Metadata for 404 Not Found page
 export const metadata: Metadata = {
@@ -34,6 +36,11 @@ export default async function NotFound() {
     if (page) {
       return (
         <Providers page={page}>
+          <PageAnalytics
+            site={scConfig.defaultSite}
+            locale={scConfig.defaultLanguage}
+            fields={page.layout.sitecore.route?.fields as AuthoredFields}
+          />
           <Layout page={page} />
         </Providers>
       );

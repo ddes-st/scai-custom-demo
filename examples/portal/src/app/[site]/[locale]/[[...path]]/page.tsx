@@ -2,10 +2,10 @@ import { isDesignLibraryPreviewData } from "@sitecore-content-sdk/nextjs/editing
 import { siteKindNow, siteModeNow } from "src/lib/portal/sites";
 import { takedownTarget } from "src/lib/ch/automotive";
 import { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { draftMode, headers as nextHeaders } from "next/headers";
 import { cache } from "react";
-import { getPageMetadata, type Page, type SiteInfo } from "@sitecore-content-sdk/nextjs";
+import { type Page, type SiteInfo } from "@sitecore-content-sdk/nextjs";
 import sites from ".sitecore/sites.json";
 import { routing } from "src/i18n/routing";
 import scConfig from "sitecore.config";
@@ -24,6 +24,11 @@ import { routeId } from "src/lib/portal/sections";
 import { detailSpecOf, resolveDetail } from "src/lib/portal/detail";
 import { audienceOf, canView, strictest } from "src/lib/portal/audience";
 import { getViewer } from "src/lib/ch/viewer";
+import { PageAnalytics } from "lib/analytics/PageAnalytics";
+import { buildPageMetadata, toCanonicalMetadataFields } from "lib/page-metadata";
+import { resolveRedirectPage } from "lib/redirect-page";
+import { getSiteMetadata } from "lib/site-metadata";
+import type { AuthoredFields } from "lib/page-fields";
 
 /** The path segment SitecoreAI publishes a wildcard item (`*`) under. */
 const WILDCARD = ",-w-,";
@@ -135,6 +140,17 @@ export default async function Page({ params, searchParams }: PageProps) {
     if (state.status === "missing") notFound();
   }
 
+  const redirectPage = resolveRedirectPage(page.layout.sitecore.route ?? undefined, {
+    isEditing: Boolean(page.mode.isEditing || page.mode.isDesignLibrary || draft.isEnabled),
+    searchParams: search,
+  });
+  if (redirectPage) {
+    if (redirectPage.permanent) {
+      permanentRedirect(redirectPage.href);
+    }
+    redirect(redirectPage.href);
+  }
+
   // Fetch the component data from Sitecore (Likely will be deprecated)
   const componentProps = await client.getComponentData(page.layout, {}, components);
 
@@ -142,6 +158,11 @@ export default async function Page({ params, searchParams }: PageProps) {
     <NextIntlClientProvider>
       <HtmlLang lang={uiLocale} />
       <LangScope lang={uiLocale}>
+        <PageAnalytics
+          site={site}
+          locale={uiLocale}
+          fields={page.layout.sitecore.route?.fields as AuthoredFields}
+        />
         <Providers page={page} componentProps={componentProps}>
           <Layout page={page} />
         </Providers>
@@ -163,31 +184,6 @@ export const generateStaticParams = async () => {
   return [];
 };
 
-type AuthoredField = { value?: unknown };
-
-/** Maps this starter's page fields onto the names getPageMetadata reads. */
-function toSdkMetadataFields(fields: Record<string, AuthoredField | undefined> | undefined) {
-  const text = (field?: AuthoredField) => {
-    const value = field?.value;
-    if (typeof value !== "string" && typeof value !== "number") return undefined;
-    return String(value) ? field : undefined;
-  };
-  const title = text(fields?.Title) ?? text(fields?.metadataTitle) ?? text(fields?.pageTitle) ?? text(fields?.ogTitle);
-  return {
-    ...fields,
-    Title: title,
-    baseMetadataTitle: text(fields?.baseMetadataTitle) ?? text(fields?.metadataTitle) ?? title,
-    baseMetadataDescription:
-      text(fields?.baseMetadataDescription) ?? text(fields?.metadataDescription) ?? text(fields?.pageSummary) ?? text(fields?.ogDescription),
-    baseMetadataKeywords: text(fields?.baseMetadataKeywords) ?? text(fields?.metadataKeywords),
-    baseMetadataAuthor: text(fields?.baseMetadataAuthor) ?? text(fields?.metadataAuthor),
-    baseOgTitle: text(fields?.baseOgTitle) ?? text(fields?.ogTitle) ?? title,
-    baseOgDescription:
-      text(fields?.baseOgDescription) ?? text(fields?.ogDescription) ?? text(fields?.metadataDescription) ?? text(fields?.pageSummary),
-    baseOgImage: fields?.baseOgImage ?? fields?.ogImage ?? fields?.thumbnailImage,
-  };
-}
-
 // Metadata fields for the page.
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   const baseUrl = getBaseUrl();
@@ -201,6 +197,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   const { page, wildcard } = await resolvePage(path, site, locale, draft.isEnabled);
   const route = page?.layout.sitecore.route;
+  const siteMetadata = await getSiteMetadata(site, locale);
 
   // A detail page is titled and described after its Content Hub item.
   let detail: { title: string; description?: string; image?: string } | null = null;
@@ -210,28 +207,21 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
     if (state.status === "ok") detail = state;
   }
 
-  const meta = getPageMetadata(
-    route && {
-      ...route,
-      fields: toSdkMetadataFields(route.fields as Record<string, AuthoredField | undefined> | undefined) as typeof route.fields,
-    }
-  );
+  const meta = buildPageMetadata({
+    fields: toCanonicalMetadataFields(route?.fields as AuthoredFields),
+    site: siteMetadata,
+    canonicalFallback: canonicalUrl,
+    baseUrl,
+    locales: routing.locales.slice(),
+    defaultLocale: routing.defaultLocale,
+    pathSegment,
+  });
   return {
     ...meta,
     ...(detail && {
       title: detail.title,
       ...(detail.description && { description: detail.description }),
       openGraph: { ...(meta.openGraph as object), title: detail.title, ...(detail.description && { description: detail.description }), ...(detail.image && { images: [detail.image] }), ...(canonicalUrl && { url: canonicalUrl }) },
-    }),
-    ...(baseUrl && {
-      alternates: {
-        canonical: canonicalUrl,
-        // hreflang: the same path in every language of the site (the default language without prefix)
-        languages: Object.fromEntries([
-          ...routing.locales.map((l) => [l, `${baseUrl}${l === routing.defaultLocale ? "" : `/${l}`}${pathSegment}`]),
-          ["x-default", `${baseUrl}${pathSegment}`],
-        ]),
-      },
     }),
   };
 };

@@ -5,6 +5,8 @@ import scConfig from "sitecore.config";
 import Layout from "src/Layout";
 import Providers from "src/Providers";
 import { NextIntlClientProvider } from "next-intl";
+import { PageAnalytics } from "@/lib/analytics/PageAnalytics";
+import type { AuthoredFields } from "@/lib/page-fields";
 
 export default async function NotFound() {
   const { site, locale } = getCachedPageParams();
@@ -18,6 +20,10 @@ export default async function NotFound() {
     if (page) {
       return (
         <NextIntlClientProvider>
+          <PageAnalytics
+            site={site || scConfig.defaultSite}
+            fields={page.layout.sitecore.route?.fields as AuthoredFields}
+          />
           <Providers page={page}>
             <Layout page={page} />
           </Providers>

@@ -1,6 +1,6 @@
 # Sitecore create page template
 
-Use this skill when creating a new Sitecore XM Cloud **page template** (route template) that inherits from an existing base page template and adds page-type-specific fields.
+Use this skill when creating a new Sitecore XM Cloud **page template** (route template) that inherits from Site Page and adds page-type-specific fields.
 
 ## Trigger hints
 Use this skill when:
@@ -18,11 +18,13 @@ Use this skill when:
 
 ## Load first
 - `docs/ai/config/project.yaml`
+- `docs/ai/catalog/page-architecture.yaml`
+- `docs/ai/catalog/page-template-registry.yaml`
+- `authoring/setup/catalog.json`
 - `docs/ai/reference/sitecore-rules.md`
 - `docs/ai/reference/sitecore-marketer-mcp-reference.md`
 - `docs/ai/manifests/sitecore-manifest.yaml`
 - `docs/ai/skills/sitecore-maintain-manifest.md`
-- `docs/ai/catalog/page-template-registry.yaml`
 
 ---
 
@@ -30,7 +32,7 @@ Use this skill when:
 
 - `pageTypeName` — PascalCase name for the page template (e.g., `ArticlePage`)
 - `templateSectionName` — name for the new template section (e.g., `Article Data`)
-- `baseTemplatePath` — path or ID of the base page template to inherit from (resolved via MCP)
+- `baseTemplatePath` — Site Page path `/sitecore/templates/Project/core/Blank Page Template` (ID `cebd0936-6b37-42b5-b169-369bb1c3c06a`)
 - `fields` — list of field names, types, and purposes
 - `sharedDataTemplates` — optional list of shared data templates to create (e.g., Person)
 - `contentTreeParent` — where pages of this type will be created (e.g., `/Home/Articles`)
@@ -41,32 +43,33 @@ Use this skill when:
 ## Required workflow
 
 1. Read `docs/ai/config/project.yaml` for project paths.
-2. Read `docs/ai/manifests/sitecore-manifest.yaml` for existing state.
-3. Check `docs/ai/catalog/page-template-registry.yaml` for the page type definition.
-4. If the page template already exists in the manifest with `status: complete`, confirm with user before re-creating.
-5. If `status: partial` or `failed`, resume using recorded item IDs.
-6. Before implementation, show:
-   - page type name and inheritance
+2. Read `docs/ai/catalog/page-architecture.yaml` and the site's `capabilityPacks` in `authoring/setup/catalog.json`.
+3. Read `docs/ai/manifests/sitecore-manifest.yaml` for existing state.
+4. Check `docs/ai/catalog/page-template-registry.yaml` for the page type definition.
+5. Stop if the page type is not in the site's capability packs, or if it adds neither route fields nor a listing contract.
+6. If the page template already exists in the manifest with `status: complete`, confirm with user before re-creating.
+7. If `status: partial` or `failed`, resume using recorded item IDs.
+8. Before implementation, show:
+   - page type name and inheritance from Site Page
    - field schema
    - shared data templates (if any)
    - content tree structure
    - plan
-7. Then implement.
+9. Then implement.
 
 ---
 
 ## Implementation steps
 
-### Step 1 — Resolve base template
+### Step 1 — Resolve Site Page
 
-Use MCP to find the base page template. This is the route template that existing pages use.
+Inherit Site Page. Do not resolve the base template from Home.
 
-Common approach:
-1. Get the Home item via `get_content_item_by_path`
-2. Read its `__Template` field to find the base page template ID
-3. Verify the base template has the expected standard fields (Title, metadata, OG, etc.)
+1. Get `/sitecore/templates/Project/core/Blank Page Template` via `get_content_item_by_path`
+2. Confirm the ID is `cebd0936-6b37-42b5-b169-369bb1c3c06a`
+3. Confirm it carries Title, `baseMetadataTitle`, `baseMetadataDescription`, `baseMetadataKeywords`, `baseMetadataAuthor`, `baseOgTitle`, `baseOgDescription`, `baseOgImage`, and `baseOgType`
 
-Record the base template ID in the manifest.
+Record the Site Page ID in the manifest.
 
 ### Step 2 — Create shared data templates (if any)
 
@@ -86,10 +89,10 @@ Verify each item after creation.
 
 ### Step 3 — Create the page template
 
-1. Create the template item under `projectTemplatesRoot/Page Types/` (or similar grouping)
+1. Create the template item under `pageTemplatesRoot` (`/sitecore/templates/Project/core/Page Types/`)
    - Template ID: `ab86861a-6030-46c5-b394-e8f99e8b87db`
-2. Set `__Base template` to: `<baseTemplateId>` (the resolved base page template)
-   - This inherits all standard route fields, placeholder settings, etc.
+2. Set `__Base template` to Site Page (`cebd0936-6b37-42b5-b169-369bb1c3c06a`)
+   - This inherits Title, Content, navigation, sitemap, Page Design, SxaTags, JSS metadata, and the enterprise metadata interfaces.
 3. Create the template section (e.g., "Article Data")
 4. Create each template field with explicit `Type`
    - For Droptree fields, set `Source` to the data folder path (e.g., `/sitecore/content/sodexo-group/global/Data/People`)
@@ -97,14 +100,16 @@ Verify each item after creation.
    - `name = "__Standard Values"`
    - `parentId = page template ID`
    - `templateId = page template ID`
+   - Do not store a site Page Design ID on shared standard values. Map the template through TemplatesMapping with `sitecore-create-site-presentation`.
 
 ### Step 4 — Set up content tree
 
-1. Resolve the parent page path (e.g., `/Home/Articles`)
-2. If the parent page doesn't exist, create it using the base page template
+1. Resolve the parent page path from `page-architecture.yaml` and the registry (for example `/Home/Articles`, `/Home/Landing Pages`, `/Home/Services` on global)
+2. If the parent page doesn't exist, create it using the area Home type, or Site Page when the parent is Home
 3. Set insert options on the parent page to include the new page template
    - Read current `__Masters` field on the parent
    - Append the new page template ID
+4. Home pages use the area Home type. Category pages use the Listing type. Detail pages use the Detail type.
 
 ### Step 5 — Update Layout.tsx RouteFields
 
@@ -128,8 +133,10 @@ Record in `docs/ai/manifests/sitecore-manifest.yaml`:
 
 ## Verification checklist
 
-- [ ] Base template resolved and recorded
-- [ ] Page template created and inherits from base
+- [ ] Site Page resolved and recorded
+- [ ] Page type is allowed by the site capability packs
+- [ ] Page template created and inherits from Site Page
+- [ ] Shared standard values do not store a site Page Design ID
 - [ ] Template section exists with correct name
 - [ ] All fields exist with correct `Type`
 - [ ] Droptree fields have correct `Source` set

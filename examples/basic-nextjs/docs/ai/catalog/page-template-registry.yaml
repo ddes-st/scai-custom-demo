@@ -1,15 +1,57 @@
 # Page Template Registry
 # Machine-readable index of page types and their associated context components.
 # Separate from component-registry.yaml which catalogs datasource-based homepage components.
+# Property profiles, packs, and allowed types live in page-architecture.yaml.
 #
 # Used by page-type creation skills (sitecore-create-article-page, future page-type skills)
 # to understand what templates, fields, and components a page type requires.
 
 pageTemplates:
 
+  - id: site-page
+    name: "Site Page"
+    templateName: "Blank Page Template"
+    path: "/sitecore/templates/Project/core/Blank Page Template"
+    inheritsFrom: "jss-base-page"
+    description: "Shared route template for generic pages. Carries Title, Content, navigation, sitemap, Page Design, SxaTags, JSS baseMetadata/baseOg fields, and the enterprise metadata interfaces."
+    inheritedFieldsUsed:
+      - "Title"
+      - "baseMetadataTitle"
+      - "baseMetadataDescription"
+      - "baseMetadataKeywords"
+      - "baseMetadataAuthor"
+      - "baseOgTitle"
+      - "baseOgDescription"
+      - "baseOgImage"
+      - "baseOgType"
+
+  - id: article-home
+    name: "Article Home"
+    inheritsFrom: "site-page"
+    pack: editorial
+    description: "Editorial section landing at /Home/Articles"
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Article Home"]
+
+  - id: article-listing
+    name: "Article Listing Page"
+    inheritsFrom: "site-page"
+    pack: editorial
+    description: "Editorial category or filtered article listing"
+    contentTree:
+      parentPage:
+        name: "Articles"
+        path: "/Home/Articles"
+        template: "Article Home"
+        insertOptions: ["Article Listing Page", "Article Page"]
+
   - id: article
     name: "Article Page"
-    inheritsFrom: "base-page-template"  # resolved via MCP at implementation time
+    inheritsFrom: "site-page"
+    pack: editorial
     description: "Blog post, news article, or editorial content page"
     templateSection: "Article Data"
     fields:
@@ -21,14 +63,13 @@ pageTemplates:
       - { name: "ArticleReadTime", type: "Single-Line Text", purpose: "e.g. 5 min read" }
     inheritedFieldsUsed:
       - "Title"
-      - "pageSummary"
-      - "ogTitle"
-      - "ogDescription"
-      - "ogImage"
-      - "thumbnailImage"
-      - "metadataTitle"
-      - "metadataDescription"
-      - "metadataKeywords"
+      - "baseMetadataTitle"
+      - "baseMetadataDescription"
+      - "baseMetadataKeywords"
+      - "baseOgTitle"
+      - "baseOgDescription"
+      - "baseOgImage"
+      - "GeoSummary"
 
     sharedDataTemplates:
       - id: person
@@ -90,12 +131,36 @@ pageTemplates:
       parentPage:
         name: "Articles"
         path: "/Home/Articles"
-        template: "base-page-template"
-        insertOptions: ["Article Page"]
+        template: "Article Home"
+        insertOptions: ["Article Listing Page", "Article Page"]
+
+  - id: landing-home
+    name: "Landing Home"
+    inheritsFrom: "site-page"
+    pack: campaign
+    description: "Campaign section landing at /Home/Landing Pages"
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Landing Home"]
+
+  - id: landing-listing
+    name: "Landing Listing Page"
+    inheritsFrom: "site-page"
+    pack: campaign
+    description: "Campaign category or filtered landing listing"
+    contentTree:
+      parentPage:
+        name: "Landing Pages"
+        path: "/Home/Landing Pages"
+        template: "Landing Home"
+        insertOptions: ["Landing Listing Page", "Landing Page"]
 
   - id: landing
     name: "Landing Page"
-    inheritsFrom: "base-page-template"  # resolved via MCP at implementation time (same Page base as Article)
+    inheritsFrom: "site-page"
+    pack: campaign
     description: "Campaign / conversion / ABM landing page with deterministic fixed-shape structure. All content fields live on the page template — no datasource components. Agentic Studio fills fields directly from a marketer prompt. Personalize swaps field values per ABM account."
     designIntent: "agent-fillable, fixed counts, per-section variant swaps for ABM, no variable lists"
 
@@ -163,14 +228,13 @@ pageTemplates:
 
     inheritedFieldsUsed:
       - "Title"
-      - "pageSummary"
-      - "ogTitle"
-      - "ogDescription"
-      - "ogImage"
-      - "thumbnailImage"
-      - "metadataTitle"
-      - "metadataDescription"
-      - "metadataKeywords"
+      - "baseMetadataTitle"
+      - "baseMetadataDescription"
+      - "baseMetadataKeywords"
+      - "baseOgTitle"
+      - "baseOgDescription"
+      - "baseOgImage"
+      - "GeoSummary"
 
     # No shared data templates — landing pages have no reused entities (no Person-equivalent).
     sharedDataTemplates: []
@@ -236,11 +300,11 @@ pageTemplates:
 
     contentTree:
       parentPage:
-        name: "lp"
-        path: "/Home/lp"
-        template: "base-page-template"
-        insertOptions: ["Landing Page"]
-        note: "Short prefix '/lp/' chosen for ABM URL brevity. Landing page URLs render as /lp/<slug>."
+        name: "Landing Pages"
+        path: "/Home/Landing Pages"
+        template: "Landing Home"
+        insertOptions: ["Landing Listing Page", "Landing Page"]
+        note: "ABM instances live under /Home/Landing Pages unless a site already uses another campaign parent."
 
     # v1 standard values defaults — Claude-drafted (Path β). Marked for review before first
     # ABM campaign goes live. Override per-campaign in the actual page item, not the SVs.
@@ -289,9 +353,27 @@ pageTemplates:
       variantSelection: "Layout choice is a Variant Definition picker, not a template field."
       personalizationReady: "Every field individually personalizable via Sitecore Personalize. ABM = same template, different field values per audience."
 
+  - id: brand-home
+    name: "Brand Home"
+    inheritsFrom: "site-page"
+    pack: brand
+    description: "Brand section landing at /Home/Brands"
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Brand Home"]
+
+  - id: brand-listing
+    name: "Brand Listing Page"
+    inheritsFrom: "site-page"
+    pack: brand
+    description: "Brand category or filtered brand listing"
+
   - id: brand
     name: "Brand Page"
-    inheritsFrom: "base-page-template"
+    inheritsFrom: "site-page"
+    pack: brand
     description: "Food brand detail page under Home > Brands. Same layout for every brand; page-level brandStyle plus optional per-component BrandStyle rendering param selects Modern Recipe, The Good Eating Company, or Kitchen Works tokens."
     templateSection: "Brand Style / Hero / Pillars / Story / Highlights / CTA / FAQ Data"
     fields:
@@ -380,5 +462,168 @@ pageTemplates:
       parentPage:
         name: "Brands"
         path: "/Home/Brands"
-        template: "base-page-template"
-        insertOptions: ["Brand Page"]
+        template: "Brand Home"
+        insertOptions: ["Brand Listing Page", "Brand Page"]
+
+  - id: product-home
+    name: "Product Home"
+    inheritsFrom: "site-page"
+    pack: product-catalog
+    description: "Catalog landing. Default path /Home/Products. On sodexo-group/global this area is Services at /Home/Services."
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Product Home"]
+      areaPath: "/Home/Products"
+      globalOverride:
+        path: "/Home/Services"
+        label: "Services"
+        insertOptions: ["Product Listing Page", "Product Page"]
+
+  - id: product-listing
+    name: "Product Listing Page"
+    inheritsFrom: "site-page"
+    pack: product-catalog
+    description: "Catalog category listing. No cart or checkout fields."
+
+  - id: product
+    name: "Product Page"
+    inheritsFrom: "site-page"
+    pack: product-catalog
+    description: "Catalog detail for a product or service. No cart or checkout fields."
+
+  - id: support-home
+    name: "Support Home"
+    inheritsFrom: "site-page"
+    pack: support
+    description: "Support section landing"
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Support Home"]
+
+  - id: support-listing
+    name: "Support Listing Page"
+    inheritsFrom: "site-page"
+    pack: support
+
+  - id: support-article
+    name: "Support Article"
+    inheritsFrom: "site-page"
+    pack: support
+
+  - id: knowledge-base-home
+    name: "Knowledge Base Home"
+    inheritsFrom: "site-page"
+    pack: knowledge-base
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Knowledge Base Home"]
+
+  - id: knowledge-base-listing
+    name: "Knowledge Base Listing Page"
+    inheritsFrom: "site-page"
+    pack: knowledge-base
+
+  - id: knowledge-base-article
+    name: "Knowledge Base Article"
+    inheritsFrom: "site-page"
+    pack: knowledge-base
+
+  - id: investor-home
+    name: "Investor Home"
+    inheritsFrom: "site-page"
+    pack: investors
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Investor Home"]
+      areaPath: "/Home/Investors"
+      insertOptions: ["Financial Calendar Page", "Investor Results Listing Page", "Investor Document Listing Page"]
+
+  - id: financial-calendar
+    name: "Financial Calendar Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: investor-event
+    name: "Investor Event Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: investor-results-listing
+    name: "Investor Results Listing Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: investor-results
+    name: "Investor Results Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: investor-document-listing
+    name: "Investor Document Listing Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: investor-document
+    name: "Investor Document Page"
+    inheritsFrom: "site-page"
+    pack: investors
+
+  - id: content-hub
+    name: "Content Hub"
+    inheritsFrom: "site-page"
+    pack: content-library
+    description: "Media or document library search experience"
+
+  - id: content-detail
+    name: "Content Detail"
+    inheritsFrom: "site-page"
+    pack: content-library
+    description: "One asset or document from the content library"
+
+  - id: search-results-page
+    name: "Search Results Page"
+    templateId: "8935065d-1f88-46f5-901c-49b09ea83e71"
+    path: "/sitecore/templates/Project/core/Page Types/Search Results Page"
+    inheritsFrom: "site-page"
+    pack: foundation
+    contentTree:
+      parentPage:
+        name: "Home"
+        path: "/Home"
+        insertOptions: ["Search Results Page"]
+      areaPath: "/Home/SearchResults"
+
+  - id: error-404
+    name: "Error 404 Page"
+    templateId: "5bdab441-7077-4405-b196-670c596cb27d"
+    path: "/sitecore/templates/Project/core/Page Types/Error 404 Page"
+    inheritsFrom: "site-page"
+    pack: foundation
+
+  - id: error-500
+    name: "Error 500 Page"
+    templateId: "e68bb6d5-54f5-4904-9948-6aa1f25907cc"
+    path: "/sitecore/templates/Project/core/Page Types/Error 500 Page"
+    inheritsFrom: "site-page"
+    pack: foundation
+
+  - id: redirect
+    name: "Redirect Page"
+    templateId: "cf1f4f69-e45f-4c88-bb47-ea8d46656ed4"
+    path: "/sitecore/templates/Project/core/Page Types/Redirect Page"
+    inheritsFrom: "site-page"
+    pack: foundation
+    fields:
+      - { name: "RedirectType", type: "Droplist", purpose: "301, 302, 307, or 308" }
+      - { name: "RedirectTarget", type: "General Link", purpose: "internal page or external URL" }
+      - { name: "PreserveQueryString", type: "Checkbox", purpose: "keep query parameters on the target" }
+      - { name: "RedirectActive", type: "Checkbox", purpose: "enable the redirect" }
+      - { name: "RedirectNotes", type: "Multi-Line Text", purpose: "authoring note" }

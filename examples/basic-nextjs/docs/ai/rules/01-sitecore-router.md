@@ -38,10 +38,11 @@ When the user asks to create, update, diagnose, or fix a Sitecore XM Cloud compo
 - an existing component needs a new named export / variant added
 
 ### Use `sitecore-create-page-template` when
-- the user wants a new **page type** (route template) that inherits from an existing base template
+- the user wants a new **page type** (route template) that inherits from Site Page
 - the request involves creating a page template with custom fields (not a datasource component template)
 - the user says "create a page template", "new page type", "event template", "case study page"
 - a page-type orchestrator skill delegates template creation here
+- first read `docs/ai/catalog/page-architecture.yaml` and confirm the type is in the site's capability packs
 
 ### Use `sitecore-create-article-page` when
 - the user wants a complete **Article page type** with template, context components, variants, and partial design
@@ -57,18 +58,32 @@ When the user asks to create, update, diagnose, or fix a Sitecore XM Cloud compo
 - **This is template/architecture work, not content-fill for a specific account.** For content-fill of an existing template, use `sitecore-create-abm-landing-page` instead.
 
 ### Use `sitecore-create-abm-landing-page` when
-- the user provides an organization name and wants a **personalized page instance** under `/Home/lp/` for that account
+- the user provides an organization name and wants a **personalized page instance** under `/Home/Landing Pages/` for that account
 - the user says "create a landing page for [organization]", "build an ABM page for [client]", "make a campaign page for [account]", "personalize a landing page for [company]"
 - the request is about a single page instance with research-driven content (not template/architecture work)
 - the request involves driving a target account to the Sitecore Silver Celebration event in Copenhagen
 - this skill consumes the existing Landing Page template (status: complete in manifest) and creates a Sitecore content item with 40 personalized fields
 - **Prerequisite:** the Landing Page template must already exist (created by `sitecore-create-landing-page`). If it doesn't, route there first.
 
+### Use `sitecore-create-site-presentation` when
+- the user wants Page Designs, Partial Designs, or TemplatesMapping for a site
+- the request is about wiring Header, Footer, or a type-specific layout partial
+- a page-type skill needs presentation after the template exists
+- do not store a site Page Design ID on shared standard values
+
+### Use `sitecore-validate-page-architecture` when
+- the user asks to check page templates, packs, metadata, or presentation against the architecture
+- a page-type or content-generation task finishes and needs a contract check
+- seed or catalog changes may have drifted from `page-architecture.yaml`
+
 ### Use `sitecore-create-demo-variants` when
 - the demo builder pipeline reaches Phase 5.5
 - the user says "create custom variants", "match the screenshot exactly", "replicate the visual style", "pixel-perfect"
 - existing template variants are close but don't match the client's exact layout, spacing, or visual details
 - the user wants each component to look identical to the client's homepage, not just color-matched
+
+## Page architecture
+Before creating or changing a page type, page instance, or site presentation, read `docs/ai/catalog/page-architecture.yaml`. Inherit Site Page. Use Home / Listing / Detail for areas. On `sodexo-group` / `global`, Services live at `/Home/Services` and Investors at `/Home/Investors`. Public catalog pages carry no cart or checkout fields.
 
 ## Required process
 1. Classify the request before implementing.
@@ -99,6 +114,8 @@ Do not jump directly into code or Sitecore item changes until the request has be
 - create article page (orchestrator)
 - create landing page template (orchestrator — architecture)
 - create ABM landing page (per-account content-fill page instance)
+- create site presentation (Page Designs, Partial Designs, TemplatesMapping)
+- validate page architecture
 - create demo variants (pixel-perfect matching)
 
 ## Repo-first rule

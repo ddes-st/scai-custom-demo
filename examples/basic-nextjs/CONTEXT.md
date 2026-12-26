@@ -1,10 +1,44 @@
 # Domain Glossary
 
+## Page architecture
+
+- **Page Architecture** (`docs/ai/catalog/page-architecture.yaml`) — Source of truth for property profiles, capability packs, metadata interfaces, listing contracts, presentation rules, and current site profiles. Skills read this file before creating pages.
+
+- **Site Page** — Display name of the shared route template whose item name stays `Blank Page Template` (`cebd0936-6b37-42b5-b169-369bb1c3c06a`). Every page type inherits Site Page. It carries Title, Content, navigation, sitemap, Page Design, SxaTags, JSS `baseMetadata*` / `baseOg*` fields, and the enterprise metadata interfaces.
+
+- **Property profile** — The kind of digital property a site is: `shared`, `corporate`, `brand`, `campaign`, `localized`, `brochure`, `shop`, `portal-brand`, `portal-partner`, `portal-employee`, `portal-customer`, or `app`. Catalogued on each site in `authoring/setup/catalog.json`.
+
+- **Capability pack** — A named set of page types a site may insert. Examples: `foundation`, `editorial`, `campaign`, `brand`, `product-catalog`, `support`, `knowledge-base`, `investors`, `content-library`, `portal`.
+
+- **Home / Listing / Detail** — Area pattern. The Home type is the section landing, the Listing type is a category or filtered list, and the Detail type is one item. Home pages use the area Home type. Category pages use the Listing type. Detail pages use the Detail type.
+
 ## Page Types
 
-- **Article Page Template** — A Sitecore route template that inherits from the base page template and adds article-specific fields (content, image, author, publication date, key takeaways, read time). Components placed on article pages read from these route fields (context components), not from datasources. Contrast with regular pages where components use datasource items.
+- **Article Page Template** — A Sitecore route template that inherits from Site Page and adds article-specific fields (content, image, author, publication date, key takeaways, read time). Components placed on article pages read from these route fields (context components), not from datasources. Contrast with regular pages where components use datasource items.
 
-- **Base Page Template** — The existing Sitecore route template that all page types inherit from. Carries standard fields: Title, metadata (metadataTitle, metadataDescription, metadataKeywords), Open Graph (ogTitle, ogDescription, ogImage), pageSummary, thumbnailImage, BackgroundColor, and placeholder settings.
+- **Article Home / Article Listing Page** — Editorial section landing and category listing. Parent path `/Home/Articles`.
+
+- **Landing Page** — Campaign / ABM route template that inherits from Site Page. Instances live under `/Home/Landing Pages`.
+
+- **Brand Page** — Brand detail route template that inherits from Site Page. Instances live under `/Home/Brands`.
+
+- **Product Home / Product Listing Page / Product Page** — Public catalog triad. No cart, checkout, payment, or inventory fields. On `sodexo-group` / `global` the area is named Services at `/Home/Services`.
+
+- **Support Home / Support Listing Page / Support Article** — Support triad at `/Home/Support`.
+
+- **Knowledge Base Home / Knowledge Base Listing Page / Knowledge Base Article** — Knowledge-base triad at `/Home/Knowledge Base`.
+
+- **Investor Home** — Investors area landing at `/Home/Investors`, with Financial Calendar, Results, and Documents listings. Investor documents may reference Content Hub files through `LibraryId`. Content Hub remains the generic media and document library.
+
+- **Content Hub / Content Detail** — Media or document library search experience and one asset or document from that library. Default path `/Home/Library`.
+
+- **Search Results Page** — Dedicated search results route at `/Home/SearchResults`. Hosts the SearchResults component.
+
+- **Error 404 Page / Error 500 Page** — Dedicated error route templates. JSS Settings `Error404Page` and `Error500Page` point at the content items.
+
+- **Redirect Page** — Owns one URL. Fields: RedirectType, RedirectTarget, PreserveQueryString, RedirectActive, RedirectNotes. Settings Redirects maps stay for bulk and pattern redirects.
+
+- **Canonical SEO fields** — Live JSS names: `baseMetadataTitle`, `baseMetadataDescription`, `baseMetadataKeywords`, `baseMetadataAuthor`, `baseOgTitle`, `baseOgDescription`, `baseOgImage`, `baseOgType`.
 
 ## Content Models
 
@@ -16,17 +50,25 @@
 
 ## Presentation
 
-- **Partial Design** — An XM Cloud mechanism for pre-placing components on pages. The Article Layout partial design places ArticleHero and ArticleBody in `headless-main`, so new article pages start with those components already wired up. Preferred over setting presentation directly on `__Standard Values`.
+- **Partial Design** — An XM Cloud mechanism for pre-placing components on pages. The Article Layout partial design places ArticleHero and ArticleBody in `headless-main`, so new article pages start with those components already wired up.
+
+- **TemplatesMapping** — Source of truth for which Page Design a template uses on a site. Shared standard values do not store a site Page Design ID.
 
 - **Variant** — A named export in a component's TSX file that provides an alternate visual layout for the same data. Matched to a Variant Definition item in Sitecore. Example: ArticleHero has Default, Minimal, and SplitImage variants.
 
 ## Content Tree
 
-- **Articles Parent Page** — A regular page at `/Home/Articles/` with insert options allowing Article child pages. Provides clean URL structure: `/articles/my-first-article`. Does not require a special template.
+- **Articles Parent Page** — Article Home at `/Home/Articles/` with insert options for Article Listing Page and Article Page. Provides clean URL structure: `/articles/my-first-article`.
+
+- **Landing Pages Parent** — Landing Home at `/Home/Landing Pages` with insert options for Landing Listing Page and Landing Page.
+
+- **Services Parent** — On `sodexo-group` / `global`, Product Home at `/Home/Services`. Phase 4 creates this tree.
+
+- **Investors Parent** — On `sodexo-group` / `global`, Investor Home at `/Home/Investors`. Phase 4 creates this tree.
 
 ## Search
 
-- **SearchResults** — The full search page component (`src/components/uiim/search/SearchResults.tsx`): instant-filtering input (local state + debounce, no server round-trips), cards with title / HTML-stripped snippet / date / image / link, pagination, and shareable `?q=`/`?page=` URLs mirrored write-only via `history.replaceState`. Configured by a minimal datasource item (index GUID + attribute mappings).
+- **SearchResults** — The full search page component (`src/components/uiim/search/SearchResults.tsx`): instant-filtering input (local state + debounce, no server round-trips), cards with title / HTML-stripped snippet / date / image / link, pagination, and shareable `?q=`/`?page=` URLs mirrored write-only via `history.replaceState`. Configured by a minimal datasource item (index GUID + attribute mappings). Placed on the Search Results Page.
 
 - **SearchCollection** — A zero-input, index-driven content strip ("Latest Articles") that queries the index in browse mode (empty keyphrase) sorted by a configurable attribute, capped at MaxItems, with an authorable heading. Auto-updates as content publishes — search as content infrastructure.
 
@@ -48,6 +90,10 @@
 
 - **Component Registry** (`component-registry.yaml`) — Machine-readable index of datasource-based homepage components used by the Site Analyzer in the demo builder pipeline.
 
-- **Page Template Registry** (`page-template-registry.yaml`) — Machine-readable index of page types (Article, and future types like Event, Case Study). Separate from the component registry because page types define data models, not droppable homepage sections.
+- **Page Architecture** (`page-architecture.yaml`) — Property profiles, capability packs, metadata, listing contracts, presentation rules, and current site profiles.
 
-- **Capabilities Registry** (`capabilities-registry.yaml`) — Machine-readable index of cross-cutting platform features (search, personalization, analytics) that SEs enable manually. Separate from the component registry (visual homepage sections) and page template registry (page types).
+- **Page Template Registry** (`page-template-registry.yaml`) — Machine-readable index of page types, fields, context components, and content-tree parents. Separate from the component registry because page types define data models, not droppable homepage sections.
+
+- **Capabilities Registry** (`capabilities-registry.yaml`) — Machine-readable index of cross-cutting platform features (search, error pages, content library, redirects) that SEs enable manually. Separate from the component registry (visual homepage sections) and page template registry (page types).
+
+- **Site catalog** (`authoring/setup/catalog.json`) — Brands, collections, sites, `propertyKind`, `market`, and `capabilityPacks`. `tools/setup-catalog.mjs` prints those fields for setup runs.

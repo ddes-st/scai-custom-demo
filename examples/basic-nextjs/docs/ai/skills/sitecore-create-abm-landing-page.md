@@ -29,19 +29,19 @@ This skill embeds every reference the LLM needs. No `Read`, no `Grep`, no projec
 | Site name | `global` |
 | Site language | `en` |
 | Content root | `/sitecore/content/sodexo-group/global` |
-| Landing Pages parent (`/Home/lp`) | path `/sitecore/content/sodexo-group/global/Home/lp` |
-| Landing Pages parent item ID | `{AF65681C-5C75-40D2-89A3-3779D5A47A27}` |
+| Landing Pages parent (`/Home/Landing Pages`) | path `/sitecore/content/sodexo-group/global/Home/Landing Pages` |
+| Landing Pages parent item ID | resolve live by path; do not reuse a `/Home/lp` ID |
 | Landing Page template path | `/sitecore/templates/Project/core/Page Types/Landing Page` |
 | Landing Page template item ID | `{50AF6EC7-85FD-4B9B-ADF7-1FDE9D9136FE}` |
 
 **Safety check (Phase 0):** before creating, the executing LLM must call:
 
 ```
-mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/sodexo-group/global/Home/lp")
+mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/content/sodexo-group/global/Home/Landing Pages")
 mcp__sitecore-marketer__get_content_item_by_path(itemPath="/sitecore/templates/Project/core/Page Types/Landing Page")
 ```
 
-If either returns an item ID that **differs** from the inlined value above, use the live ID from the response (the inlined values may have drifted). If either path returns 404, **STOP** and report: *"Prerequisite missing — the Landing Page template or `/Home/lp` parent does not exist in this Sitecore instance."*
+If the Landing Page template ID **differs** from the inlined value above, use the live ID from the response (the inlined values may have drifted). Use the live Landing Pages parent ID from the path lookup. If either path returns 404, **STOP** and report: *"Prerequisite missing — the Landing Page template or `/Home/Landing Pages` parent does not exist in this Sitecore instance."*
 
 ---
 
@@ -361,9 +361,9 @@ If any step fails, report what succeeded and what remains. Do not silently move 
 Created ABM landing page for <Organization>.
 
 Sitecore item
-  Path:    /sitecore/content/sodexo-group/global/Home/lp/<slug>
+  Path:    /sitecore/content/sodexo-group/global/Home/Landing Pages/<slug>
   Item ID: {GUID}
-  Page URL: /lp/<slug>
+  Page URL: /Landing-Pages/<slug>
 
 Research angle
   Industry:  <industry>

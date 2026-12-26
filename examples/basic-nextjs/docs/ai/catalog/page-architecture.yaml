@@ -1,0 +1,346 @@
+# Page architecture contract
+# Machine-readable source of truth for property profiles, capability packs,
+# page data templates, metadata, and presentation.
+# Skills, seed checks, and content generation read this file before creating pages.
+
+sitePage:
+  id: site-page
+  name: "Site Page"
+  templateName: "Blank Page Template"
+  templateId: "cebd0936-6b37-42b5-b169-369bb1c3c06a"
+  path: "/sitecore/templates/Project/core/Blank Page Template"
+  displayName: "Site Page"
+  note: "Keep the item name Blank Page Template and this ID. Treat it as Site Page."
+
+portalTemplatesRoot: "/sitecore/templates/Project/core/Brand Hub"
+pageTemplatesRoot: "/sitecore/templates/Project/core/Page Types"
+metadataTemplatesRoot: "/sitecore/templates/Project/core/Page Types/Metadata"
+
+canonicalSeoFields:
+  - baseMetadataTitle
+  - baseMetadataDescription
+  - baseMetadataKeywords
+  - baseMetadataAuthor
+  - baseOgTitle
+  - baseOgDescription
+  - baseOgImage
+  - baseOgType
+
+metadataInterfaces:
+  - id: seo
+    name: "_Seo"
+    templateId: "e1dd1428-ea44-4bb8-b668-c301361630d3"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Seo"
+    fields:
+      - { name: "CanonicalUrl", type: "General Link" }
+      - { name: "Robots", type: "Droplist", values: ["index,follow", "noindex,follow", "index,nofollow", "noindex,nofollow"] }
+      - { name: "TwitterTitle", type: "Single-Line Text" }
+      - { name: "TwitterDescription", type: "Multi-Line Text" }
+      - { name: "TwitterImage", type: "Image" }
+      - { name: "TwitterCard", type: "Droplist", values: ["summary", "summary_large_image"] }
+      - { name: "StructuredDataType", type: "Single-Line Text" }
+  - id: geo
+    name: "_Geo"
+    templateId: "f60761c1-89f2-4336-8969-78a28d353c4c"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Geo"
+    fields:
+      - { name: "GeoSummary", type: "Multi-Line Text" }
+      - { name: "GeoKeyFacts", type: "Multi-Line Text" }
+      - { name: "IncludeInLlmsTxt", type: "Checkbox" }
+      - { name: "EntityName", type: "Single-Line Text" }
+      - { name: "EntityType", type: "Single-Line Text" }
+      - { name: "LastReviewedDate", type: "Date" }
+  - id: accessibility
+    name: "_Accessibility"
+    templateId: "42e3bb1f-0214-4268-9ffb-e0c71da5a215"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Accessibility"
+    fields:
+      - { name: "AriaPageLabel", type: "Single-Line Text" }
+      - { name: "LandmarkTitle", type: "Single-Line Text" }
+  - id: theming
+    name: "_Theming"
+    templateId: "494c0481-9d12-40a8-a2ed-6adb1df7ef15"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Theming"
+    fields:
+      - { name: "BackgroundColor", type: "Single-Line Text" }
+      - { name: "ThemeToken", type: "Single-Line Text" }
+      - { name: "ColorScheme", type: "Droplist", values: ["light", "dark", "auto"] }
+  - id: tracking
+    name: "_Tracking"
+    templateId: "b3189e37-0f76-4186-bce0-c0ca80eb2ed7"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Tracking"
+    fields:
+      - { name: "DisableTracking", type: "Checkbox" }
+      - { name: "PageCategory", type: "Single-Line Text" }
+      - { name: "ContentGroup", type: "Single-Line Text" }
+      - { name: "CampaignId", type: "Single-Line Text" }
+  - id: audience
+    name: "_Audience"
+    templateId: "bfe0a49f-0a2d-441f-a83c-a35102a1b45f"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Audience"
+    fields:
+      - { name: "TargetAudience", type: "Single-Line Text" }
+      - { name: "Persona", type: "Single-Line Text" }
+      - { name: "Market", type: "Single-Line Text" }
+      - { name: "PersonalizeSegment", type: "Single-Line Text" }
+  - id: authorization
+    name: "_Authorization"
+    templateId: "e21772c6-fd00-46b3-9349-05bb250e8aeb"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Authorization"
+    fields:
+      - { name: "TargetUserGroup", type: "Single-Line Text" }
+      - { name: "VisibleTo", type: "Droplist", values: ["everyone", "authenticated", "partners", "staff"] }
+      - { name: "RequireAuthentication", type: "Checkbox" }
+  - id: taxonomy
+    name: "_Taxonomy"
+    templateId: "75d5ba3c-888d-45cf-b5c2-a17022d69f11"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Taxonomy"
+    fields:
+      - { name: "LibraryId", type: "Single-Line Text" }
+      - { name: "ExternalId", type: "Single-Line Text" }
+      - { name: "SourceSystem", type: "Single-Line Text" }
+  - id: lifecycle
+    name: "_Lifecycle"
+    templateId: "fea6bd4c-82e4-4e1e-bf65-e903aa308167"
+    path: "/sitecore/templates/Project/core/Page Types/Metadata/_Lifecycle"
+    fields:
+      - { name: "ContentOwner", type: "Single-Line Text" }
+      - { name: "PublishDate", type: "Datetime" }
+      - { name: "ExpiryDate", type: "Datetime" }
+      - { name: "BreadcrumbTitle", type: "Single-Line Text" }
+
+listingInterface:
+  name: "_ListingData"
+  fields:
+    - { name: "ListingIntro", type: "Rich Text" }
+    - { name: "ListingSource", type: "Droplist", values: ["children", "search", "tags"] }
+    - { name: "SearchIndex", type: "Single-Line Text" }
+    - { name: "FilterTags", type: "Single-Line Text" }
+    - { name: "PageSize", type: "Single-Line Text" }
+    - { name: "SortBy", type: "Single-Line Text" }
+    - { name: "EmptyStateText", type: "Single-Line Text" }
+
+siteSettings:
+  templateName: "Site Metadata"
+  templateId: "68ec54a3-e7d7-49c4-8435-af37345bca18"
+  path: "/sitecore/templates/Project/core/Site Metadata"
+  itemPath: "/Settings/Site metadata"
+  fields:
+    - EnableTracking
+    - GoogleAnalyticsId
+    - GoogleTagManagerId
+    - DefaultTitleSuffix
+    - OrganizationName
+    - DefaultOgImage
+    - DefaultRobots
+    - LlmsIntro
+    - Market
+    - DefaultLanguage
+    - HreflangCluster
+    - ThemeToken
+  errorFieldsOnJssSettings:
+    - Error404Page
+    - Error500Page
+    - RobotsContent
+
+foundationPageTypes:
+  - { id: search-results, name: "Search Results Page", pack: foundation, templateId: "8935065d-1f88-46f5-901c-49b09ea83e71", path: "/sitecore/templates/Project/core/Page Types/Search Results Page" }
+  - { id: error-404, name: "Error 404 Page", pack: foundation, templateId: "5bdab441-7077-4405-b196-670c596cb27d", path: "/sitecore/templates/Project/core/Page Types/Error 404 Page" }
+  - { id: error-500, name: "Error 500 Page", pack: foundation, templateId: "e68bb6d5-54f5-4904-9948-6aa1f25907cc", path: "/sitecore/templates/Project/core/Page Types/Error 500 Page" }
+  - { id: redirect, name: "Redirect Page", pack: foundation, templateId: "cf1f4f69-e45f-4c88-bb47-ea8d46656ed4", path: "/sitecore/templates/Project/core/Page Types/Redirect Page" }
+
+capabilityPacks:
+  foundation:
+    pageTypes: ["Site Page", "Search Results Page", "Error 404 Page", "Error 500 Page", "Redirect Page"]
+  editorial:
+    pageTypes: ["Article Home", "Article Listing Page", "Article Page"]
+  campaign:
+    pageTypes: ["Landing Home", "Landing Listing Page", "Landing Page"]
+  brand:
+    pageTypes: ["Brand Home", "Brand Listing Page", "Brand Page"]
+  product-catalog:
+    pageTypes: ["Product Home", "Product Listing Page", "Product Page"]
+    ecommerce: false
+    note: "Public catalog only. Cart and checkout belong to the shop profile."
+  support:
+    pageTypes: ["Support Home", "Support Listing Page", "Support Article"]
+  knowledge-base:
+    pageTypes: ["Knowledge Base Home", "Knowledge Base Listing Page", "Knowledge Base Article"]
+  investors:
+    pageTypes:
+      - "Investor Home"
+      - "Financial Calendar Page"
+      - "Investor Event Page"
+      - "Investor Results Listing Page"
+      - "Investor Results Page"
+      - "Investor Document Listing Page"
+      - "Investor Document Page"
+  content-library:
+    pageTypes: ["Content Hub", "Content Detail"]
+  portal:
+    pageTypes:
+      - "Brand Hub Page"
+      - "Portal Home Page"
+      - "Portal Section Page"
+      - "Portal Detail Page"
+      - "Portal Search Results Page"
+      - "Portal Error 404 Page"
+      - "Portal Error 500 Page"
+
+propertyProfiles:
+  shared:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation]
+  corporate:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation, editorial, campaign, brand, product-catalog, support, knowledge-base, investors, content-library]
+  brand:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation, brand, campaign, editorial, product-catalog]
+  campaign:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation, campaign]
+  localized:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation, editorial, support]
+  brochure:
+    renderingHost: basic-nextjs
+    defaultPacks: [foundation, editorial]
+  shop:
+    renderingHost: shop
+    defaultPacks: [foundation, product-catalog]
+    status: planned
+  portal-brand:
+    renderingHost: portal
+    defaultPacks: [foundation, portal, content-library, product-catalog]
+  portal-partner:
+    renderingHost: portal
+    defaultPacks: [foundation, portal, content-library, product-catalog]
+    status: planned
+  portal-employee:
+    renderingHost: portal
+    defaultPacks: [foundation, portal, content-library]
+    status: planned
+  portal-customer:
+    renderingHost: portal
+    defaultPacks: [foundation, portal, support, content-library]
+    status: planned
+  app:
+    renderingHost: app
+    defaultPacks: [foundation]
+    status: planned
+
+areas:
+  - id: articles
+    home: "Article Home"
+    listing: "Article Listing Page"
+    detail: "Article Page"
+    defaultPath: "/Home/Articles"
+  - id: landings
+    home: "Landing Home"
+    listing: "Landing Listing Page"
+    detail: "Landing Page"
+    defaultPath: "/Home/Landing Pages"
+  - id: brands
+    home: "Brand Home"
+    listing: "Brand Listing Page"
+    detail: "Brand Page"
+    defaultPath: "/Home/Brands"
+  - id: products
+    home: "Product Home"
+    listing: "Product Listing Page"
+    detail: "Product Page"
+    defaultPath: "/Home/Products"
+  - id: support
+    home: "Support Home"
+    listing: "Support Listing Page"
+    detail: "Support Article"
+    defaultPath: "/Home/Support"
+  - id: knowledge-base
+    home: "Knowledge Base Home"
+    listing: "Knowledge Base Listing Page"
+    detail: "Knowledge Base Article"
+    defaultPath: "/Home/Knowledge Base"
+  - id: investors
+    home: "Investor Home"
+    listings:
+      - { name: "Financial Calendar Page", detail: "Investor Event Page", path: "/Home/Investors/Calendar" }
+      - { name: "Investor Results Listing Page", detail: "Investor Results Page", path: "/Home/Investors/Results" }
+      - { name: "Investor Document Listing Page", detail: "Investor Document Page", path: "/Home/Investors/Documents" }
+    defaultPath: "/Home/Investors"
+  - id: content-library
+    home: "Content Hub"
+    detail: "Content Detail"
+    defaultPath: "/Home/Library"
+
+presentation:
+  requiredPartials: ["Header", "Footer"]
+  defaultDesign: "Default"
+  defaultDesignPartials: ["Header", "Footer"]
+  mappingSourceOfTruth: true
+  storePageDesignOnSharedStandardValues: false
+  layoutPartials:
+    "Article Page": "Article Layout"
+    "Landing Page": "Landing Page Layout"
+    "Brand Page": "Brand Page Layout"
+    "Search Results Page": "Search Results Layout"
+    "Error 404 Page": "Error Layout"
+    "Error 500 Page": "Error Layout"
+    "Product Page": "Product Layout"
+    "Support Article": "Support Layout"
+    "Knowledge Base Article": "Knowledge Base Layout"
+    "Investor Results Page": "Investor Results Layout"
+    "Content Hub": "Content Hub Layout"
+
+sites:
+  - collection: sodexo-group
+    site: shared
+    propertyKind: shared
+    market: global
+    capabilityPacks: [foundation]
+  - collection: sodexo-group
+    site: global
+    propertyKind: corporate
+    market: global
+    capabilityPacks: [foundation, editorial, campaign, brand, product-catalog, support, knowledge-base, investors, content-library]
+    areaLabels:
+      product-catalog: "Services"
+    phase4Content:
+      investorsPath: "/Home/Investors"
+      productCatalogPath: "/Home/Services"
+      productCatalogLabel: "Services"
+  - collection: sodexo-group
+    site: modern-recipe
+    propertyKind: brand
+    market: global
+    capabilityPacks: [foundation, brand, campaign, editorial]
+  - collection: sodexo-marketing
+    site: brand-hub
+    propertyKind: portal-brand
+    market: global
+    capabilityPacks: [foundation, portal, content-library, product-catalog]
+  - collection: WSA
+    site: comunicare
+    propertyKind: localized
+    market: br
+    capabilityPacks: [foundation, editorial, support]
+
+retiredAliases:
+  - { name: "Modern Recipe Page", path: "/sitecore/templates/Project/core/Page Types/Modern Recipe/Modern Recipe Page", replaceWith: "Site Page" }
+  - { name: "Homepage", path: "/sitecore/templates/Project/WSA/Page Types/Homepage", replaceWith: "Site Page" }
+  - { name: "Blog Category", path: "/sitecore/templates/Project/WSA/Page Types/Blog Category", replaceWith: "Article Home" }
+  - { name: "Blog Article", path: "/sitecore/templates/Project/WSA/Page Types/Blog Article", replaceWith: "Article Page" }
+  - { name: "Suporte", path: "/sitecore/templates/Project/WSA/Page Types/Suporte", replaceWith: "Support Home" }
+
+rules:
+  - "Create a page type only when it adds route fields or a listing contract."
+  - "Inherit Site Page. Do not resolve the base template from Home."
+  - "A site may insert only the page types in its capabilityPacks."
+  - "Home pages use the area Home type. Category pages use the Listing type. Detail pages use the Detail type."
+  - "On sodexo-group/global, the product-catalog area is named Services at /Home/Services."
+  - "On sodexo-group/global, Phase 4 includes the Investors tree at /Home/Investors."
+  - "Public product and service pages carry no cart, checkout, payment, or inventory fields."
+  - "Investor documents may reference Content Hub files through LibraryId. Content Hub pages remain the generic library."
+  - "Redirect Page owns one URL. Settings Redirects maps stay for bulk and pattern redirects."
+  - "Search Results, Error 404, and Error 500 use their dedicated templates."
+  - "TemplatesMapping is the source of truth. Shared standard values do not store a site Page Design ID."

@@ -4,9 +4,6 @@ Parent: "58beac02-7773-41a7-b06b-fe49b1a3f72b"
 Template: "58beac02-7773-41a7-b06b-fe49b1a3f72b"
 Path: "/sitecore/templates/Project/core/Page Types/Brand Page Base/__Standard Values"
 SharedFields:
-- ID: "24171bf1-c0e1-480e-be76-4c0a1876f916"
-  Hint: Page Design
-  Value: "{864858AE-1DD7-4D7D-A9FA-31A763ABBFD1}"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "89576390-1436-468f-9e44-93ad10b9ed0c"

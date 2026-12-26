@@ -17,7 +17,9 @@ Use this skill when:
 
 ## Load first
 - `docs/ai/config/project.yaml`
-- `docs/ai/catalog/page-template-registry.yaml` (Article entry)
+- `docs/ai/catalog/page-architecture.yaml`
+- `docs/ai/catalog/page-template-registry.yaml` (Article Home, Article Listing Page, Article Page)
+- `authoring/setup/catalog.json`
 - `docs/ai/manifests/sitecore-manifest.yaml`
 - `docs/ai/skills/sitecore-maintain-manifest.md`
 - `docs/ai/reference/sitecore-rules.md`
@@ -46,8 +48,11 @@ Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
    - People folder at `dataRoot/People` with insert options
    - Folder template for People folder
 
-2. **Article Page Template** — inherits from base page template
-   - Path: `projectTemplatesRoot/Page Types/Article Page`
+2. **Article Home** and **Article Listing Page** — inherit from Site Page. Article Listing Page also inherits `_ListingData`.
+   - Paths: `pageTemplatesRoot/Article Home`, `pageTemplatesRoot/Article Listing Page`
+
+3. **Article Page Template** — inherits from Site Page
+   - Path: `pageTemplatesRoot/Article Page`
    - Section: "Article Data"
    - Fields:
      - `ArticleContent` (Rich Text) — article body
@@ -58,9 +63,9 @@ Follow `docs/ai/skills/sitecore-create-page-template.md` to create:
      - `ArticleReadTime` (Single-Line Text) — e.g. "5 min read"
    - `__Standard Values` created
 
-3. **Content tree** — Articles parent page at `/Home/Articles/` with insert options for Article Page
+4. **Content tree** — Article Home at `/Home/Articles/` with insert options for Article Listing Page and Article Page. Create Article Listing Page children for categories.
 
-4. **Layout.tsx** — update `RouteFields` with new field types
+5. **Layout.tsx** — update `RouteFields` with new field types
 
 ### Phase 2 — Context components (delegates to `sitecore-create-context-component` x2)
 
@@ -116,8 +121,11 @@ Create a Partial Design for the article layout:
 2. Create a new Partial Design item named "Article Layout"
 3. Add ArticleHero to `headless-main` placeholder (first position)
 4. Add ArticleBody to `headless-main` placeholder (second position)
-5. Associate the partial design with the Article Page Template's `__Standard Values`
-   - Set the `Partial Designs` field on `__Standard Values` to reference the "Article Layout" partial design
+5. Wire presentation with `sitecore-create-site-presentation`:
+   - Create or reuse Page Design for Article Page
+   - Include Header, Article Layout, and Footer
+   - Map Article Page through TemplatesMapping
+   - Do not store a site Page Design ID on shared standard values
 
 ### Phase 5 — Verification and manifest
 
@@ -169,8 +177,9 @@ Follow the existing naming pattern in the file.
 
 The task is only complete when ALL phases succeed:
 - [ ] Person template created with all 6 fields, `__Standard Values`, People folder
-- [ ] Article Page Template created inheriting from base, with all 6 fields, `__Standard Values`
-- [ ] Articles parent page created with insert options
+- [ ] Article Home and Article Listing Page templates created inheriting from Site Page
+- [ ] Article Page Template created inheriting from Site Page, with all 6 fields, `__Standard Values`
+- [ ] Article Home created at `/Home/Articles` with insert options for Article Listing Page and Article Page
 - [ ] `Layout.tsx` RouteFields updated
 - [ ] ArticleHero rendering + React component + component map entry
 - [ ] ArticleBody rendering + React component + component map entry
@@ -178,7 +187,8 @@ The task is only complete when ALL phases succeed:
 - [ ] 6 named exports in TSX files matching variant names
 - [ ] Both renderings registered in Available Renderings
 - [ ] Partial Design "Article Layout" created with both components placed
-- [ ] Article `__Standard Values` references the partial design
+- [ ] TemplatesMapping maps Article Page to its Page Design
+- [ ] Shared standard values do not store a site Page Design ID
 - [ ] Manifest fully updated with all item IDs and status
 
 If any phase fails, set status to `partial`, record what succeeded, and report what remains.

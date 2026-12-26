@@ -1,8 +1,9 @@
 import type { Page } from '@sitecore-content-sdk/nextjs';
+import { isSearchResultsPageRoute, isSearchResultsPath } from '@/lib/page-architecture';
 
 type SitecoreLayout = {
   context?: { itemPath?: string; site?: { name?: string } };
-  route?: { itemPath?: string; name?: string };
+  route?: { itemPath?: string; name?: string; templateId?: string; templateName?: string };
 };
 
 function getSitecoreLayout(page?: Page): SitecoreLayout | undefined {
@@ -73,9 +74,5 @@ export function isSodexoSearchResultsPage(page?: Page): boolean {
 
   const itemPath = String(sitecore?.context?.itemPath || sitecore?.route?.itemPath || '');
   const routeName = String(sitecore?.route?.name || '');
-  return (
-    /\/Home\/SearchResults$/i.test(itemPath) ||
-    /\/SearchResults$/i.test(itemPath) ||
-    /^SearchResults$/i.test(routeName)
-  );
+  return isSearchResultsPageRoute(sitecore?.route) || isSearchResultsPath(itemPath, routeName);
 }

@@ -37,27 +37,67 @@ export interface PersonReference {
 
 export interface RouteFields {
   [key: string]: unknown;
-  // Standard page fields
+  // Site Page fields
   Title?: Field;
-  MetaTitle?: Field;
-  OpenGraphTitle?: Field;
-  OpenGraphDescription?: Field;
-  OpenGraphImage?: ImageField;
+  ShowInNavigation?: Field;
+  baseMetadataTitle?: Field;
+  baseMetadataDescription?: Field;
+  baseMetadataKeywords?: Field;
+  baseMetadataAuthor?: Field;
+  baseOgTitle?: Field;
+  baseOgDescription?: Field;
+  baseOgImage?: ImageField;
+  baseOgType?: Field;
+  CanonicalUrl?: LinkField;
+  Robots?: Field;
   TwitterTitle?: Field;
   TwitterDescription?: Field;
   TwitterImage?: ImageField;
-  Robots?: Field;
-  CanonicalUrl?: LinkField;
+  TwitterCard?: Field;
+  StructuredDataType?: Field;
+  GeoSummary?: Field;
+  GeoKeyFacts?: Field;
+  IncludeInLlmsTxt?: Field;
+  EntityName?: Field;
+  EntityType?: Field;
+  LastReviewedDate?: Field;
+  AriaPageLabel?: Field;
+  LandmarkTitle?: Field;
   BackgroundColor?: Field;
-  metadataTitle?: Field;
-  metadataKeywords?: Field;
-  pageTitle?: Field;
-  metadataDescription?: Field;
-  pageSummary?: Field;
-  ogTitle?: Field;
-  ogDescription?: Field;
-  ogImage?: ImageField;
-  thumbnailImage?: ImageField;
+  ThemeToken?: Field;
+  ColorScheme?: Field;
+  DisableTracking?: Field;
+  PageCategory?: Field;
+  ContentGroup?: Field;
+  CampaignId?: Field;
+  TargetAudience?: Field;
+  Persona?: Field;
+  Market?: Field;
+  PersonalizeSegment?: Field;
+  TargetUserGroup?: Field;
+  VisibleTo?: Field;
+  RequireAuthentication?: Field;
+  LibraryId?: Field;
+  ExternalId?: Field;
+  SourceSystem?: Field;
+  ContentOwner?: Field;
+  PublishDate?: Field;
+  ExpiryDate?: Field;
+  BreadcrumbTitle?: Field;
+  // Search Results Page
+  SearchIndex?: Field;
+  SearchPlaceholder?: Field;
+  ResultsPerPage?: Field;
+  // Error pages
+  ErrorCode?: Field;
+  ErrorHeading?: Field;
+  ErrorMessage?: Field;
+  // Redirect Page
+  RedirectType?: Field;
+  RedirectTarget?: LinkField;
+  PreserveQueryString?: Field;
+  RedirectActive?: Field;
+  RedirectNotes?: Field;
   // Article Page fields
   ArticleContent?: RichTextField;
   ArticleImage?: ImageField;

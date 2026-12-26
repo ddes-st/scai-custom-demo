@@ -18,15 +18,26 @@ interface LayoutProps {
 export interface RouteFields extends PageMetadataFields {
   [key: string]: unknown;
   Title?: Field;
-  metadataTitle?: Field;
-  metadataKeywords?: Field;
-  pageTitle?: Field;
-  metadataDescription?: Field;
-  pageSummary?: Field;
-  ogTitle?: Field;
-  ogDescription?: Field;
-  ogImage?: ImageField;
-  thumbnailImage?: ImageField;
+  baseMetadataTitle?: Field<string>;
+  baseMetadataDescription?: Field<string>;
+  baseMetadataKeywords?: Field<string>;
+  baseMetadataAuthor?: Field<string>;
+  baseOgTitle?: Field<string>;
+  baseOgDescription?: Field<string>;
+  baseOgImage?: ImageField;
+  baseOgType?: Field<string>;
+  CanonicalUrl?: Field;
+  Robots?: Field;
+  TwitterTitle?: Field;
+  TwitterDescription?: Field;
+  TwitterImage?: ImageField;
+  TwitterCard?: Field;
+  DisableTracking?: Field;
+  VisibleTo?: Field;
+  RedirectType?: Field;
+  RedirectTarget?: Field;
+  PreserveQueryString?: Field;
+  RedirectActive?: Field;
 }
 
 const Layout = ({ page }: LayoutProps): JSX.Element => {

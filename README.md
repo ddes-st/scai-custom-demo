@@ -59,7 +59,7 @@ dotnet sitecore ser pull -i Core.Project -n sodexo
 
 Do not run this push against the environment this branch was pulled from. The library paths on that environment are still the previous names.
 
-**Brands, collections, and sites.** `authoring/setup/catalog.json` lists each brand, then its Sitecore collections, then the sites in each collection. Sodexo is the first brand. Its collections are `sodexo-group` (`shared`, `global`, `modern-recipe`) and `sodexo-marketing` (`brand-hub`). WSA keeps collection `WSA` and site `comunicare`. A new brand uses a lowercase id (`loreal`, `chanel`, `comexposium`) and collection ids `<brand>-<division>` (`loreal-marketing`).
+**Brands, collections, and sites.** `authoring/setup/catalog.json` lists each brand, then its Sitecore collections, then the sites in each collection. Each site records `propertyKind`, `market`, and `capabilityPacks`. Sodexo is the first brand. Its collections are `sodexo-group` (`shared`, `global`, `modern-recipe`) and `sodexo-marketing` (`brand-hub`). `global` is `corporate` and includes the Services and Investors packs. WSA keeps collection `WSA` and site `comunicare`. A new brand uses a lowercase id (`loreal`, `chanel`, `comexposium`) and collection ids `<brand>-<division>` (`loreal-marketing`). Page architecture is in `examples/basic-nextjs/docs/ai/catalog/page-architecture.yaml`.
 
 `authoring/setup/setup.ps1` creates every brand by default. `-Brand`, `-Collection`, and `-Site` limit the run. The script registers the selected collections and sites with Channels, pushes their seed YAML, then runs each selected site's setup script.
 

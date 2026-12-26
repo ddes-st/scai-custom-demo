@@ -13,9 +13,13 @@ Use this skill when:
 - Playwright scraper must be installed (`node docs/ai/scripts/site-scraper.mjs --help` should work)
 
 ## Load first
+- `docs/ai/config/project.yaml`
+- `docs/ai/catalog/page-architecture.yaml`
+- `docs/ai/catalog/page-template-registry.yaml`
 - `docs/ai/catalog/component-registry.yaml`
 - `docs/ai/catalog/theme-component-mapping.md`
 - `docs/ai/manifests/sitecore-manifest.yaml`
+- `authoring/setup/catalog.json`
 
 ## Resume a demo build
 
@@ -621,7 +625,7 @@ Add components to the page in build-plan order and wire each to its datasource i
    - **OOB starter kit components** (RichText, Image, Container, Promo — identified by paths under `/sitecore/layout/Renderings/Feature/`) — these cannot be removed via MCP, note them for manual cleanup
 4. Use the Home page ID for all subsequent `add_component_on_page` and `set_component_datasource` calls
 
-**Only create a new subpage if the user explicitly requests it:**
+**Only create a new subpage if the user explicitly requests it.** Use a page type allowed by the site's `capabilityPacks` in `page-architecture.yaml`. Generic pages use Site Page (`Blank Page Template`, `cebd0936-6b37-42b5-b169-369bb1c3c06a`). Area homes, listings, and details use the matching Home / Listing / Detail type.
 ```
 create_page(name="<client-name> Demo", parentId=<home-page-id>, templateId=<page-template-id>)
 ```

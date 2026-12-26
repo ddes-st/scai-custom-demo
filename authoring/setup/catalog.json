@@ -2,7 +2,8 @@
   "naming": {
     "brand": "lowercase brand or organization id, for example sodexo, loreal, chanel, comexposium",
     "collection": "Sitecore site collection. Sodexo uses sodexo-group and sodexo-marketing. WSA keeps WSA. A new brand uses <brand>-<division>, for example loreal-marketing.",
-    "site": "site name under the collection, for example global, shared, modern-recipe, brand-hub, comunicare"
+    "site": "site name under the collection, for example global, shared, modern-recipe, brand-hub, comunicare",
+    "propertyKind": "shared | corporate | brand | campaign | localized | brochure | shop | portal-brand | portal-partner | portal-employee | portal-customer | app"
   },
   "brands": [
     {
@@ -48,6 +49,9 @@
               "host": "group-shared.internal",
               "renderingHost": "basic-nextjs",
               "pos": "shared",
+              "propertyKind": "shared",
+              "market": "global",
+              "capabilityPacks": ["foundation"],
               "modules": ["Core.Content", "Core.Shared"]
             },
             {
@@ -56,6 +60,10 @@
               "host": "sodexo-group.vercel.app",
               "renderingHost": "basic-nextjs",
               "pos": "global",
+              "propertyKind": "corporate",
+              "market": "global",
+              "capabilityPacks": ["foundation", "editorial", "campaign", "brand", "product-catalog", "support", "knowledge-base", "investors", "content-library"],
+              "areaLabels": { "product-catalog": "Services" },
               "modules": ["Core.Content", "Core.Shared", "Core.Sodexo"]
             },
             {
@@ -64,6 +72,9 @@
               "host": "sodexo-group-modern-recipe.vercel.app",
               "renderingHost": "basic-nextjs",
               "pos": "modern-recipe",
+              "propertyKind": "brand",
+              "market": "global",
+              "capabilityPacks": ["foundation", "brand", "campaign", "editorial"],
               "modules": ["Core.Content", "Core.Shared", "Core.ModernRecipe"]
             }
           ]
@@ -86,6 +97,9 @@
               "host": "sodexo-brand-hub.internal",
               "renderingHost": "portal",
               "pos": "brand-hub",
+              "propertyKind": "portal-brand",
+              "market": "global",
+              "capabilityPacks": ["foundation", "portal", "content-library", "product-catalog"],
               "modules": ["Core.Portal"],
               "setup": "tools/sodexo-brand-hub-setup.mjs"
             }
@@ -129,6 +143,9 @@
               "host": "comunicare.localhost",
               "renderingHost": "basic-nextjs",
               "pos": "comunicare",
+              "propertyKind": "localized",
+              "market": "br",
+              "capabilityPacks": ["foundation", "editorial", "support"],
               "language": "pt-BR",
               "languages": ["en", "pt-BR"],
               "modules": ["Core.Wsa", "Core.WsaProject", "Core.Comunicare"]

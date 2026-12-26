@@ -8,6 +8,8 @@
 # A new client demo sets its own siteName on its own branch.
 siteCollection: "sodexo-group"
 siteName: "global"
+siteKind: "corporate"
+market: "global"
 
 # Sitecore SDK used by this repo's React components
 sdk: "@sitecore-content-sdk/nextjs"
@@ -17,3 +19,6 @@ sdk: "@sitecore-content-sdk/nextjs"
 # Keep both values set. Do not derive them from siteCollection.
 renderingsRoot: "/sitecore/layout/Renderings/Project/core"
 projectTemplatesRoot: "/sitecore/templates/Project/core"
+pageTemplatesRoot: "/sitecore/templates/Project/core/Page Types"
+portalTemplatesRoot: "/sitecore/templates/Project/core/Brand Hub"
+pageArchitecture: "docs/ai/catalog/page-architecture.yaml"

@@ -2,6 +2,7 @@
 # Machine-readable index of cross-cutting platform features that SEs enable manually.
 # Separate from component-registry.yaml (visual homepage sections) and
 # page-template-registry.yaml (page types).
+# Page types, packs, and property profiles live in page-architecture.yaml.
 #
 # These are not detected by the Site Analyzer from screenshots — they are
 # platform capabilities that an SE decides to enable for a demo.
@@ -44,7 +45,8 @@ capabilities:
         renderingParams:
           - { name: "columns", type: "Single-Line Text", purpose: "grid columns: 1, 2, or 3 (default 3); set manually in Page Builder — no MCP tool for params" }
           - { name: "pageSize", type: "Single-Line Text", purpose: "results per page (default 6)" }
-        placement: "the search results page (e.g. /Articles), placeholder headless-main"
+        placement: "the Search Results Page at /Home/SearchResults, placeholder headless-main"
+        pageTemplate: "Search Results Page"
         hooks: ["useSearch"]
         verification: "docs/ai/scripts/search-verify.mjs (browser four-point protocol)"
 
@@ -97,6 +99,11 @@ capabilities:
       - "SearchResults no-results state with clear-search action; error state with retry"
       - "Missing dictionary entries: guarded lookups render English fallbacks, never throw MISSING_MESSAGE"
     dictionary: "Reuses SearchExperience_* entries in /Dictionary (13 keys incl. SeeAllResults, Suggestions) — optional; fallbacks cover a fresh site"
+    pageType:
+      name: "Search Results Page"
+      inheritsFrom: "Site Page"
+      path: "/Home/SearchResults"
+      registry: "docs/ai/catalog/page-template-registry.yaml"
     itemIds: "docs/ai/manifests/sitecore-manifest.yaml, components-searchv3 section (templates, renderings, datasource items, verification records)"
 
     superseded:  # V2-era guidance — kept for history, do not follow
@@ -107,3 +114,29 @@ capabilities:
         reference (src/components/search-experience/, src/components/uiim/search/SearchExperienceV2.tsx).
         See docs/adr/0006-search-three-component-rebuild.md for the full trail
         and the V2 failure modes that motivated the rebuild.
+
+  - id: error-pages
+    name: "Error Pages"
+    description: "Dedicated Error 404 Page and Error 500 Page templates. JSS Settings Error404Page and Error500Page point at those content items."
+    pageTypes:
+      - { name: "Error 404 Page", inheritsFrom: "Site Page", settingsField: "Error404Page" }
+      - { name: "Error 500 Page", inheritsFrom: "Site Page", settingsField: "Error500Page" }
+    registry: "docs/ai/catalog/page-template-registry.yaml"
+    architecture: "docs/ai/catalog/page-architecture.yaml"
+
+  - id: content-library
+    name: "Content Library"
+    description: "Content Hub and Content Detail page types for a media or document library. Investor documents may reference library files through LibraryId. Content Hub remains the generic library."
+    pageTypes:
+      - { name: "Content Hub", path: "/Home/Library" }
+      - { name: "Content Detail" }
+    pack: content-library
+    registry: "docs/ai/catalog/page-template-registry.yaml"
+    architecture: "docs/ai/catalog/page-architecture.yaml"
+
+  - id: redirects
+    name: "Redirect Pages"
+    description: "Redirect Page owns one URL. Settings Redirects maps stay for bulk and pattern redirects."
+    pageTypes:
+      - { name: "Redirect Page", inheritsFrom: "Site Page" }
+    registry: "docs/ai/catalog/page-template-registry.yaml"

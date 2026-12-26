@@ -29,6 +29,9 @@ Languages:
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
       Value: "b87095c1-8a11-4d7c-84f2-698b2b0c94b7"
+    - ID: "7e046837-6abd-48d0-ba4d-93d4b3c96140"
+      Hint: Robots
+      Value: index,follow
     - ID: "ab4bb7b8-5a86-488b-99da-7c7d545dab0b"
       Hint: ShowInNavigation
       Value: 1

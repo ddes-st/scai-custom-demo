@@ -1,5 +1,5 @@
 generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-12-08T01:05:00+01:00"
+lastUpdatedAt: "2026-12-25T22:25:00+01:00"
 lastUpdatedBy: "cursor-agent"
 
 project:
@@ -4471,3 +4471,41 @@ demoContent:
       - "Body is one RichTextBlock {1126C0CB-779D-41FD-AC43-08B5B361C89E}. Original demonstration copy. It is not the Sodexo S.A. terms."
       - "Sodexo page {F7DF01B9-95B1-47C1-8541-006160069203}. Modern Recipe page {CA1278AF-9E6F-4B99-B70B-89721A23BF54}. Both point at the same rich text item."
       - "SodexoLegal variant {820DFB28-E63D-4792-BF03-532D58EA73C8} and ModernRecipe variant {DC01A0E8-A19A-40FC-A070-5848EB617B0A} under the Sodexo Headless Variants folder. Legal routes select those treatments in RichTextBlock."
+
+pageArchitectureFoundation:
+  status: "host-consumption"
+  updatedAt: "2026-12-26T07:20:00+01:00"
+  note: "Phase 2 wires both rendering hosts to canonical metadata, Redirect Page, Search Results detection, error-page fallbacks, and tracking. Factory Demo apply waits for an explicit request."
+  sitePage:
+    path: "/sitecore/templates/Project/core/Blank Page Template"
+    itemId: "{CEBD0936-6B37-42B5-B169-369BB1C3C06A}"
+    displayName: "Site Page"
+  metadataFolder:
+    path: "/sitecore/templates/Project/core/Page Types/Metadata"
+    itemId: "{B9CA6926-1B33-4199-96A6-5E3224A5A565}"
+  metadataInterfaces:
+    - { name: "_Seo", itemId: "{E1DD1428-EA44-4BB8-B668-C301361630D3}" }
+    - { name: "_Geo", itemId: "{F60761C1-89F2-4336-8969-78A28D353C4C}" }
+    - { name: "_Accessibility", itemId: "{42E3BB1F-0214-4268-9FFB-E0C71DA5A215}" }
+    - { name: "_Theming", itemId: "{494C0481-9D12-40A8-A2ED-6ADB1DF7EF15}" }
+    - { name: "_Tracking", itemId: "{B3189E37-0F76-4186-BCE0-C0CA80EB2ED7}" }
+    - { name: "_Audience", itemId: "{BFE0A49F-0A2D-441F-A83C-A35102A1B45F}" }
+    - { name: "_Authorization", itemId: "{E21772C6-FD00-46B3-9349-05BB250E8AEB}" }
+    - { name: "_Taxonomy", itemId: "{75D5BA3C-888D-45CF-B5C2-A17022D69F11}" }
+    - { name: "_Lifecycle", itemId: "{FEA6BD4C-82E4-4E1E-BF65-E903AA308167}" }
+  siteMetadata:
+    path: "/sitecore/templates/Project/core/Site Metadata"
+    itemId: "{68EC54A3-E7D7-49C4-8435-AF37345BCA18}"
+  foundationPageTypes:
+    - { name: "Search Results Page", itemId: "{8935065D-1F88-46F5-901C-49B09EA83E71}" }
+    - { name: "Error 404 Page", itemId: "{5BDAB441-7077-4405-B196-670C596CB27D}" }
+    - { name: "Error 500 Page", itemId: "{E68BB6D5-54F5-4904-9948-6AA1F25907CC}" }
+    - { name: "Redirect Page", itemId: "{CF1F4F69-E45F-4C88-BB47-EA8D46656ED4}" }
+  verification:
+    passed:
+      - "Core.Project YAML written for metadata interfaces, Site Metadata, Search Results, Error 404, Error 500, and Redirect Page"
+      - "Blank Page Template inherits the nine metadata interfaces and keeps the existing JSS bases"
+      - "Landing Page and Brand Page Base standard values no longer store a Page Design ID"
+      - "basic-nextjs and portal read canonical metadata, Redirect Page fields, Search Results template detection, Settings error pages, and site/page tracking"
+    pendingManual:
+      - "Push Core.Project to Factory Demo only when asked"
